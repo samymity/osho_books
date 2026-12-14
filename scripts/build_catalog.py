@@ -2,8 +2,7 @@
 """Build data/books.json from the PDF files in the repository root.
 
 Run it after adding or removing PDFs:  python3 scripts/build_catalog.py
-The GitHub Pages workflow also runs it on every deploy, so new PDFs show up
-in the app automatically. The groups and keywords below are only defaults:
+The groups and keywords below are only defaults:
 in the app you can move any book to another group or make your own groups.
 """
 import json
@@ -186,8 +185,10 @@ def main():
                 if re.search(pat, low) and k not in kws:
                     kws.append(k)
         vol = re.search(r"Vol (\d+)$", title)
+        has_chapters = os.path.exists(os.path.join(ROOT, "data", "chapters", slug(stem) + ".json"))
         books.append({
             "id": slug(stem),
+            "chapters": has_chapters,
             "title": title,
             "file": f,
             "group": group,

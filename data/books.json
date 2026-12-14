@@ -161,6 +161,7 @@
  "books": [
   {
    "id": "the-99names-of-nothingness",
+   "chapters": false,
    "title": "The 99 Names of Nothingness",
    "file": "The 99Names of Nothingness.pdf",
    "group": "talks",
@@ -174,6 +175,7 @@
   },
   {
    "id": "above-all-don-t-wobble",
+   "chapters": false,
    "title": "Above All Don't Wobble",
    "file": "Above All Don't Wobble.pdf",
    "group": "talks",
@@ -187,6 +189,7 @@
   },
   {
    "id": "and-now-and-here",
+   "chapters": false,
    "title": "And Now, And Here",
    "file": "And Now, And Here.pdf",
    "group": "talks",
@@ -200,6 +203,7 @@
   },
   {
    "id": "be-realistic-plan-for-a-miracle",
+   "chapters": false,
    "title": "Be Realistic: Plan for a Miracle",
    "file": "Be Realistic. Plan for a Miracle.pdf",
    "group": "talks",
@@ -212,6 +216,7 @@
   },
   {
    "id": "the-beginning-of-the-beginning",
+   "chapters": false,
    "title": "The Beginning of the Beginning",
    "file": "The Beginning of the Beginning.pdf",
    "group": "talks",
@@ -224,6 +229,7 @@
   },
   {
    "id": "believing-the-impossible-before-breakfast",
+   "chapters": false,
    "title": "Believing the Impossible Before Breakfast",
    "file": "Believing the Impossible Before Breakfast.pdf",
    "group": "talks",
@@ -236,6 +242,7 @@
   },
   {
    "id": "beloved-of-my-heart",
+   "chapters": false,
    "title": "Beloved of My Heart",
    "file": "Beloved of My Heart.pdf",
    "group": "talks",
@@ -249,6 +256,7 @@
   },
   {
    "id": "blessed-are-the-ignorant",
+   "chapters": false,
    "title": "Blessed Are the Ignorant",
    "file": "Blessed Are the Ignorant.pdf",
    "group": "talks",
@@ -261,6 +269,7 @@
   },
   {
    "id": "bodhidharma",
+   "chapters": false,
    "title": "Bodhidharma",
    "file": "Bodhidharma.pdf",
    "group": "zen",
@@ -275,6 +284,7 @@
   },
   {
    "id": "books-i-have-loved",
+   "chapters": false,
    "title": "Books I Have Loved",
    "file": "Books I Have Loved.pdf",
    "group": "life",
@@ -288,6 +298,7 @@
   },
   {
    "id": "the-buddha-disease",
+   "chapters": false,
    "title": "The Buddha Disease",
    "file": "The Buddha Disease.pdf",
    "group": "zen",
@@ -302,6 +313,7 @@
   },
   {
    "id": "come-follow-to-you-vol1",
+   "chapters": false,
    "title": "Come Follow to You, Vol 1",
    "file": "Come Follow To You vol1.pdf",
    "group": "west",
@@ -315,6 +327,7 @@
   },
   {
    "id": "come-follow-to-you-vol2",
+   "chapters": false,
    "title": "Come Follow to You, Vol 2",
    "file": "Come Follow To You vol2.pdf",
    "group": "west",
@@ -328,6 +341,7 @@
   },
   {
    "id": "come-follow-to-you-vol3",
+   "chapters": false,
    "title": "Come Follow to You, Vol 3",
    "file": "Come Follow To You vol3.pdf",
    "group": "west",
@@ -341,6 +355,7 @@
   },
   {
    "id": "come-follow-to-you-vol4",
+   "chapters": false,
    "title": "Come Follow to You, Vol 4",
    "file": "Come Follow To You vol4.pdf",
    "group": "west",
@@ -354,6 +369,7 @@
   },
   {
    "id": "a-20cup-of-tea",
+   "chapters": false,
    "title": "A Cup of Tea",
    "file": "A 20Cup of Tea.pdf",
    "group": "early",
@@ -366,6 +382,7 @@
   },
   {
    "id": "dance-your-way-to-god",
+   "chapters": false,
    "title": "Dance Your Way to God",
    "file": "Dance Your Way to God.pdf",
    "group": "talks",
@@ -380,6 +397,7 @@
   },
   {
    "id": "death-is-divine",
+   "chapters": false,
    "title": "Death is Divine",
    "file": "Death is Divine.pdf",
    "group": "talks",
@@ -393,6 +411,7 @@
   },
   {
    "id": "dhammapadvol1",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 1",
    "file": "DhammapadVol1.pdf",
    "group": "buddha",
@@ -407,6 +426,7 @@
   },
   {
    "id": "dhammapadvol2",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 2",
    "file": "DhammapadVol2.pdf",
    "group": "buddha",
@@ -421,6 +441,7 @@
   },
   {
    "id": "dhammapadvol3",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 3",
    "file": "DhammapadVol3.pdf",
    "group": "buddha",
@@ -435,6 +456,7 @@
   },
   {
    "id": "dhammapadvol4",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 4",
    "file": "DhammapadVol4.pdf",
    "group": "buddha",
@@ -449,6 +471,7 @@
   },
   {
    "id": "dhammapadvol5",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 5",
    "file": "DhammapadVol5.pdf",
    "group": "buddha",
@@ -463,6 +486,7 @@
   },
   {
    "id": "dhammapadvol6",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 6",
    "file": "DhammapadVol6.pdf",
    "group": "buddha",
@@ -477,6 +501,7 @@
   },
   {
    "id": "dhammapadvol7",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 7",
    "file": "DhammapadVol7.pdf",
    "group": "buddha",
@@ -491,6 +516,7 @@
   },
   {
    "id": "dhammapadvol8",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 8",
    "file": "DhammapadVol8.pdf",
    "group": "buddha",
@@ -505,6 +531,7 @@
   },
   {
    "id": "dhammapadvol9",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 9",
    "file": "DhammapadVol9.pdf",
    "group": "buddha",
@@ -519,6 +546,7 @@
   },
   {
    "id": "dhammapadvol10",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 10",
    "file": "DhammapadVol10.pdf",
    "group": "buddha",
@@ -533,6 +561,7 @@
   },
   {
    "id": "dhammapadvol11",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 11",
    "file": "DhammapadVol11.pdf",
    "group": "buddha",
@@ -547,6 +576,7 @@
   },
   {
    "id": "dhammapadvol12",
+   "chapters": false,
    "title": "The Dhammapada: The Way of the Buddha, Vol 12",
    "file": "DhammapadVol12.pdf",
    "group": "buddha",
@@ -561,6 +591,7 @@
   },
   {
    "id": "dimensions-beyond-the-known",
+   "chapters": false,
    "title": "Dimensions Beyond the Known",
    "file": "Dimensions Beyond the Known.pdf",
    "group": "early",
@@ -573,6 +604,7 @@
   },
   {
    "id": "the-discipline-of-transcendencevol1",
+   "chapters": false,
    "title": "The Discipline of Transcendence, Vol 1",
    "file": "The Discipline of Transcendencevol1.pdf",
    "group": "buddha",
@@ -586,6 +618,7 @@
   },
   {
    "id": "the-discipline-of-transcendencevol2",
+   "chapters": false,
    "title": "The Discipline of Transcendence, Vol 2",
    "file": "The Discipline of Transcendencevol2.pdf",
    "group": "buddha",
@@ -599,6 +632,7 @@
   },
   {
    "id": "the-discipline-of-transcendencevol3",
+   "chapters": false,
    "title": "The Discipline of Transcendence, Vol 3",
    "file": "The Discipline of Transcendencevol3.pdf",
    "group": "buddha",
@@ -612,6 +646,7 @@
   },
   {
    "id": "the-discipline-of-transcendencevol4",
+   "chapters": false,
    "title": "The Discipline of Transcendence, Vol 4",
    "file": "The Discipline of Transcendencevol4.pdf",
    "group": "buddha",
@@ -625,6 +660,7 @@
   },
   {
    "id": "dogen-the-zen-master-a-search-and-a-fulfillment",
+   "chapters": false,
    "title": "Dogen, the Zen Master: A Search and a Fulfillment",
    "file": "Dogen, the Zen Master. A Search and a Fulfillment.pdf",
    "group": "zen",
@@ -640,6 +676,7 @@
   },
   {
    "id": "don-t-bite-my-finger-look-where-i-m-pointing",
+   "chapters": false,
    "title": "Don't Bite My Finger, Look Where I'm Pointing",
    "file": "Don't Bite My Finger, Look Where I'm Pointing.pdf",
    "group": "zen",
@@ -654,6 +691,7 @@
   },
   {
    "id": "don-t-just-do-something-sit-there",
+   "chapters": false,
    "title": "Don't Just Do Something, Sit There",
    "file": "Don't Just Do Something, Sit There.pdf",
    "group": "talks",
@@ -669,6 +707,7 @@
   },
   {
    "id": "don-t-let-yourself-be-upset-by-the-sutra-rather-upset-the-sutra-yourself",
+   "chapters": false,
    "title": "Don't Let Yourself Be Upset by the Sutra, rather Upset the Sutra Yourself",
    "file": "Don't Let Yourself Be Upset by the Sutra, rather Upset the Sutra Yourself.pdf",
    "group": "zen",
@@ -684,6 +723,7 @@
   },
   {
    "id": "don-t-look-before-you-leap",
+   "chapters": false,
    "title": "Don't Look Before You Leap",
    "file": "Don't Look Before You Leap.pdf",
    "group": "talks",
@@ -696,6 +736,7 @@
   },
   {
    "id": "early-talks",
+   "chapters": false,
    "title": "Early Talks",
    "file": "Early Talks.pdf",
    "group": "early",
@@ -708,6 +749,7 @@
   },
   {
    "id": "the-earthen-lamps",
+   "chapters": false,
    "title": "The Earthen Lamps",
    "file": "The Earthen Lamps.pdf",
    "group": "talks",
@@ -721,6 +763,7 @@
   },
   {
    "id": "ecstasy-the-forgotten-language",
+   "chapters": false,
    "title": "Ecstasy: The Forgotten Language",
    "file": "Ecstasy-The Forgotten Language.pdf",
    "group": "sufi",
@@ -735,6 +778,7 @@
   },
   {
    "id": "the-empty-boat",
+   "chapters": true,
    "title": "The Empty Boat",
    "file": "The Empty Boat.pdf",
    "group": "tao",
@@ -748,6 +792,7 @@
   },
   {
    "id": "the-eternal-quest",
+   "chapters": false,
    "title": "The Eternal Quest",
    "file": "The Eternal Quest.pdf",
    "group": "early",
@@ -760,6 +805,7 @@
   },
   {
    "id": "far-beyond-the-stars",
+   "chapters": false,
    "title": "Far Beyond the Stars",
    "file": "Far Beyond the Stars.pdf",
    "group": "talks",
@@ -772,6 +818,7 @@
   },
   {
    "id": "finger-pointing-to-the-moon",
+   "chapters": false,
    "title": "Finger Pointing to the Moon",
    "file": "Finger Pointing to the Moon.pdf",
    "group": "indian",
@@ -785,6 +832,7 @@
   },
   {
    "id": "for-madmen-only-price-of-admission-your-mind",
+   "chapters": false,
    "title": "For Madmen Only (Price of Admission: Your Mind)",
    "file": "For Madmen Only(Price of Admission. Your Mind.pdf",
    "group": "talks",
@@ -798,6 +846,7 @@
   },
   {
    "id": "from-bondage-to-freedom",
+   "chapters": false,
    "title": "From Bondage to Freedom",
    "file": "From Bondage to Freedom.pdf",
    "group": "talks",
@@ -811,6 +860,7 @@
   },
   {
    "id": "from-darkness-to-light",
+   "chapters": false,
    "title": "From Darkness to Light",
    "file": "From Darkness to Light.pdf",
    "group": "talks",
@@ -824,6 +874,7 @@
   },
   {
    "id": "from-death-to-deathlessness",
+   "chapters": false,
    "title": "From Death to Deathlessness",
    "file": "From Death to Deathlessness.pdf",
    "group": "talks",
@@ -837,6 +888,7 @@
   },
   {
    "id": "from-ignorance-to-innocence",
+   "chapters": false,
    "title": "From Ignorance to Innocence",
    "file": "From Ignorance to Innocence.pdf",
    "group": "talks",
@@ -849,6 +901,7 @@
   },
   {
    "id": "from-misery-to-enlightenment",
+   "chapters": false,
    "title": "From Misery to Enlightenment",
    "file": "From Misery to Enlightenment.pdf",
    "group": "talks",
@@ -862,6 +915,7 @@
   },
   {
    "id": "from-sex-to-superconsciousness",
+   "chapters": false,
    "title": "From Sex to Superconsciousness",
    "file": "From Sex to Superconsciousness.pdf",
    "group": "tantra",
@@ -877,6 +931,7 @@
   },
   {
    "id": "from-the-false-to-the-truth",
+   "chapters": false,
    "title": "From the False to the Truth",
    "file": "From the False to the Truth.pdf",
    "group": "talks",
@@ -889,6 +944,7 @@
   },
   {
    "id": "from-unconciousness-to-consciousness",
+   "chapters": false,
    "title": "From Unconsciousness to Consciousness",
    "file": "From Unconciousness to Consciousness.pdf",
    "group": "talks",
@@ -902,6 +958,7 @@
   },
   {
    "id": "the-further-shore",
+   "chapters": false,
    "title": "The Further Shore",
    "file": "The Further Shore.pdf",
    "group": "talks",
@@ -914,6 +971,7 @@
   },
   {
    "id": "get-out-of-your-own-way",
+   "chapters": false,
    "title": "Get Out of Your Own Way",
    "file": "Get Out of Your Own Way.pdf",
    "group": "talks",
@@ -928,6 +986,7 @@
   },
   {
    "id": "glimpses-of-a-golden-childhood",
+   "chapters": false,
    "title": "Glimpses of a Golden Childhood",
    "file": "Glimpses of a Golden Childhood.pdf",
    "group": "life",
@@ -940,6 +999,7 @@
   },
   {
    "id": "god-is-dead-now-zen-is-the-only-living-truth",
+   "chapters": false,
    "title": "God is Dead, Now Zen is the Only Living Truth",
    "file": "God is Dead, Now Zen is the Only Living Truth.pdf",
    "group": "zen",
@@ -956,6 +1016,7 @@
   },
   {
    "id": "god-is-not-for-sale",
+   "chapters": false,
    "title": "God Is Not for Sale",
    "file": "God Is  Not For Sale.pdf",
    "group": "talks",
@@ -969,6 +1030,7 @@
   },
   {
    "id": "god-s-got-a-thing-about-you",
+   "chapters": false,
    "title": "God's Got a Thing About you",
    "file": "God's Got a Thing About you.pdf",
    "group": "talks",
@@ -982,6 +1044,7 @@
   },
   {
    "id": "the-great-challenge",
+   "chapters": false,
    "title": "The Great Challenge",
    "file": "The Great Challenge.pdf",
    "group": "talks",
@@ -994,6 +1057,7 @@
   },
   {
    "id": "the-great-nothing",
+   "chapters": false,
    "title": "The Great Nothing",
    "file": "The Great Nothing.pdf",
    "group": "talks",
@@ -1007,6 +1071,7 @@
   },
   {
    "id": "the-great-path",
+   "chapters": false,
    "title": "The Great Path",
    "file": "The Great Path.pdf",
    "group": "talks",
@@ -1019,6 +1084,7 @@
   },
   {
    "id": "the-great-secret",
+   "chapters": false,
    "title": "The Great Secret",
    "file": "The Great Secret.pdf",
    "group": "sufi",
@@ -1033,6 +1099,7 @@
   },
   {
    "id": "the-great-transcendence",
+   "chapters": false,
    "title": "The Great Transcendence",
    "file": "The Great Transcendence.pdf",
    "group": "talks",
@@ -1045,6 +1112,7 @@
   },
   {
    "id": "osho-thegreatzenmastertahui",
+   "chapters": false,
    "title": "The Great Zen Master Ta Hui",
    "file": "Osho-TheGreatZenMasterTaHui.pdf",
    "group": "zen",
@@ -1059,6 +1127,7 @@
   },
   {
    "id": "the-guest",
+   "chapters": false,
    "title": "The Guest",
    "file": "The Guest.pdf",
    "group": "sufi",
@@ -1072,6 +1141,7 @@
   },
   {
    "id": "guida-spirituale",
+   "chapters": false,
    "title": "Guida Spirituale",
    "file": "Guida Spirituale.pdf",
    "group": "west",
@@ -1085,6 +1155,7 @@
   },
   {
    "id": "hallelujah",
+   "chapters": false,
    "title": "Hallelujah!",
    "file": "Hallelujah!.pdf",
    "group": "talks",
@@ -1098,6 +1169,7 @@
   },
   {
    "id": "hammer-on-the-rock",
+   "chapters": false,
    "title": "Hammer on the Rock",
    "file": "Hammer on the Rock.pdf",
    "group": "talks",
@@ -1110,6 +1182,7 @@
   },
   {
    "id": "hari-om-tat-sat",
+   "chapters": false,
    "title": "Hari Om Tat Sat",
    "file": "Hari Om Tat Sat.pdf",
    "group": "talks",
@@ -1123,6 +1196,7 @@
   },
   {
    "id": "the-heartbeat-of-the-absolute",
+   "chapters": false,
    "title": "The Heartbeat of the Absolute",
    "file": "The Heartbeat of the Absolute.pdf",
    "group": "indian",
@@ -1137,6 +1211,7 @@
   },
   {
    "id": "hidden-mysteries",
+   "chapters": false,
    "title": "Hidden Mysteries",
    "file": "Hidden Mysteries.pdf",
    "group": "talks",
@@ -1150,6 +1225,7 @@
   },
   {
    "id": "hsin-hsin-ming-the-book-of-nothing",
+   "chapters": false,
    "title": "Hsin Hsin Ming: The Book of Nothing",
    "file": "Hsin Hsin Ming. The Book of Nothing.pdf",
    "group": "zen",
@@ -1164,6 +1240,7 @@
   },
   {
    "id": "hyakujo-the-everest-of-zen-with-basho-s-haikus",
+   "chapters": false,
    "title": "Hyakujo: The Everest of Zen, with Basho's Haikus",
    "file": "Hyakujo. The Everest of Zen, with Basho's Haikus.pdf",
    "group": "zen",
@@ -1178,6 +1255,7 @@
   },
   {
    "id": "i-am-that",
+   "chapters": false,
    "title": "I Am That",
    "file": "I Am That.pdf",
    "group": "indian",
@@ -1191,6 +1269,7 @@
   },
   {
    "id": "i-say-unto-you-vol-1",
+   "chapters": false,
    "title": "I Say Unto You, Vol 1",
    "file": "I Say Unto You, Vol 1.pdf",
    "group": "west",
@@ -1204,6 +1283,7 @@
   },
   {
    "id": "i-say-unto-you-vol-02",
+   "chapters": false,
    "title": "I Say Unto You, Vol 2",
    "file": "I Say Unto You, Vol 02.pdf",
    "group": "west",
@@ -1217,6 +1297,7 @@
   },
   {
    "id": "in-search-of-the-miraculous-vol-1",
+   "chapters": false,
    "title": "In Search of the Miraculous, Vol 1",
    "file": "In Search of the Miraculous Vol 1.pdf",
    "group": "talks",
@@ -1231,6 +1312,7 @@
   },
   {
    "id": "in-search-of-the-miraculous-vol-02",
+   "chapters": false,
    "title": "In Search of the Miraculous, Vol 2",
    "file": "In Search of the Miraculous Vol 02.pdf",
    "group": "talks",
@@ -1245,6 +1327,7 @@
   },
   {
    "id": "the-inner-journey",
+   "chapters": false,
    "title": "The Inner Journey",
    "file": "The Inner Journey.pdf",
    "group": "early",
@@ -1258,6 +1341,7 @@
   },
   {
    "id": "jokes-of-mulla-nasrudin",
+   "chapters": false,
    "title": "Jokes of Mulla Nasrudin",
    "file": "Jokes of Mulla Nasrudin.pdf",
    "group": "life",
@@ -1271,6 +1355,7 @@
   },
   {
    "id": "just-around-the-corner",
+   "chapters": false,
    "title": "Just Around the Corner",
    "file": "Just Around the Corner.pdf",
    "group": "talks",
@@ -1283,6 +1368,7 @@
   },
   {
    "id": "just-like-that",
+   "chapters": false,
    "title": "Just Like That",
    "file": "Just Like That.pdf",
    "group": "sufi",
@@ -1297,6 +1383,7 @@
   },
   {
    "id": "krishna-the-man-and-his-philosophy",
+   "chapters": false,
    "title": "Krishna: The Man and His Philosophy",
    "file": "Krishna The Man and His Philosophy.pdf",
    "group": "indian",
@@ -1310,6 +1397,7 @@
   },
   {
    "id": "kyozan-a-true-man-of-zen",
+   "chapters": false,
    "title": "Kyozan: A True Man of Zen",
    "file": "Kyozan. A True Man of Zen.pdf",
    "group": "zen",
@@ -1324,6 +1412,7 @@
   },
   {
    "id": "let-go",
+   "chapters": false,
    "title": "Let Go!",
    "file": "Let Go!.pdf",
    "group": "talks",
@@ -1337,6 +1426,7 @@
   },
   {
    "id": "light-on-the-path",
+   "chapters": false,
    "title": "Light on the Path",
    "file": "Light on the Path.pdf",
    "group": "talks",
@@ -1350,6 +1440,7 @@
   },
   {
    "id": "live-zen",
+   "chapters": false,
    "title": "Live Zen",
    "file": "Live Zen.pdf",
    "group": "zen",
@@ -1364,6 +1455,7 @@
   },
   {
    "id": "the-long-the-short-and-the-all",
+   "chapters": false,
    "title": "The Long the Short and the All",
    "file": "The Long the Short and the All.pdf",
    "group": "early",
@@ -1376,6 +1468,7 @@
   },
   {
    "id": "the-madman-s-guide-to-enlightenment",
+   "chapters": false,
    "title": "The Madman's Guide to Enlightenment",
    "file": "The Madman's Guide to Enlightenment.pdf",
    "group": "talks",
@@ -1390,6 +1483,7 @@
   },
   {
    "id": "the-mahageeta-vol-01",
+   "chapters": false,
    "title": "The Mahageeta, Vol 1",
    "file": "The Mahageeta,Vol 01.pdf",
    "group": "indian",
@@ -1403,6 +1497,7 @@
   },
   {
    "id": "the-messiah-vol-01",
+   "chapters": false,
    "title": "The Messiah, Vol 1",
    "file": "The Messiah, Vol 01.pdf",
    "group": "west",
@@ -1416,6 +1511,7 @@
   },
   {
    "id": "the-mustard-seed-my-most-loved-gospel-on-jesus",
+   "chapters": false,
    "title": "The Mustard Seed: My Most Loved Gospel on Jesus",
    "file": "The Mustard Seed. My Most Loved Gospel on Jesus.pdf",
    "group": "west",
@@ -1429,6 +1525,7 @@
   },
   {
    "id": "my-way-the-way-of-the-white-clouds",
+   "chapters": false,
    "title": "My Way: The Way of the White Clouds",
    "file": "My Way. The Way of the White Clouds.pdf",
    "group": "talks",
@@ -1441,6 +1538,7 @@
   },
   {
    "id": "nansen-the-point-of-departure",
+   "chapters": false,
    "title": "Nansen: The Point of Departure",
    "file": "Nansen. The Point of Departure.pdf",
    "group": "zen",
@@ -1455,6 +1553,7 @@
   },
   {
    "id": "the-new-alchemy-to-turn-you-on",
+   "chapters": false,
    "title": "The New Alchemy: To Turn You On",
    "file": "The New Alchemy. To Turn You On.pdf",
    "group": "talks",
@@ -1468,6 +1567,7 @@
   },
   {
    "id": "the-new-dawn",
+   "chapters": false,
    "title": "The New Dawn",
    "file": "The New Dawn.pdf",
    "group": "talks",
@@ -1480,6 +1580,7 @@
   },
   {
    "id": "nirvana-the-last-nightmare",
+   "chapters": false,
    "title": "Nirvana: The Last Nightmare",
    "file": "Nirvana. The Last Nightmare.pdf",
    "group": "zen",
@@ -1494,6 +1595,7 @@
   },
   {
    "id": "the-no-book-no-buddha-no-teaching-no-discipline",
+   "chapters": false,
    "title": "The No Book (No Buddha No Teaching, No Discipline)",
    "file": "The No Book (No Buddha No Teaching, No Discipline).pdf",
    "group": "talks",
@@ -1508,6 +1610,7 @@
   },
   {
    "id": "no-mind-the-flowers-of-eternity",
+   "chapters": false,
    "title": "No Mind: The Flowers of Eternity",
    "file": "No Mind. The Flowers of Eternity.pdf",
    "group": "zen",
@@ -1522,6 +1625,7 @@
   },
   {
    "id": "no-water-no-moon",
+   "chapters": false,
    "title": "No Water, No Moon",
    "file": "No Water, No Moon.pdf",
    "group": "zen",
@@ -1536,6 +1640,7 @@
   },
   {
    "id": "om-shantih-shantih-shantih",
+   "chapters": false,
    "title": "Om Shantih Shantih Shantih",
    "file": "Om Shantih Shantih Shantih.pdf",
    "group": "talks",
@@ -1549,6 +1654,7 @@
   },
   {
    "id": "the-osho-upanishad",
+   "chapters": false,
    "title": "The Osho Upanishad",
    "file": "The Osho Upanishad.pdf",
    "group": "talks",
@@ -1561,6 +1667,7 @@
   },
   {
    "id": "the-perfect-master-vol-1",
+   "chapters": false,
    "title": "The Perfect Master, Vol 1",
    "file": "The Perfect Master,Vol 1.pdf",
    "group": "sufi",
@@ -1574,6 +1681,7 @@
   },
   {
    "id": "the-perfect-master-vol-2",
+   "chapters": false,
    "title": "The Perfect Master, Vol 2",
    "file": "The Perfect Master, Vol 2.pdf",
    "group": "sufi",
@@ -1587,6 +1695,7 @@
   },
   {
    "id": "the-perfect-way",
+   "chapters": false,
    "title": "The Perfect Way",
    "file": "The Perfect Way.pdf",
    "group": "early",
@@ -1599,6 +1708,7 @@
   },
   {
    "id": "the-psychology-of-the-esoteric",
+   "chapters": false,
    "title": "The Psychology of the Esoteric",
    "file": "The Psychology of the Esoteric.pdf",
    "group": "talks",
@@ -1612,6 +1722,7 @@
   },
   {
    "id": "the-rainbow-bridge",
+   "chapters": false,
    "title": "The Rainbow Bridge",
    "file": "The Rainbow Bridge.pdf",
    "group": "talks",
@@ -1625,6 +1736,7 @@
   },
   {
    "id": "the-razor-s-edge",
+   "chapters": false,
    "title": "The Razor's Edge",
    "file": "The Razor's Edge.pdf",
    "group": "talks",
@@ -1637,6 +1749,7 @@
   },
   {
    "id": "the-rebel",
+   "chapters": false,
    "title": "The Rebel",
    "file": "The Rebel.pdf",
    "group": "life",
@@ -1650,6 +1763,7 @@
   },
   {
    "id": "the-rebellious-spirit",
+   "chapters": false,
    "title": "The Rebellious Spirit",
    "file": "The Rebellious Spirit.pdf",
    "group": "life",
@@ -1663,6 +1777,7 @@
   },
   {
    "id": "returning-to-the-source",
+   "chapters": false,
    "title": "Returning to the Source",
    "file": "Returning to the Source.pdf",
    "group": "zen",
@@ -1677,6 +1792,7 @@
   },
   {
    "id": "the-revolution",
+   "chapters": false,
    "title": "The Revolution",
    "file": "The Revolution.pdf",
    "group": "sufi",
@@ -1691,6 +1807,7 @@
   },
   {
    "id": "revolution-in-education",
+   "chapters": false,
    "title": "Revolution in Education",
    "file": "Revolution in Education.pdf",
    "group": "life",
@@ -1704,6 +1821,7 @@
   },
   {
    "id": "a-rose-is-a-rose-is-a-rose",
+   "chapters": false,
    "title": "A Rose is a Rose is a Rose",
    "file": "A Rose is a Rose is a Rose.pdf",
    "group": "talks",
@@ -1716,6 +1834,7 @@
   },
   {
    "id": "the-sacred-yes",
+   "chapters": false,
    "title": "The Sacred Yes",
    "file": "The Sacred Yes.pdf",
    "group": "talks",
@@ -1729,6 +1848,7 @@
   },
   {
    "id": "sat-chit-anand",
+   "chapters": false,
    "title": "Sat Chit Anand",
    "file": "Sat Chit Anand.pdf",
    "group": "talks",
@@ -1741,6 +1861,7 @@
   },
   {
    "id": "satyam-shivam-sundram",
+   "chapters": false,
    "title": "Satyam Shivam Sundram",
    "file": "Satyam Shivam Sundram.pdf",
    "group": "talks",
@@ -1753,6 +1874,7 @@
   },
   {
    "id": "scrawny-to-brawny-the-complete-guide-to-building-muscle-the-natural-way-pdfdrive-com",
+   "chapters": false,
    "title": "Scrawny to Brawny: The Complete Guide to Building Muscle the Natural Way",
    "file": "Scrawny to Brawny_ The Complete Guide to Building Muscle the Natural Way ( PDFDrive.com ).pdf",
    "group": "other",
@@ -1763,6 +1885,7 @@
   },
   {
    "id": "the-search",
+   "chapters": false,
    "title": "The Search",
    "file": "The Search.pdf",
    "group": "zen",
@@ -1778,6 +1901,7 @@
   },
   {
    "id": "the-secret",
+   "chapters": false,
    "title": "The Secret",
    "file": "The Secret.pdf",
    "group": "sufi",
@@ -1792,6 +1916,7 @@
   },
   {
    "id": "the-secret-of-secrets-vol-01",
+   "chapters": false,
    "title": "The Secret of Secrets, Vol 1",
    "file": "The Secret of Secrets,Vol 01.pdf",
    "group": "tao",
@@ -1806,6 +1931,7 @@
   },
   {
    "id": "the-secret-of-secrets-vol-02",
+   "chapters": false,
    "title": "The Secret of Secrets, Vol 2",
    "file": "The Secret of Secrets, Vol 02.pdf",
    "group": "tao",
@@ -1820,6 +1946,7 @@
   },
   {
    "id": "seeds-of-wisdom",
+   "chapters": false,
    "title": "Seeds of Wisdom",
    "file": "Seeds of Wisdom.pdf",
    "group": "early",
@@ -1832,6 +1959,7 @@
   },
   {
    "id": "sermons-in-stones",
+   "chapters": false,
    "title": "Sermons in Stones",
    "file": "Sermons in Stones.pdf",
    "group": "talks",
@@ -1844,6 +1972,7 @@
   },
   {
    "id": "the-shadow-of-the-bamboo",
+   "chapters": false,
    "title": "The Shadow of the Bamboo",
    "file": "The Shadow of the Bamboo.pdf",
    "group": "talks",
@@ -1856,6 +1985,7 @@
   },
   {
    "id": "silent-period",
+   "chapters": false,
    "title": "Silent Period",
    "file": "Silent Period.pdf",
    "group": "talks",
@@ -1870,6 +2000,7 @@
   },
   {
    "id": "snap-your-fingers-slap-your-face-and-wake-up",
+   "chapters": false,
    "title": "Snap Your Fingers, Slap Your Face and Wake Up!",
    "file": "Snap Your Fingers, Slap Your Face and Wake Up!.pdf",
    "group": "zen",
@@ -1884,6 +2015,7 @@
   },
   {
    "id": "socrates-poisoned-again-after-2025-centuries",
+   "chapters": false,
    "title": "Socrates Poisoned Again After 2025 Centuries",
    "file": "Socrates Poisoned Again After 2025 Centuries.pdf",
    "group": "life",
@@ -1897,6 +2029,7 @@
   },
   {
    "id": "sufis-the-people-of-the-path-vol-01",
+   "chapters": false,
    "title": "Sufis: The People of the Path, Vol 1",
    "file": "Sufis.The People of the Path, Vol 01.pdf",
    "group": "sufi",
@@ -1910,6 +2043,7 @@
   },
   {
    "id": "sufis-the-people-of-the-path-vol-02",
+   "chapters": false,
    "title": "Sufis: The People of the Path, Vol 2",
    "file": "Sufis. The People of the Path, Vol 02.pdf",
    "group": "sufi",
@@ -1923,6 +2057,7 @@
   },
   {
    "id": "the-sun-behind-the-sun-behind-the-sun",
+   "chapters": false,
    "title": "The Sun Behind the Sun Behind the Sun",
    "file": "The Sun Behind the Sun Behind the Sun.pdf",
    "group": "talks",
@@ -1935,6 +2070,7 @@
   },
   {
    "id": "sun-of-consciousness",
+   "chapters": false,
    "title": "Sun of Consciousness",
    "file": "Sun of Consciousness.pdf",
    "group": "talks",
@@ -1948,6 +2084,7 @@
   },
   {
    "id": "the-sun-rises-in-the-evening",
+   "chapters": false,
    "title": "The Sun Rises in the Evening",
    "file": "The Sun Rises in the Evening.pdf",
    "group": "zen",
@@ -1962,6 +2099,7 @@
   },
   {
    "id": "the-supreme-doctrine",
+   "chapters": false,
    "title": "The Supreme Doctrine",
    "file": "The Supreme Doctrine.pdf",
    "group": "indian",
@@ -1975,6 +2113,7 @@
   },
   {
    "id": "the-sword-and-the-lotus",
+   "chapters": false,
    "title": "The Sword and the Lotus",
    "file": "The Sword and the Lotus.pdf",
    "group": "talks",
@@ -1987,6 +2126,7 @@
   },
   {
    "id": "take-it-easy-vol-01",
+   "chapters": false,
    "title": "Take It Easy, Vol 1",
    "file": "Take It Easy, Vol 01.pdf",
    "group": "zen",
@@ -2002,6 +2142,7 @@
   },
   {
    "id": "take-it-easy-vol-02",
+   "chapters": false,
    "title": "Take It Easy, Vol 2",
    "file": "Take It Easy,Vol 02.pdf",
    "group": "zen",
@@ -2017,6 +2158,7 @@
   },
   {
    "id": "the-tantra-vision-vol-01",
+   "chapters": false,
    "title": "The Tantra Vision, Vol 1",
    "file": "The Tantra Vision, Vol 01.pdf",
    "group": "tantra",
@@ -2031,6 +2173,7 @@
   },
   {
    "id": "the-tantra-vision-vol-02",
+   "chapters": false,
    "title": "The Tantra Vision, Vol 2",
    "file": "The Tantra Vision,Vol 02.pdf",
    "group": "tantra",
@@ -2045,6 +2188,7 @@
   },
   {
    "id": "tantra-the-supreme-understanding",
+   "chapters": false,
    "title": "Tantra: The Supreme Understanding",
    "file": "Tantra. The Supreme Understanding.pdf",
    "group": "tantra",
@@ -2059,6 +2203,7 @@
   },
   {
    "id": "tao-the-golden-gate-vol-1",
+   "chapters": false,
    "title": "Tao: The Golden Gate, Vol 1",
    "file": "Tao. The Golden Gate, Vol 1.pdf",
    "group": "tao",
@@ -2072,6 +2217,7 @@
   },
   {
    "id": "tao-the-golden-gate-vol-02",
+   "chapters": false,
    "title": "Tao: The Golden Gate, Vol 2",
    "file": "Tao. The Golden Gate, Vol 02.pdf",
    "group": "tao",
@@ -2085,6 +2231,7 @@
   },
   {
    "id": "tao-the-pathless-path-vol-01",
+   "chapters": false,
    "title": "Tao: The Pathless Path, Vol 1",
    "file": "Tao. The Pathless Path,Vol 01.pdf",
    "group": "tao",
@@ -2098,6 +2245,7 @@
   },
   {
    "id": "tao-the-pathless-path-vol-02",
+   "chapters": false,
    "title": "Tao: The Pathless Path, Vol 2",
    "file": "Tao. The Pathless Path, Vol 02.pdf",
    "group": "tao",
@@ -2111,6 +2259,7 @@
   },
   {
    "id": "tao-the-three-treasures-vol-1",
+   "chapters": false,
    "title": "Tao: The Three Treasures, Vol 1",
    "file": "Tao. The Three Treasures, Vol 1.pdf",
    "group": "tao",
@@ -2124,6 +2273,7 @@
   },
   {
    "id": "tao-the-three-treasures-vol-2",
+   "chapters": false,
    "title": "Tao: The Three Treasures, Vol 2",
    "file": "Tao.The Three Treasures, Vol 2.pdf",
    "group": "tao",
@@ -2137,6 +2287,7 @@
   },
   {
    "id": "tao-the-three-treasures-vol-3",
+   "chapters": false,
    "title": "Tao: The Three Treasures, Vol 3",
    "file": "Tao. The Three Treasures,Vol 3.pdf",
    "group": "tao",
@@ -2150,6 +2301,7 @@
   },
   {
    "id": "tao-the-three-treasures-vol-4",
+   "chapters": false,
    "title": "Tao: The Three Treasures, Vol 4",
    "file": "Tao. The Three Treasures, Vol 4.pdf",
    "group": "tao",
@@ -2163,6 +2315,7 @@
   },
   {
    "id": "that-art-thou",
+   "chapters": false,
    "title": "That Art Thou",
    "file": "That Art Thou.pdf",
    "group": "indian",
@@ -2176,6 +2329,7 @@
   },
   {
    "id": "theologia-mystica",
+   "chapters": false,
    "title": "Theologia Mystica",
    "file": "Theologia Mystica.pdf",
    "group": "west",
@@ -2189,6 +2343,7 @@
   },
   {
    "id": "this-is-it",
+   "chapters": false,
    "title": "This Is It",
    "file": "This Is It.pdf",
    "group": "talks",
@@ -2202,6 +2357,7 @@
   },
   {
    "id": "this-very-body-the-buddha",
+   "chapters": false,
    "title": "This Very Body the Buddha",
    "file": "This Very Body the Buddha.pdf",
    "group": "zen",
@@ -2216,6 +2372,7 @@
   },
   {
    "id": "this-this-a-thousand-times-this-the-very-essence-of-zen",
+   "chapters": false,
    "title": "This, This, A Thousand Times This: The Very Essence of Zen",
    "file": "This, This, A Thousand Times This. The Very Essence of Zen.pdf",
    "group": "zen",
@@ -2230,6 +2387,7 @@
   },
   {
    "id": "the-tongue-tip-taste-of-tao",
+   "chapters": false,
    "title": "The Tongue-Tip Taste of Tao",
    "file": "The Tongue-Tip Taste of Tao.pdf",
    "group": "tao",
@@ -2243,6 +2401,7 @@
   },
   {
    "id": "the-transmission-of-the-lamp",
+   "chapters": false,
    "title": "The Transmission of the Lamp",
    "file": "The Transmission of the Lamp.pdf",
    "group": "talks",
@@ -2256,6 +2415,7 @@
   },
   {
    "id": "the-true-name-vol-01",
+   "chapters": false,
    "title": "The True Name, Vol 1",
    "file": "The True Name, Vol 01.pdf",
    "group": "sufi",
@@ -2269,6 +2429,7 @@
   },
   {
    "id": "the-true-name-vol-02",
+   "chapters": false,
    "title": "The True Name, Vol 2",
    "file": "The True Name, Vol 02.pdf",
    "group": "sufi",
@@ -2282,6 +2443,7 @@
   },
   {
    "id": "the-true-sage",
+   "chapters": false,
    "title": "The True Sage",
    "file": "The True Sage.pdf",
    "group": "talks",
@@ -2294,6 +2456,7 @@
   },
   {
    "id": "turn-on-tune-in-and-drop-the-lot",
+   "chapters": false,
    "title": "Turn On, Tune In and Drop the Lot",
    "file": "Turn On, Tune In and Drop the Lot.pdf",
    "group": "talks",
@@ -2307,6 +2470,7 @@
   },
   {
    "id": "turning-in",
+   "chapters": false,
    "title": "Turning In",
    "file": "Turning In.pdf",
    "group": "talks",
@@ -2320,6 +2484,7 @@
   },
   {
    "id": "the-ultimate-alchemy-vol-01",
+   "chapters": false,
    "title": "The Ultimate Alchemy, Vol 1",
    "file": "The Ultimate Alchemy,Vol 01.pdf",
    "group": "indian",
@@ -2333,6 +2498,7 @@
   },
   {
    "id": "the-ultimate-alchemy-vol-02",
+   "chapters": false,
    "title": "The Ultimate Alchemy, Vol 2",
    "file": "The Ultimate Alchemy, Vol 02.pdf",
    "group": "indian",
@@ -2346,6 +2512,7 @@
   },
   {
    "id": "unio-mystica-vol-01",
+   "chapters": false,
    "title": "Unio Mystica, Vol 1",
    "file": "Unio Mystica, Vol 01.pdf",
    "group": "sufi",
@@ -2359,6 +2526,7 @@
   },
   {
    "id": "unio-mystica-vol-02",
+   "chapters": false,
    "title": "Unio Mystica, Vol 2",
    "file": "Unio Mystica, Vol 02.pdf",
    "group": "sufi",
@@ -2372,6 +2540,7 @@
   },
   {
    "id": "until-you-die",
+   "chapters": false,
    "title": "Until You Die",
    "file": "Until You Die.pdf",
    "group": "sufi",
@@ -2386,6 +2555,7 @@
   },
   {
    "id": "vedanta-seven-steps-to-samadhi",
+   "chapters": false,
    "title": "Vedanta: Seven Steps to Samadhi",
    "file": "Vedanta. Seven Steps to Samadhi.pdf",
    "group": "indian",
@@ -2399,6 +2569,7 @@
   },
   {
    "id": "vigyan-bhairav-tantra-vol-1",
+   "chapters": false,
    "title": "Vigyan Bhairav Tantra, Vol 1",
    "file": "Vigyan Bhairav Tantra, Vol 1.pdf",
    "group": "tantra",
@@ -2413,6 +2584,7 @@
   },
   {
    "id": "vigyan-bhairav-tantra-vol-02",
+   "chapters": false,
    "title": "Vigyan Bhairav Tantra, Vol 2",
    "file": "Vigyan Bhairav Tantra, Vol 02.pdf",
    "group": "tantra",
@@ -2427,6 +2599,7 @@
   },
   {
    "id": "walk-without-feet-fly-without-wings-and-think-without-mind",
+   "chapters": false,
    "title": "Walk Without Feet, Fly Without Wings and Think Without Mind",
    "file": "Walk Without Feet, Fly Without Wings and Think Without Mind.pdf",
    "group": "zen",
@@ -2441,6 +2614,7 @@
   },
   {
    "id": "walking-in-zen-sitting-in-zen",
+   "chapters": false,
    "title": "Walking in Zen, Sitting in Zen",
    "file": "Walking in Zen, Sitting in Zen.pdf",
    "group": "zen",
@@ -2456,6 +2630,7 @@
   },
   {
    "id": "the-way-of-tao-volume-01",
+   "chapters": false,
    "title": "The Way of Tao, Vol 1",
    "file": "The Way of Tao, Volume 01.pdf",
    "group": "tao",
@@ -2469,6 +2644,7 @@
   },
   {
    "id": "the-way-of-tao-volume-02",
+   "chapters": false,
    "title": "The Way of Tao, Vol 2",
    "file": "The Way of Tao, Volume 02.pdf",
    "group": "tao",
@@ -2482,6 +2658,7 @@
   },
   {
    "id": "what-is-rebellion",
+   "chapters": false,
    "title": "What is Rebellion",
    "file": "What is Rebellion.pdf",
    "group": "life",
@@ -2495,6 +2672,7 @@
   },
   {
    "id": "what-is-is-what-ain-t-ain-t",
+   "chapters": false,
    "title": "What Is, Is, What Ain't, Ain't",
    "file": "What Is, Is, What Ain't, Ain't.pdf",
    "group": "talks",
@@ -2508,6 +2686,7 @@
   },
   {
    "id": "when-the-shoe-fits",
+   "chapters": false,
    "title": "When the Shoe Fits",
    "file": "When the Shoe Fits.pdf",
    "group": "tao",
@@ -2521,6 +2700,7 @@
   },
   {
    "id": "where-are-the-gandhians",
+   "chapters": false,
    "title": "Where are the Gandhians",
    "file": "Where are the Gandhians.pdf",
    "group": "life",
@@ -2533,6 +2713,7 @@
   },
   {
    "id": "the-white-lotus",
+   "chapters": false,
    "title": "The White Lotus",
    "file": "The White Lotus.pdf",
    "group": "zen",
@@ -2547,6 +2728,7 @@
   },
   {
    "id": "the-wild-geese-and-the-water",
+   "chapters": false,
    "title": "The Wild Geese and the Water",
    "file": "The Wild Geese and the Water.pdf",
    "group": "talks",
@@ -2559,6 +2741,7 @@
   },
   {
    "id": "wisdom-of-folly",
+   "chapters": false,
    "title": "Wisdom of Folly",
    "file": "Wisdom of Folly.pdf",
    "group": "talks",
@@ -2572,6 +2755,7 @@
   },
   {
    "id": "the-wisdom-of-the-sands-vol-1",
+   "chapters": false,
    "title": "The Wisdom of the Sands, Vol 1",
    "file": "The Wisdom of the Sands, Vol 1.pdf",
    "group": "sufi",
@@ -2585,6 +2769,7 @@
   },
   {
    "id": "the-wisdom-of-the-sands-vol-2",
+   "chapters": false,
    "title": "The Wisdom of the Sands, Vol 2",
    "file": "The Wisdom of the Sands, Vol 2.pdf",
    "group": "sufi",
@@ -2598,6 +2783,7 @@
   },
   {
    "id": "won-t-you-join-the-dance",
+   "chapters": false,
    "title": "Won't You Join the Dance",
    "file": "Won't You Join the Dance.pdf",
    "group": "talks",
@@ -2611,6 +2797,7 @@
   },
   {
    "id": "yakusan-straight-to-the-point-of-enlightenment",
+   "chapters": false,
    "title": "Yakusan: Straight to the Point of Enlightenment",
    "file": "Yakusan. Straight to the Point of Enlightenment.pdf",
    "group": "zen",
@@ -2625,6 +2812,7 @@
   },
   {
    "id": "yoga1",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 1",
    "file": "Yoga1.pdf",
    "group": "indian",
@@ -2638,6 +2826,7 @@
   },
   {
    "id": "yoga2",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 2",
    "file": "Yoga2.pdf",
    "group": "indian",
@@ -2651,6 +2840,7 @@
   },
   {
    "id": "yoga3",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 3",
    "file": "Yoga3.pdf",
    "group": "indian",
@@ -2664,6 +2854,7 @@
   },
   {
    "id": "yoga4",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 4",
    "file": "Yoga4.pdf",
    "group": "indian",
@@ -2677,6 +2868,7 @@
   },
   {
    "id": "yoga5",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 5",
    "file": "Yoga5.pdf",
    "group": "indian",
@@ -2690,6 +2882,7 @@
   },
   {
    "id": "yoga6",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 6",
    "file": "Yoga6.pdf",
    "group": "indian",
@@ -2703,6 +2896,7 @@
   },
   {
    "id": "yoga7",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 7",
    "file": "Yoga7.pdf",
    "group": "indian",
@@ -2716,6 +2910,7 @@
   },
   {
    "id": "yoga8",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 8",
    "file": "Yoga8.pdf",
    "group": "indian",
@@ -2729,6 +2924,7 @@
   },
   {
    "id": "yoga9",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 9",
    "file": "Yoga9.pdf",
    "group": "indian",
@@ -2742,6 +2938,7 @@
   },
   {
    "id": "yoga10",
+   "chapters": false,
    "title": "Yoga: The Alpha and the Omega, Vol 10",
    "file": "Yoga10.pdf",
    "group": "indian",
@@ -2755,6 +2952,7 @@
   },
   {
    "id": "you-ain-t-seen-nothin-yet",
+   "chapters": false,
    "title": "You Ain't Seen Nothin Yet",
    "file": "You Ain't Seen Nothin Yet.pdf",
    "group": "talks",
@@ -2767,6 +2965,7 @@
   },
   {
    "id": "zarathustra-a-god-that-can-dance",
+   "chapters": false,
    "title": "Zarathustra: A God That Can Dance",
    "file": "Zarathustra. A God That Can Dance.pdf",
    "group": "west",
@@ -2782,6 +2981,7 @@
   },
   {
    "id": "zarathustra-the-laughing-prophet",
+   "chapters": false,
    "title": "Zarathustra: The Laughing Prophet",
    "file": "Zarathustra. The Laughing Prophet.pdf",
    "group": "west",
@@ -2797,6 +2997,7 @@
   },
   {
    "id": "the-zen-manifesto-freedom-from-oneself",
+   "chapters": false,
    "title": "The Zen Manifesto: Freedom From Oneself",
    "file": "The Zen Manifesto. Freedom From Oneself.pdf",
    "group": "zen",
@@ -2812,6 +3013,7 @@
   },
   {
    "id": "zen-the-diamond-thunderbolt",
+   "chapters": false,
    "title": "Zen: The Diamond Thunderbolt",
    "file": "Zen. The Diamond Thunderbolt.pdf",
    "group": "zen",
@@ -2826,6 +3028,7 @@
   },
   {
    "id": "zen-the-mystery-and-the-poetry-of-the-beyond",
+   "chapters": false,
    "title": "Zen: The Mystery and The Poetry of the Beyond",
    "file": "Zen. The Mystery and The Poetry of the Beyond.pdf",
    "group": "zen",
@@ -2840,6 +3043,7 @@
   },
   {
    "id": "zen-the-quantum-leap-from-mind-to-no-mind",
+   "chapters": false,
    "title": "Zen: The Quantum Leap From Mind to No-Mind",
    "file": "Zen. The Quantum Leap From Mind to No-Mind.pdf",
    "group": "zen",
@@ -2854,6 +3058,7 @@
   },
   {
    "id": "zen-the-solitary-bird-cuckoo-of-the-forest",
+   "chapters": false,
    "title": "Zen: The Solitary Bird, Cuckoo of the Forest",
    "file": "Zen.The Solitary Bird, Cuckoo of the Forest.pdf",
    "group": "zen",
@@ -2868,6 +3073,7 @@
   },
   {
    "id": "zen-the-special-transmission",
+   "chapters": false,
    "title": "Zen: The Special Transmission",
    "file": "Zen. The Special Transmission.pdf",
    "group": "zen",
@@ -2882,6 +3088,7 @@
   },
   {
    "id": "zen-zest-zip-zap-and-zing",
+   "chapters": false,
    "title": "Zen: Zest, Zip, Zap and Zing",
    "file": "Zen. Zest,Zip,Zap and Zing.pdf",
    "group": "zen",
@@ -2897,6 +3104,7 @@
   },
   {
    "id": "the-zero-experience",
+   "chapters": false,
    "title": "The Zero Experience",
    "file": "The Zero Experience.pdf",
    "group": "talks",
