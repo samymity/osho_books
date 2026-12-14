@@ -1225,7 +1225,7 @@
   },
   {
    "id": "hsin-hsin-ming-the-book-of-nothing",
-   "chapters": false,
+   "chapters": true,
    "title": "Hsin Hsin Ming: The Book of Nothing",
    "file": "Hsin Hsin Ming. The Book of Nothing.pdf",
    "group": "zen",
@@ -1625,7 +1625,7 @@
   },
   {
    "id": "no-water-no-moon",
-   "chapters": false,
+   "chapters": true,
    "title": "No Water, No Moon",
    "file": "No Water, No Moon.pdf",
    "group": "zen",
@@ -2188,7 +2188,7 @@
   },
   {
    "id": "tantra-the-supreme-understanding",
-   "chapters": false,
+   "chapters": true,
    "title": "Tantra: The Supreme Understanding",
    "file": "Tantra. The Supreme Understanding.pdf",
    "group": "tantra",

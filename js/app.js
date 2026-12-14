@@ -273,11 +273,109 @@
     });
   }
 
+  /* ---------- Connections between mapped books ---------- */
+  function shortTitle(t) { return t.replace(/^The /, '').split(/[.:]/)[0].trim(); }
+  function renderConnections(sel) {
+    stopScrollSave();
+    var books = mappedBooks();
+    setHeader('Connections', books.length + ' mapped books, linked by the ideas they share');
+    $view.innerHTML = '<p class="empty">Loading…</p>';
+    var want = location.hash;
+    Promise.all([getJson('data/themes.json')].concat(books.map(function (b) {
+      return getJson('data/chapters/' + encodeURIComponent(b.id) + '.map.json').catch(function () { return null; });
+    }))).then(function (r) {
+      if (location.hash !== want) return;
+      var themes = r[0], maps = r.slice(1);
+      var bk = books.map(function (b, i) { return { b: b, m: maps[i], label: shortTitle(b.title) }; }).filter(function (x) { return x.m; });
+      var count = {};
+      themes.forEach(function (t) { count[t.id] = bk.map(function (x) { var th = (x.m.themes || []).filter(function (y) { return y.id === t.id; })[0]; return th ? th.parts.length : 0; }); });
+      themes = themes.filter(function (t) { return count[t.id].some(Boolean); });
+      var tot = function (id) { return count[id].reduce(function (a, c) { return a + c; }, 0); };
+      var shared = themes.filter(function (t) { return count[t.id].every(Boolean); }).sort(function (a, c) { return tot(c.id) - tot(a.id); });
+      var W = 360, C = W / 2, R = 128, rb = 56;
+      var tp = themes.map(function (t, i) { var a = -Math.PI / 2 + i / themes.length * 2 * Math.PI; return { t: t, x: C + R * Math.cos(a), y: C + R * Math.sin(a), a: a }; });
+      var bp = bk.map(function (x, i) { var a = -Math.PI / 2 + (i + 0.5) / bk.length * 2 * Math.PI; return { x: C + rb * Math.cos(a), y: C + rb * Math.sin(a) }; });
+      var lines = '';
+      tp.forEach(function (p) {
+        bk.forEach(function (x, j) {
+          var n = count[p.t.id][j]; if (!n) return;
+          lines += '<line data-t="' + p.t.id + '" data-b="' + j + '" x1="' + bp[j].x.toFixed(1) + '" y1="' + bp[j].y.toFixed(1) + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '" stroke="' + p.t.color + '" stroke-width="' + (1 + n / 3).toFixed(1) + '"/>';
+        });
+      });
+      var nodes = tp.map(function (p) {
+        var nr = 6 + Math.sqrt(tot(p.t.id)) * 1.3, off = R + nr + 6;
+        var lx = C + off * Math.cos(p.a), ly = C + off * Math.sin(p.a) + (Math.abs(Math.cos(p.a)) < 0.3 ? (Math.sin(p.a) < 0 ? -4 : 10) : 0);
+        var anchor = Math.abs(Math.cos(p.a)) < 0.3 ? 'middle' : (Math.cos(p.a) > 0 ? 'start' : 'end');
+        return '<g class="cn-theme" data-t="' + p.t.id + '" tabindex="0" role="button" aria-label="' + esc(p.t.name) + '"><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + nr.toFixed(1) + '" fill="' + p.t.color + '"/>' +
+          '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(p.t.short || p.t.name) + '</text></g>';
+      }).join('') + bk.map(function (x, j) {
+        return '<g class="cn-book" data-b="' + j + '" tabindex="0" role="button" aria-label="' + esc(x.b.title) + '"><circle cx="' + bp[j].x.toFixed(1) + '" cy="' + bp[j].y.toFixed(1) + '" r="13"/><text x="' + bp[j].x.toFixed(1) + '" y="' + (bp[j].y + 4).toFixed(1) + '" text-anchor="middle">' + (j + 1) + '</text></g>';
+      }).join('');
+      var grid = '<div class="cgrid" style="grid-template-columns:minmax(0,1fr) repeat(' + bk.length + ',38px)"><span></span>' + bk.map(function (x, j) { return '<span class="cg-b">' + (j + 1) + '</span>'; }).join('') +
+        themes.map(function (t) {
+          var mx = Math.max.apply(null, count[t.id]);
+          return '<button class="cg-t" data-t="' + t.id + '"><i style="background:' + t.color + '"></i>' + esc(t.name) + '</button>' + count[t.id].map(function (n) {
+            return n ? '<button class="cg-c" data-t="' + t.id + '" style="background:' + t.color + ';opacity:' + (0.3 + 0.7 * n / Math.max(mx, 1)).toFixed(2) + '">' + n + '</button>' : '<span class="cg-c empty"></span>';
+          }).join('');
+        }).join('') + '</div>';
+      $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'Books</button>' +
+        '<p class="viz-note">Each colored dot on the ring is an idea; the numbered dots in the middle are books. A line means the book talks about that idea, and thicker lines mean more parts. Tap an idea or a book.</p>' +
+        '<div class="cn-wrap"><svg class="cn" viewBox="-62 -14 ' + (W + 124) + ' ' + (W + 28) + '">' + '<g class="cn-lines">' + lines + '</g>' + nodes + '</svg></div>' +
+        '<ol class="cn-legend">' + bk.map(function (x, j) { return '<li><button data-b="' + j + '"><b>' + (j + 1) + '</b>' + esc(x.b.title) + '</button></li>'; }).join('') + '</ol>' +
+        '<div id="cn-detail"></div>' +
+        (shared.length ? '<p class="cn-shared">Strongest threads through every book: ' + shared.slice(0, 5).map(function (t) { return '<button class="linkish" data-t="' + t.id + '">' + esc(t.short || t.name) + '</button>'; }).join(', ') + '.</p>' : '') +
+        '<h3 class="section-title">Ideas × books</h3>' + grid;
+      document.getElementById('back').addEventListener('click', function () { go('#/books'); });
+      var svg = $view.querySelector('.cn');
+      function highlight(kind, v) {
+        svg.classList.toggle('focus', !!kind);
+        svg.querySelectorAll('line').forEach(function (l) { l.classList.toggle('on', kind === 't' ? l.dataset.t === v : kind === 'b' ? l.dataset.b === String(v) : false); });
+        svg.querySelectorAll('.cn-theme').forEach(function (g) { g.classList.toggle('on', kind === 't' ? g.dataset.t === v : kind === 'b' ? count[g.dataset.t][v] > 0 : false); });
+        svg.querySelectorAll('.cn-book').forEach(function (g) { g.classList.toggle('on', kind === 'b' ? g.dataset.b === String(v) : kind === 't' ? count[v][+g.dataset.b] > 0 : false); });
+      }
+      function showTheme(id) {
+        var t = themes.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+        highlight('t', id);
+        document.getElementById('cn-detail').innerHTML = '<div class="cn-card" style="--tc:' + t.color + '"><h3><i></i>' + esc(t.name) + '</h3><p>' + esc(t.about) + '</p>' +
+          bk.map(function (x, j) {
+            var th = (x.m.themes || []).filter(function (y) { return y.id === id; })[0];
+            if (!th) return '';
+            return '<h4>' + (j + 1) + '. ' + esc(x.b.title) + ' <small>' + th.parts.length + ' parts</small></h4><ol class="twigs">' + th.parts.slice(0, 4).map(function (p) {
+              var c = x.m.chapters.filter(function (cc) { return cc.n === p[0]; })[0], s = c && c.sections[p[1] - 1];
+              return s ? '<li><a href="' + partHref(x.b.id, p[0], p[1]) + '"><span class="twig-title">' + esc(s.title) + '</span><span class="twig-gist">' + esc(s.gist) + '</span></a></li>' : '';
+            }).join('') + '</ol>' + (th.parts.length > 4 ? '<a class="cn-more" href="#/read/' + encodeURIComponent(x.b.id) + '/themes">All ' + th.parts.length + ' in this book →</a>' : '');
+          }).join('') + '</div>';
+        document.getElementById('cn-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function showBook(j) {
+        var x = bk[j]; highlight('b', j);
+        var ts = themes.filter(function (t) { return count[t.id][j]; }).sort(function (a, c) { return count[c.id][j] - count[a.id][j]; });
+        document.getElementById('cn-detail').innerHTML = '<div class="cn-card"><h3>' + (j + 1) + '. ' + esc(x.b.title) + '</h3><p>' + esc(x.m.essence || '') + '</p>' +
+          '<div class="cn-chips">' + ts.map(function (t) { return '<button class="chip" data-t="' + t.id + '"><i style="background:' + t.color + '"></i>' + esc(t.short || t.name) + '<span class="n">' + count[t.id][j] + '</span></button>'; }).join('') + '</div>' +
+          '<a class="btn primary read-ch" href="#/read/' + encodeURIComponent(x.b.id) + '/river">Open its river map</a></div>';
+        bindT(document.getElementById('cn-detail'));
+        document.getElementById('cn-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function bindT(root) {
+        root.querySelectorAll('[data-t]').forEach(function (el) { if (el.tagName === 'line') return; el.addEventListener('click', function () { showTheme(el.dataset.t); }); });
+      }
+      bindT($view.querySelector('.cn')); bindT($view.querySelector('.cgrid')); var sh = $view.querySelector('.cn-shared'); if (sh) bindT(sh);
+      $view.querySelectorAll('[data-b]').forEach(function (el) { if (el.tagName === 'line') return; el.addEventListener('click', function () { showBook(+el.dataset.b); }); });
+      if (sel) showTheme(sel);
+    }).catch(function () { $view.innerHTML = '<p class="empty">Could not load the connections. Check your connection.</p>'; });
+  }
+
   /* ---------- Routing ---------- */
   function route() {
     var parts = (location.hash || '#/books').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     var tab = ['books', 'keywords', 'teachings'].indexOf(parts[0]) >= 0 ? parts[0] : 'books';
     stopListen();
+    if (parts[0] === 'connections') {
+      document.body.classList.remove('reading');
+      document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
+      renderConnections(parts[1]);
+      return;
+    }
     if (parts[0] === 'search') {
       document.body.classList.remove('reading');
       document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
@@ -328,7 +426,9 @@
     var html = '<div class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search titles or keywords" value="' + esc(ui.query) + '" autocomplete="off"></div>' +
       '<div class="chips">' + chips.map(function (c) {
         return '<button class="chip' + (ui.filter === c[0] ? ' on' : '') + '" data-filter="' + c[0] + '">' + c[1] + '<span class="n">' + c[2] + '</span></button>';
-      }).join('') + '</div><div id="deep"></div><div id="idea-box"></div><div id="groups"></div>' +
+      }).join('') + '</div><div id="deep"></div><div id="idea-box"></div>' +
+      '<a class="conn-link" id="conn-link" href="#/connections"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l3.8 9M17 7l-3.8 9M7.2 6h9.6"/></svg><span><strong>Connections map</strong><small>See how ' + mappedBooks().length + ' mapped books link through shared ideas</small></span></a>' +
+      '<div id="groups"></div>' +
       '<div class="row-actions"><button class="link-btn" id="manage-groups">Manage groups</button><button class="link-btn" id="expand-all">Expand all</button></div>';
     $view.innerHTML = html;
     renderGroupList();
@@ -336,6 +436,7 @@
       var q = ui.query.trim();
       document.getElementById('deep').innerHTML = q.length > 1 ? '<a class="btn deep-search" href="#/search/' + encodeURIComponent(q) + '">' + ICON.search + 'Search inside books for “' + esc(q) + '”</a>' : '';
       document.getElementById('idea-box').classList.toggle('hidden', !!q || ui.filter !== 'all');
+      document.getElementById('conn-link').classList.toggle('hidden', !!q || ui.filter !== 'all' || mappedBooks().length < 2);
     }
     updTop();
     renderIdeaCard(document.getElementById('idea-box'));
