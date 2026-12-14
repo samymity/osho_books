@@ -89,12 +89,14 @@ def main(pdf):
         rest = body[1:]
         date_re = r"^\d{1,2} [A-Z][a-z]+ (19|20)\d\d\b"
         # Titles can wrap onto the next line(s) before the date line.
-        while rest and not re.match(date_re, rest[0]) and len(rest[0]) < 80 and (
-                not ch_title.strip() or ch_title.rstrip().endswith((",", ":", ";", "-", "–", "and", "the", "of"))
+        # Only join when a date line follows soon, so body text never ends up in the title.
+        dated = any(re.match(date_re, l) for l in rest[:4])
+        while dated and rest and not re.match(date_re, rest[0]) and len(rest[0]) < 80 and (
+                not ch_title.strip() or re.search(r"([,:;\-–]|\b(and|the|of))$", ch_title.rstrip())
                 or rest[0][:1].islower()):
             ch_title = (ch_title.strip() + " " + rest[0]).strip()
             rest = rest[1:]
-        if rest and re.match(r"^\d{1,2} [A-Z][a-z]+ (19|20)\d\d\b", rest[0]) and len(rest[0]) < 80:
+        if rest and re.match(date_re, rest[0]) and len(rest[0]) < 80:
             date, rest = rest[0], rest[1:]
         ch_title = ch_title.strip().rstrip(",;:–-").strip() or f"Talk {len(chapters) + 1}"
         clean = [l for l in rest

@@ -189,8 +189,12 @@ def main():
         map_kind = None
         map_path = os.path.join(ROOT, "data", "chapters", slug(stem) + ".map.json")
         if os.path.exists(map_path):
-            with open(map_path, encoding="utf-8") as mf:
-                map_kind = "auto" if json.load(mf).get("auto") else "hand"
+            try:
+                with open(map_path, encoding="utf-8") as mf:
+                    m = json.load(mf)
+                map_kind = "auto" if isinstance(m, dict) and m.get("auto") else "hand"
+            except (OSError, ValueError) as e:
+                print(f"  skipped bad map {map_path}: {e}")
         books.append({
             "id": slug(stem),
             "chapters": has_chapters,

@@ -28,7 +28,7 @@ CH = os.path.join(ROOT, "data", "chapters")
 Q_RE = re.compile(r"^Question\s+\d+\s*[:.\-]?\s*", re.I)
 NTH_RE = re.compile(r"^The\s+(\w+|last)\s+question\s*[:.]?\s*", re.I)
 SALUTE_RE = re.compile(
-    r"^((MY\s+)?BELOVED\s+(OSHO|MASTER|BHAGWAN)|DEAR\s+(OSHO|MASTER|BHAGWAN)|OSHO|BHAGWAN|MASTER)\s*[,.:!\-]*\s*", re.I)
+    r"^((MY\s+)?BELOVED\s+(OSHO|MASTER|BHAGWAN)|DEAR\s+(OSHO|MASTER|BHAGWAN)|OSHO|BHAGWAN|MASTER)\b\s*[,.:!\-]*\s*", re.I)
 
 PROPER = ["Osho", "Buddha", "Buddhas", "Jesus", "Christ", "God", "Zen", "Tao", "Krishna", "Mahavira",
           "Lao Tzu", "Chuang Tzu", "Patanjali", "Kabir", "Nanak", "Meera", "Sufi", "Sufis", "Hindu",
@@ -89,10 +89,6 @@ def clip(s, limit):
         return s
     cut = s[:limit].rsplit(" ", 1)[0].rstrip(",;:-–— ")
     return cut + "…"
-
-
-def block_text(b):
-    return b["text"] if b["type"] == "p" else " ".join(b["lines"])
 
 
 def is_question(b):
@@ -266,10 +262,10 @@ def main():
         mpath = os.path.join(CH, bid + ".map.json")
         hand = False
         if os.path.exists(mpath):
-            with open(mpath) as f:
+            with open(mpath, encoding="utf-8") as f:
                 old = json.load(f)
             hand = not old.get("auto")
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             d = json.load(f)
         if hand:
             m = old
@@ -280,11 +276,11 @@ def main():
                 chs.append({"n": c["n"], "key": chapter_key(c["blocks"], parts),
                             "sections": [{"at": at, "title": t, "gist": g} for at, t, g in parts]})
             m = {"book": bid, "auto": True, "chapters": chs}
-            with open(mpath, "w") as f:
+            with open(mpath, "w", encoding="utf-8") as f:
                 json.dump(m, f, ensure_ascii=False, separators=(",", ":"))
             made += 1
         index.append([bid, 0 if hand else 1, [[c["n"], [[s["title"], s["gist"]] for s in c.get("sections", [])]] for c in m["chapters"]]])
-    with open(os.path.join(ROOT, "data", "parts.json"), "w") as f:
+    with open(os.path.join(ROOT, "data", "parts.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False, separators=(",", ":"))
     print("auto maps written:", made, "books indexed:", len(index))
 
