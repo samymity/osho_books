@@ -120,7 +120,7 @@
     document.body.classList.toggle('reading', parts[0] === 'read' && /^\d+$/.test(parts[2] || ''));
     if (parts[0] === 'read') {
       document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
-      if (VIEWS[parts[2]]) VIEWS[parts[2]](parts[1]);
+      if (Object.prototype.hasOwnProperty.call(VIEWS, parts[2])) VIEWS[parts[2]](parts[1]);
       else parts[2] ? renderChapter(parts[1], +parts[2], parts[3] ? +parts[3] : 0) : renderContents(parts[1]);
       return;
     }
