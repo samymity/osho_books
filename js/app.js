@@ -545,7 +545,7 @@
             '<span class="toc-meta">' + esc(c.date.replace(/ in .*$/, '')) + (c.date ? ' · ' : '') + c.minutes + ' min' +
             (c.sections ? ' · ' + c.sections.length + ' parts' : '') + '</span></span>';
           if (!c.sections) return '<li><a href="' + href + '" class="' + (done ? 'done' : '') + '">' + head + '</a></li>';
-          return '<li><details' + (openCh[c.n] ? ' open' : '') + ' data-ch="' + c.n + '"><summary class="' + (done ? 'done' : '') + '">' + head + ICON.chev + '</summary>' +
+          return '<li><details' + (openCh[id + '/' + c.n] ? ' open' : '') + ' data-ch="' + c.n + '"><summary class="' + (done ? 'done' : '') + '">' + head + ICON.chev + '</summary>' +
             '<div class="branch"><p class="key-idea">' + esc(c.key) + '</p>' +
             '<ol class="twigs">' + c.sections.map(function (s, k) {
               return '<li><a href="' + href + '/' + (k + 1) + '"><span class="twig-title">' + esc(s.title) + '</span><span class="twig-gist">' + esc(s.gist) + '</span></a></li>';
@@ -554,7 +554,7 @@
         }).join('') + '</ol>';
       document.getElementById('back').addEventListener('click', function () { go('#/books'); });
       $view.querySelectorAll('details[data-ch]').forEach(function (el) {
-        el.addEventListener('toggle', function () { openCh[el.dataset.ch] = el.open; });
+        el.addEventListener('toggle', function () { openCh[id + '/' + el.dataset.ch] = el.open; });
       });
       var ta = document.getElementById('tree-all');
       if (ta) ta.addEventListener('click', function () {
