@@ -118,7 +118,7 @@
     document.body.classList.toggle('reading', parts[0] === 'read' && !!parts[2]);
     if (parts[0] === 'read') {
       document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
-      parts[2] ? renderChapter(parts[1], +parts[2]) : renderContents(parts[1]);
+      parts[2] ? renderChapter(parts[1], +parts[2], parts[3] ? +parts[3] : 0) : renderContents(parts[1]);
       return;
     }
     stopScrollSave();
@@ -504,7 +504,16 @@
   var chapterCache = {};
   function loadChapters(id) {
     if (chapterCache[id]) return Promise.resolve(chapterCache[id]);
-    return getJson('data/chapters/' + encodeURIComponent(id) + '.json').then(function (d) { chapterCache[id] = d; return d; });
+    var base = 'data/chapters/' + encodeURIComponent(id);
+    return Promise.all([
+      getJson(base + '.json'),
+      getJson(base + '.map.json').catch(function () { return null; })
+    ]).then(function (r) {
+      var d = r[0];
+      if (r[1]) r[1].chapters.forEach(function (m) { var c = d.chapters[m.n - 1]; if (c) { c.key = m.key; c.sections = m.sections; } });
+      d.essence = r[1] && r[1].essence;
+      chapterCache[id] = d; return d;
+    });
   }
   function readInfo(id) { return state.reading[id] || (state.reading[id] = { last: 0, done: [], pos: {} }); }
 
@@ -518,6 +527,7 @@
     loadChapters(id).then(function (d) {
       if (location.hash !== want) return;
       var info = readInfo(id);
+      var hasMap = d.chapters.some(function (c) { return c.sections; });
       var mins = d.chapters.reduce(function (a, c) { return a + c.minutes; }, 0);
       setHeader(b.title, d.chapters.length + ' chapters · about ' + Math.round(mins / 60) + ' hours');
       var cont = info.last ? d.chapters.filter(function (c) { return c.n === info.last; })[0] : null;
@@ -526,20 +536,40 @@
         '<p class="progress-line">' + info.done.length + ' of ' + d.chapters.length + ' chapters read</p></div></div>' +
         '<a class="btn primary full continue" href="#/read/' + encodeURIComponent(id) + '/' + (cont ? cont.n : 1) + '">' +
         (cont ? 'Continue: Chapter ' + cont.n + ', ' + esc(cont.title) : 'Start reading: Chapter 1') + '</a>' +
-        '<h3 class="section-title">Chapters</h3><ol class="toc">' + d.chapters.map(function (c) {
-          var done = info.done.indexOf(c.n) >= 0;
-          return '<li><a href="#/read/' + encodeURIComponent(id) + '/' + c.n + '" class="' + (done ? 'done' : '') + '">' +
-            '<span class="toc-n">' + (done ? '✓' : c.n) + '</span><span class="toc-text"><span class="toc-title">' + esc(c.title) + '</span>' +
-            '<span class="toc-meta">' + esc(c.date.replace(/ in .*$/, '')) + (c.date ? ' · ' : '') + c.minutes + ' min read</span></span></a></li>';
+        (d.essence ? '<div class="essence"><span>The book in one line</span>' + esc(d.essence) + '</div>' : '') +
+        '<div class="row-actions"><h3 class="section-title" style="margin:18px 4px 10px">' + (hasMap ? 'Book map' : 'Chapters') + '</h3>' +
+        (hasMap ? '<button class="link-btn" id="tree-all">Open all</button>' : '') + '</div>' +
+        '<ol class="toc tree">' + d.chapters.map(function (c) {
+          var done = info.done.indexOf(c.n) >= 0, href = '#/read/' + encodeURIComponent(id) + '/' + c.n;
+          var head = '<span class="toc-n">' + (done ? '✓' : c.n) + '</span><span class="toc-text"><span class="toc-title">' + esc(c.title) + '</span>' +
+            '<span class="toc-meta">' + esc(c.date.replace(/ in .*$/, '')) + (c.date ? ' · ' : '') + c.minutes + ' min' +
+            (c.sections ? ' · ' + c.sections.length + ' parts' : '') + '</span></span>';
+          if (!c.sections) return '<li><a href="' + href + '" class="' + (done ? 'done' : '') + '">' + head + '</a></li>';
+          return '<li><details' + (openCh[c.n] ? ' open' : '') + ' data-ch="' + c.n + '"><summary class="' + (done ? 'done' : '') + '">' + head + ICON.chev + '</summary>' +
+            '<div class="branch"><p class="key-idea">' + esc(c.key) + '</p>' +
+            '<ol class="twigs">' + c.sections.map(function (s, k) {
+              return '<li><a href="' + href + '/' + (k + 1) + '"><span class="twig-title">' + esc(s.title) + '</span><span class="twig-gist">' + esc(s.gist) + '</span></a></li>';
+            }).join('') + '</ol>' +
+            '<a class="btn primary read-ch" href="' + href + '">Read chapter ' + c.n + '</a></div></details></li>';
         }).join('') + '</ol>';
       document.getElementById('back').addEventListener('click', function () { go('#/books'); });
+      $view.querySelectorAll('details[data-ch]').forEach(function (el) {
+        el.addEventListener('toggle', function () { openCh[el.dataset.ch] = el.open; });
+      });
+      var ta = document.getElementById('tree-all');
+      if (ta) ta.addEventListener('click', function () {
+        var all = $view.querySelectorAll('details[data-ch]'), anyClosed = [].some.call(all, function (x) { return !x.open; });
+        all.forEach(function (x) { x.open = anyClosed; });
+        ta.textContent = anyClosed ? 'Close all' : 'Open all';
+      });
     }).catch(function () { $view.innerHTML = '<p class="empty">Could not load the chapters. Check your connection.</p>'; });
   }
 
+  var openCh = {};
   var scrollSaver = null;
   function stopScrollSave() { if (scrollSaver) { window.removeEventListener('scroll', scrollSaver); scrollSaver = null; } }
 
-  function renderChapter(id, n) {
+  function renderChapter(id, n, sec) {
     var b = bookById[id];
     stopScrollSave();
     if (!b || !b.chapters) { go('#/books'); return; }
@@ -553,23 +583,31 @@
       setHeader('Chapter ' + n + ' of ' + total, b.title);
       var prev = n > 1 ? d.chapters[n - 2] : null, next = n < total ? d.chapters[n] : null;
       var link = function (x) { return '#/read/' + encodeURIComponent(id) + '/' + x.n; };
+      var secAt = {};
+      (c.sections || []).forEach(function (s, k) { secAt[s.at] = k + 1; });
       $view.innerHTML =
         '<div class="reader-bar"><button class="back" id="toc">' + ICON.back + 'Contents</button>' +
         '<span class="font-ctl"><button id="fs-down" aria-label="Smaller text">A−</button><button id="fs-up" aria-label="Larger text">A+</button></span></div>' +
         '<article class="reader" style="font-size:' + state.fontSize + 'px">' +
         '<p class="ch-kicker">Chapter ' + n + '</p><h2 class="ch-title">' + esc(c.title) + '</h2>' +
         '<p class="ch-meta">' + esc(c.date) + (c.date ? ' · ' : '') + c.minutes + ' min read</p>' +
-        c.blocks.map(function (bl) {
-          return bl.type === 'sutra'
+        (c.sections ? '<div class="in-chapter"><p class="key-idea">' + esc(c.key) + '</p><details><summary>' + c.sections.length + ' parts in this chapter' + ICON.chev + '</summary><ol class="twigs">' +
+          c.sections.map(function (s, k) { return '<li><a href="#" data-jump="' + (k + 1) + '"><span class="twig-title">' + esc(s.title) + '</span><span class="twig-gist">' + esc(s.gist) + '</span></a></li>'; }).join('') +
+          '</ol></details></div>' : '') +
+        c.blocks.map(function (bl, i) {
+          var hk = secAt[i];
+          var head = hk ? '<h3 class="sec-head" id="sec-' + hk + '"><small>Part ' + hk + '</small>' + esc(c.sections[hk - 1].title) + '</h3>' : '';
+          return head + (bl.type === 'sutra'
             ? '<blockquote class="sutra">' + bl.lines.map(esc).join('<br>') + '</blockquote>'
-            : '<p>' + esc(bl.text) + '</p>';
+            : '<p>' + esc(bl.text) + '</p>');
         }).join('') + '</article>' +
         '<div class="ch-nav">' +
         (prev ? '<a class="btn" href="' + link(prev) + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') +
         (next ? '<a class="btn primary" id="next-ch" href="' + link(next) + '"><small>Next</small>' + esc(next.title) + '</a>'
           : '<a class="btn primary" id="next-ch" href="#/read/' + encodeURIComponent(id) + '"><small>Finished</small>Back to contents</a>') +
         '</div>' +
-        '<div class="read-progress"><span id="rp"></span></div>';
+        '<div class="read-progress"><span id="rp"></span></div>' +
+        (c.sections ? '<button class="fab" id="parts-btn" aria-label="Parts of this chapter"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h7"/></svg></button>' : '');
 
       var article = $view.querySelector('.reader');
       function setFont(delta) {
@@ -580,6 +618,30 @@
       document.getElementById('fs-up').addEventListener('click', function () { setFont(1); });
       document.getElementById('toc').addEventListener('click', function () { go('#/read/' + encodeURIComponent(id)); });
       document.getElementById('next-ch').addEventListener('click', function () { markDone(); });
+      function jump(k) {
+        var h = document.getElementById('sec-' + k);
+        if (h) window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 76);
+      }
+      $view.querySelectorAll('[data-jump]').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); jump(+a.dataset.jump); });
+      });
+      var heads = [].slice.call($view.querySelectorAll('.sec-head'));
+      var pb = document.getElementById('parts-btn');
+      if (pb) pb.addEventListener('click', function () {
+        var cur = currentSec();
+        openSheet('<h2>' + esc(c.title) + '</h2><p class="sub">' + esc(c.key) + '</p><ol class="twigs sheet-twigs">' + c.sections.map(function (s, k) {
+          return '<li><a href="#" data-go="' + (k + 1) + '" class="' + (cur === k + 1 ? 'here' : '') + '"><span class="twig-title">' + (k + 1) + '. ' + esc(s.title) + '</span><span class="twig-gist">' + esc(s.gist) + '</span></a></li>';
+        }).join('') + '</ol>');
+        $sheet.querySelectorAll('[data-go]').forEach(function (a) {
+          a.addEventListener('click', function (e) { e.preventDefault(); var k = +a.dataset.go; closeSheet(); setTimeout(function () { jump(k); }, 60); });
+        });
+      });
+      function currentSec() {
+        var k = 0;
+        for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top < 120) k = i + 1; else break; }
+        return k;
+      }
+      var lastSec = -1;
 
       function markDone() { if (info.done.indexOf(n) < 0) { info.done.push(n); save(); } }
       var bar = document.getElementById('rp'), t = 0;
@@ -588,11 +650,16 @@
         var r = max > 0 ? Math.min(1, scrollY / max) : 1;
         bar.style.width = (r * 100) + '%';
         if (max > 0 && r > 0.97) markDone();
+        if (heads.length) {
+          var k = currentSec();
+          if (k !== lastSec) { lastSec = k; $sub.textContent = k ? 'Part ' + k + ': ' + c.sections[k - 1].title : b.title; }
+        }
         clearTimeout(t); t = setTimeout(function () { info.pos[n] = r; save(); }, 300);
       };
       window.addEventListener('scroll', scrollSaver, { passive: true });
       var r0 = info.pos[n] || 0;
       requestAnimationFrame(function () {
+        if (sec) { jump(sec); scrollSaver(); return; }
         window.scrollTo(0, r0 > 0.02 && r0 < 0.97 ? r0 * (document.documentElement.scrollHeight - innerHeight) : 0);
         if (r0 > 0.02 && r0 < 0.97) toast('Back where you left off');
         scrollSaver();
