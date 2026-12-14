@@ -50,7 +50,7 @@
   function uid(p) { return p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function pdfUrl(b) { return encodeURIComponent(b.file); }
   function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function toast(msg) {
     $toast.textContent = msg; $toast.classList.remove('hidden');
     clearTimeout(toast.t); toast.t = setTimeout(function () { $toast.classList.add('hidden'); }, 2200);
@@ -226,7 +226,6 @@
     });
   }
 
-  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function snippet(text, q) {
     var ns = '', map = [];
     for (var k = 0; k < text.length; k++) { var n = norm(text[k]); for (var j = 0; j < n.length; j++) { ns += n[j]; map.push(k); } }
