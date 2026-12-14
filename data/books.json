@@ -1,0 +1,2912 @@
+{
+ "groups": [
+  {
+   "id": "zen",
+   "name": "Zen Masters",
+   "color": "#3f6e5a"
+  },
+  {
+   "id": "tao",
+   "name": "Tao & Chuang Tzu",
+   "color": "#4a6b8a"
+  },
+  {
+   "id": "buddha",
+   "name": "Buddha & Dhammapada",
+   "color": "#b07a24"
+  },
+  {
+   "id": "tantra",
+   "name": "Tantra",
+   "color": "#a33b3b"
+  },
+  {
+   "id": "indian",
+   "name": "Yoga, Upanishads & Gita",
+   "color": "#c2622d"
+  },
+  {
+   "id": "sufi",
+   "name": "Sufis, Kabir & Nanak",
+   "color": "#6b4a8a"
+  },
+  {
+   "id": "west",
+   "name": "Jesus & Western Mystics",
+   "color": "#2f5d7c"
+  },
+  {
+   "id": "talks",
+   "name": "Talks & Answers",
+   "color": "#7a5c3e"
+  },
+  {
+   "id": "early",
+   "name": "Early Talks & Letters",
+   "color": "#8a7a3a"
+  },
+  {
+   "id": "life",
+   "name": "Life, Society & Rebellion",
+   "color": "#8a3a5c"
+  },
+  {
+   "id": "other",
+   "name": "Other Books",
+   "color": "#5a5a5a"
+  }
+ ],
+ "keywords": [
+  {
+   "id": "meditation",
+   "name": "Meditation",
+   "about": "Not concentration or effort, but a relaxed state of no-doing in which you simply watch."
+  },
+  {
+   "id": "awareness",
+   "name": "Awareness",
+   "about": "Being a witness to the body, the mind and the emotions, without judging or identifying."
+  },
+  {
+   "id": "love",
+   "name": "Love",
+   "about": "Love as sharing and freedom rather than possession, need or jealousy."
+  },
+  {
+   "id": "death",
+   "name": "Death",
+   "about": "Seeing death as the climax of life, and learning to die to each moment to live fully."
+  },
+  {
+   "id": "ego",
+   "name": "Ego",
+   "about": "The false self built from comparison and others' opinions, which dissolves in awareness."
+  },
+  {
+   "id": "no-mind",
+   "name": "No-Mind",
+   "about": "The state between and beyond thoughts: Zen's direct pointing to your own nature."
+  },
+  {
+   "id": "enlightenment",
+   "name": "Enlightenment",
+   "about": "Not an achievement but a recognition of what you already are."
+  },
+  {
+   "id": "freedom",
+   "name": "Freedom",
+   "about": "Freedom from conditioning, belief and borrowed knowledge, not only freedom of action."
+  },
+  {
+   "id": "rebellion",
+   "name": "Rebellion",
+   "about": "The individual rebel who transforms himself, as opposed to the political revolutionary."
+  },
+  {
+   "id": "celebration",
+   "name": "Celebration",
+   "about": "Laughter, dance and playfulness as doors to the divine, not obstacles to it."
+  },
+  {
+   "id": "let-go",
+   "name": "Let-go",
+   "about": "Relaxing with life, floating with the river instead of pushing it: the Tao of effortlessness."
+  },
+  {
+   "id": "emptiness",
+   "name": "Emptiness",
+   "about": "Nothingness as spaciousness and freshness, the empty boat that nobody can be angry at."
+  },
+  {
+   "id": "silence",
+   "name": "Silence",
+   "about": "Inner silence as the ground from which truth, love and creativity arise."
+  },
+  {
+   "id": "energy",
+   "name": "Sex & Energy",
+   "about": "Transforming sexual energy into love and consciousness rather than repressing it."
+  },
+  {
+   "id": "devotion",
+   "name": "Devotion & Prayer",
+   "about": "The path of the heart: surrender, prayer and longing for the beloved."
+  },
+  {
+   "id": "esoteric",
+   "name": "Esoteric",
+   "about": "Kundalini, chakras, subtle bodies and the hidden science of inner growth."
+  },
+  {
+   "id": "here-now",
+   "name": "Here & Now",
+   "about": "Living this moment totally, without past or future."
+  },
+  {
+   "id": "zorba-buddha",
+   "name": "Zorba the Buddha",
+   "about": "The new human who enjoys the earth like Zorba and has the inner peace of the Buddha."
+  },
+  {
+   "id": "questions",
+   "name": "Questions & Answers",
+   "about": "Talks in which Osho answers the questions of his listeners."
+  },
+  {
+   "id": "education",
+   "name": "Education & Society",
+   "about": "Osho's views on schools, politics, religion as institution, and social conditioning."
+  }
+ ],
+ "books": [
+  {
+   "id": "the-99names-of-nothingness",
+   "title": "The 99 Names of Nothingness",
+   "file": "The 99Names of Nothingness.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "emptiness"
+   ],
+   "size": 425405,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "above-all-don-t-wobble",
+   "title": "Above All Don't Wobble",
+   "file": "Above All Don't Wobble.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "let-go"
+   ],
+   "size": 566613,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "and-now-and-here",
+   "title": "And Now, And Here",
+   "file": "And Now, And Here.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "here-now"
+   ],
+   "size": 135397,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "be-realistic-plan-for-a-miracle",
+   "title": "Be Realistic: Plan for a Miracle",
+   "file": "Be Realistic. Plan for a Miracle.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 620129,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-beginning-of-the-beginning",
+   "title": "The Beginning of the Beginning",
+   "file": "The Beginning of the Beginning.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 256679,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "believing-the-impossible-before-breakfast",
+   "title": "Believing the Impossible Before Breakfast",
+   "file": "Believing the Impossible Before Breakfast.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 457021,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "beloved-of-my-heart",
+   "title": "Beloved of My Heart",
+   "file": "Beloved of My Heart.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "love"
+   ],
+   "size": 635495,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "blessed-are-the-ignorant",
+   "title": "Blessed Are the Ignorant",
+   "file": "Blessed Are the Ignorant.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 554801,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "bodhidharma",
+   "title": "Bodhidharma",
+   "file": "Bodhidharma.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 1004843,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "books-i-have-loved",
+   "title": "Books I Have Loved",
+   "file": "Books I Have Loved.pdf",
+   "group": "life",
+   "keywords": [
+    "education",
+    "love"
+   ],
+   "size": 364392,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-buddha-disease",
+   "title": "The Buddha Disease",
+   "file": "The Buddha Disease.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 619045,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "come-follow-to-you-vol1",
+   "title": "Come Follow to You, Vol 1",
+   "file": "Come Follow To You vol1.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 611686,
+   "series": "Come Follow to You",
+   "vol": 1
+  },
+  {
+   "id": "come-follow-to-you-vol2",
+   "title": "Come Follow to You, Vol 2",
+   "file": "Come Follow To You vol2.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 631860,
+   "series": "Come Follow to You",
+   "vol": 2
+  },
+  {
+   "id": "come-follow-to-you-vol3",
+   "title": "Come Follow to You, Vol 3",
+   "file": "Come Follow To You vol3.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 540497,
+   "series": "Come Follow to You",
+   "vol": 3
+  },
+  {
+   "id": "come-follow-to-you-vol4",
+   "title": "Come Follow to You, Vol 4",
+   "file": "Come Follow To You vol4.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 618594,
+   "series": "Come Follow to You",
+   "vol": 4
+  },
+  {
+   "id": "a-20cup-of-tea",
+   "title": "A Cup of Tea",
+   "file": "A 20Cup of Tea.pdf",
+   "group": "early",
+   "keywords": [
+    "meditation"
+   ],
+   "size": 538421,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "dance-your-way-to-god",
+   "title": "Dance Your Way to God",
+   "file": "Dance Your Way to God.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "celebration",
+    "devotion"
+   ],
+   "size": 573044,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "death-is-divine",
+   "title": "Death is Divine",
+   "file": "Death is Divine.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "death"
+   ],
+   "size": 952829,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "dhammapadvol1",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 1",
+   "file": "DhammapadVol1.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 617802,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 1
+  },
+  {
+   "id": "dhammapadvol2",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 2",
+   "file": "DhammapadVol2.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 634902,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 2
+  },
+  {
+   "id": "dhammapadvol3",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 3",
+   "file": "DhammapadVol3.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 632892,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 3
+  },
+  {
+   "id": "dhammapadvol4",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 4",
+   "file": "DhammapadVol4.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 650891,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 4
+  },
+  {
+   "id": "dhammapadvol5",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 5",
+   "file": "DhammapadVol5.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 651755,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 5
+  },
+  {
+   "id": "dhammapadvol6",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 6",
+   "file": "DhammapadVol6.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 701088,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 6
+  },
+  {
+   "id": "dhammapadvol7",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 7",
+   "file": "DhammapadVol7.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 569058,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 7
+  },
+  {
+   "id": "dhammapadvol8",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 8",
+   "file": "DhammapadVol8.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 745246,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 8
+  },
+  {
+   "id": "dhammapadvol9",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 9",
+   "file": "DhammapadVol9.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 575666,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 9
+  },
+  {
+   "id": "dhammapadvol10",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 10",
+   "file": "DhammapadVol10.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 761340,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 10
+  },
+  {
+   "id": "dhammapadvol11",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 11",
+   "file": "DhammapadVol11.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 590347,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 11
+  },
+  {
+   "id": "dhammapadvol12",
+   "title": "The Dhammapada: The Way of the Buddha, Vol 12",
+   "file": "DhammapadVol12.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation",
+    "enlightenment"
+   ],
+   "size": 609684,
+   "series": "The Dhammapada: The Way of the Buddha",
+   "vol": 12
+  },
+  {
+   "id": "dimensions-beyond-the-known",
+   "title": "Dimensions Beyond the Known",
+   "file": "Dimensions Beyond the Known.pdf",
+   "group": "early",
+   "keywords": [
+    "meditation"
+   ],
+   "size": 416167,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-discipline-of-transcendencevol1",
+   "title": "The Discipline of Transcendence, Vol 1",
+   "file": "The Discipline of Transcendencevol1.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation"
+   ],
+   "size": 687008,
+   "series": "The Discipline of Transcendence",
+   "vol": 1
+  },
+  {
+   "id": "the-discipline-of-transcendencevol2",
+   "title": "The Discipline of Transcendence, Vol 2",
+   "file": "The Discipline of Transcendencevol2.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation"
+   ],
+   "size": 756106,
+   "series": "The Discipline of Transcendence",
+   "vol": 2
+  },
+  {
+   "id": "the-discipline-of-transcendencevol3",
+   "title": "The Discipline of Transcendence, Vol 3",
+   "file": "The Discipline of Transcendencevol3.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation"
+   ],
+   "size": 690731,
+   "series": "The Discipline of Transcendence",
+   "vol": 3
+  },
+  {
+   "id": "the-discipline-of-transcendencevol4",
+   "title": "The Discipline of Transcendence, Vol 4",
+   "file": "The Discipline of Transcendencevol4.pdf",
+   "group": "buddha",
+   "keywords": [
+    "awareness",
+    "meditation"
+   ],
+   "size": 741005,
+   "series": "The Discipline of Transcendence",
+   "vol": 4
+  },
+  {
+   "id": "dogen-the-zen-master-a-search-and-a-fulfillment",
+   "title": "Dogen, the Zen Master: A Search and a Fulfillment",
+   "file": "Dogen, the Zen Master. A Search and a Fulfillment.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "awareness"
+   ],
+   "size": 422872,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "don-t-bite-my-finger-look-where-i-m-pointing",
+   "title": "Don't Bite My Finger, Look Where I'm Pointing",
+   "file": "Don't Bite My Finger, Look Where I'm Pointing.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 512258,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "don-t-just-do-something-sit-there",
+   "title": "Don't Just Do Something, Sit There",
+   "file": "Don't Just Do Something, Sit There.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "let-go",
+    "silence",
+    "meditation"
+   ],
+   "size": 581280,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "don-t-let-yourself-be-upset-by-the-sutra-rather-upset-the-sutra-yourself",
+   "title": "Don't Let Yourself Be Upset by the Sutra, rather Upset the Sutra Yourself",
+   "file": "Don't Let Yourself Be Upset by the Sutra, rather Upset the Sutra Yourself.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "ego"
+   ],
+   "size": 846171,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "don-t-look-before-you-leap",
+   "title": "Don't Look Before You Leap",
+   "file": "Don't Look Before You Leap.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 581472,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "early-talks",
+   "title": "Early Talks",
+   "file": "Early Talks.pdf",
+   "group": "early",
+   "keywords": [
+    "meditation"
+   ],
+   "size": 386597,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-earthen-lamps",
+   "title": "The Earthen Lamps",
+   "file": "The Earthen Lamps.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "enlightenment"
+   ],
+   "size": 300313,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "ecstasy-the-forgotten-language",
+   "title": "Ecstasy: The Forgotten Language",
+   "file": "Ecstasy-The Forgotten Language.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion",
+    "celebration"
+   ],
+   "size": 600641,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-empty-boat",
+   "title": "The Empty Boat",
+   "file": "The Empty Boat.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 642321,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-eternal-quest",
+   "title": "The Eternal Quest",
+   "file": "The Eternal Quest.pdf",
+   "group": "early",
+   "keywords": [
+    "meditation"
+   ],
+   "size": 467181,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "far-beyond-the-stars",
+   "title": "Far Beyond the Stars",
+   "file": "Far Beyond the Stars.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 544440,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "finger-pointing-to-the-moon",
+   "title": "Finger Pointing to the Moon",
+   "file": "Finger Pointing to the Moon.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 1037246,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "for-madmen-only-price-of-admission-your-mind",
+   "title": "For Madmen Only (Price of Admission: Your Mind)",
+   "file": "For Madmen Only(Price of Admission. Your Mind.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "celebration"
+   ],
+   "size": 543339,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "from-bondage-to-freedom",
+   "title": "From Bondage to Freedom",
+   "file": "From Bondage to Freedom.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "freedom"
+   ],
+   "size": 1649374,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "from-darkness-to-light",
+   "title": "From Darkness to Light",
+   "file": "From Darkness to Light.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "enlightenment"
+   ],
+   "size": 1479239,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "from-death-to-deathlessness",
+   "title": "From Death to Deathlessness",
+   "file": "From Death to Deathlessness.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "death"
+   ],
+   "size": 1879930,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "from-ignorance-to-innocence",
+   "title": "From Ignorance to Innocence",
+   "file": "From Ignorance to Innocence.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1609105,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "from-misery-to-enlightenment",
+   "title": "From Misery to Enlightenment",
+   "file": "From Misery to Enlightenment.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "enlightenment"
+   ],
+   "size": 1671151,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "from-sex-to-superconsciousness",
+   "title": "From Sex to Superconsciousness",
+   "file": "From Sex to Superconsciousness.pdf",
+   "group": "tantra",
+   "keywords": [
+    "energy",
+    "love",
+    "meditation",
+    "awareness"
+   ],
+   "size": 346275,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "from-the-false-to-the-truth",
+   "title": "From the False to the Truth",
+   "file": "From the False to the Truth.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1663887,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "from-unconciousness-to-consciousness",
+   "title": "From Unconsciousness to Consciousness",
+   "file": "From Unconciousness to Consciousness.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "awareness"
+   ],
+   "size": 1392645,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-further-shore",
+   "title": "The Further Shore",
+   "file": "The Further Shore.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 522327,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "get-out-of-your-own-way",
+   "title": "Get Out of Your Own Way",
+   "file": "Get Out of Your Own Way.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "let-go",
+    "ego"
+   ],
+   "size": 604010,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "glimpses-of-a-golden-childhood",
+   "title": "Glimpses of a Golden Childhood",
+   "file": "Glimpses of a Golden Childhood.pdf",
+   "group": "life",
+   "keywords": [
+    "education"
+   ],
+   "size": 1220549,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "god-is-dead-now-zen-is-the-only-living-truth",
+   "title": "God is Dead, Now Zen is the Only Living Truth",
+   "file": "God is Dead, Now Zen is the Only Living Truth.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "here-now",
+    "devotion"
+   ],
+   "size": 726130,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "god-is-not-for-sale",
+   "title": "God Is Not for Sale",
+   "file": "God Is  Not For Sale.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "devotion"
+   ],
+   "size": 547931,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "god-s-got-a-thing-about-you",
+   "title": "God's Got a Thing About you",
+   "file": "God's Got a Thing About you.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "devotion"
+   ],
+   "size": 733989,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-great-challenge",
+   "title": "The Great Challenge",
+   "file": "The Great Challenge.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 529382,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-great-nothing",
+   "title": "The Great Nothing",
+   "file": "The Great Nothing.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "emptiness"
+   ],
+   "size": 527239,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-great-path",
+   "title": "The Great Path",
+   "file": "The Great Path.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 738326,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-great-secret",
+   "title": "The Great Secret",
+   "file": "The Great Secret.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion",
+    "esoteric"
+   ],
+   "size": 712473,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-great-transcendence",
+   "title": "The Great Transcendence",
+   "file": "The Great Transcendence.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 636567,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "osho-thegreatzenmastertahui",
+   "title": "The Great Zen Master Ta Hui",
+   "file": "Osho-TheGreatZenMasterTaHui.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 1804383,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-guest",
+   "title": "The Guest",
+   "file": "The Guest.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 853421,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "guida-spirituale",
+   "title": "Guida Spirituale",
+   "file": "Guida Spirituale.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 844047,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "hallelujah",
+   "title": "Hallelujah!",
+   "file": "Hallelujah!.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "celebration"
+   ],
+   "size": 685581,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "hammer-on-the-rock",
+   "title": "Hammer on the Rock",
+   "file": "Hammer on the Rock.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 586529,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "hari-om-tat-sat",
+   "title": "Hari Om Tat Sat",
+   "file": "Hari Om Tat Sat.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "devotion"
+   ],
+   "size": 971113,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-heartbeat-of-the-absolute",
+   "title": "The Heartbeat of the Absolute",
+   "file": "The Heartbeat of the Absolute.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness",
+    "love"
+   ],
+   "size": 719312,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "hidden-mysteries",
+   "title": "Hidden Mysteries",
+   "file": "Hidden Mysteries.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "esoteric"
+   ],
+   "size": 483430,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "hsin-hsin-ming-the-book-of-nothing",
+   "title": "Hsin Hsin Ming: The Book of Nothing",
+   "file": "Hsin Hsin Ming. The Book of Nothing.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 609104,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "hyakujo-the-everest-of-zen-with-basho-s-haikus",
+   "title": "Hyakujo: The Everest of Zen, with Basho's Haikus",
+   "file": "Hyakujo. The Everest of Zen, with Basho's Haikus.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 441046,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "i-am-that",
+   "title": "I Am That",
+   "file": "I Am That.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 883558,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "i-say-unto-you-vol-1",
+   "title": "I Say Unto You, Vol 1",
+   "file": "I Say Unto You, Vol 1.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 509801,
+   "series": "I Say Unto You",
+   "vol": 1
+  },
+  {
+   "id": "i-say-unto-you-vol-02",
+   "title": "I Say Unto You, Vol 2",
+   "file": "I Say Unto You, Vol 02.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 653218,
+   "series": "I Say Unto You",
+   "vol": 2
+  },
+  {
+   "id": "in-search-of-the-miraculous-vol-1",
+   "title": "In Search of the Miraculous, Vol 1",
+   "file": "In Search of the Miraculous Vol 1.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "esoteric",
+    "awareness"
+   ],
+   "size": 651009,
+   "series": "In Search of the Miraculous",
+   "vol": 1
+  },
+  {
+   "id": "in-search-of-the-miraculous-vol-02",
+   "title": "In Search of the Miraculous, Vol 2",
+   "file": "In Search of the Miraculous Vol 02.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "esoteric",
+    "awareness"
+   ],
+   "size": 735851,
+   "series": "In Search of the Miraculous",
+   "vol": 2
+  },
+  {
+   "id": "the-inner-journey",
+   "title": "The Inner Journey",
+   "file": "The Inner Journey.pdf",
+   "group": "early",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 441584,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "jokes-of-mulla-nasrudin",
+   "title": "Jokes of Mulla Nasrudin",
+   "file": "Jokes of Mulla Nasrudin.pdf",
+   "group": "life",
+   "keywords": [
+    "education",
+    "celebration"
+   ],
+   "size": 183927,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "just-around-the-corner",
+   "title": "Just Around the Corner",
+   "file": "Just Around the Corner.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 311562,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "just-like-that",
+   "title": "Just Like That",
+   "file": "Just Like That.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion",
+    "here-now"
+   ],
+   "size": 561900,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "krishna-the-man-and-his-philosophy",
+   "title": "Krishna: The Man and His Philosophy",
+   "file": "Krishna The Man and His Philosophy.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 1688776,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "kyozan-a-true-man-of-zen",
+   "title": "Kyozan: A True Man of Zen",
+   "file": "Kyozan. A True Man of Zen.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 174383,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "let-go",
+   "title": "Let Go!",
+   "file": "Let Go!.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "let-go"
+   ],
+   "size": 545973,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "light-on-the-path",
+   "title": "Light on the Path",
+   "file": "Light on the Path.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "enlightenment"
+   ],
+   "size": 1383009,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "live-zen",
+   "title": "Live Zen",
+   "file": "Live Zen.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 501461,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-long-the-short-and-the-all",
+   "title": "The Long the Short and the All",
+   "file": "The Long the Short and the All.pdf",
+   "group": "early",
+   "keywords": [
+    "meditation"
+   ],
+   "size": 627713,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-madman-s-guide-to-enlightenment",
+   "title": "The Madman's Guide to Enlightenment",
+   "file": "The Madman's Guide to Enlightenment.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "celebration",
+    "enlightenment"
+   ],
+   "size": 601120,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-mahageeta-vol-01",
+   "title": "The Mahageeta, Vol 1",
+   "file": "The Mahageeta,Vol 01.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 800578,
+   "series": "The Mahageeta",
+   "vol": 1
+  },
+  {
+   "id": "the-messiah-vol-01",
+   "title": "The Messiah, Vol 1",
+   "file": "The Messiah, Vol 01.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 1056439,
+   "series": "The Messiah",
+   "vol": 1
+  },
+  {
+   "id": "the-mustard-seed-my-most-loved-gospel-on-jesus",
+   "title": "The Mustard Seed: My Most Loved Gospel on Jesus",
+   "file": "The Mustard Seed. My Most Loved Gospel on Jesus.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 1143745,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "my-way-the-way-of-the-white-clouds",
+   "title": "My Way: The Way of the White Clouds",
+   "file": "My Way. The Way of the White Clouds.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 568697,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "nansen-the-point-of-departure",
+   "title": "Nansen: The Point of Departure",
+   "file": "Nansen. The Point of Departure.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 428700,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-new-alchemy-to-turn-you-on",
+   "title": "The New Alchemy: To Turn You On",
+   "file": "The New Alchemy. To Turn You On.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "energy"
+   ],
+   "size": 314955,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-new-dawn",
+   "title": "The New Dawn",
+   "file": "The New Dawn.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1266924,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "nirvana-the-last-nightmare",
+   "title": "Nirvana: The Last Nightmare",
+   "file": "Nirvana. The Last Nightmare.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 589686,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-no-book-no-buddha-no-teaching-no-discipline",
+   "title": "The No Book (No Buddha No Teaching, No Discipline)",
+   "file": "The No Book (No Buddha No Teaching, No Discipline).pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "emptiness",
+    "enlightenment"
+   ],
+   "size": 581674,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "no-mind-the-flowers-of-eternity",
+   "title": "No Mind: The Flowers of Eternity",
+   "file": "No Mind. The Flowers of Eternity.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 424264,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "no-water-no-moon",
+   "title": "No Water, No Moon",
+   "file": "No Water, No Moon.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 581901,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "om-shantih-shantih-shantih",
+   "title": "Om Shantih Shantih Shantih",
+   "file": "Om Shantih Shantih Shantih.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "devotion"
+   ],
+   "size": 824153,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-osho-upanishad",
+   "title": "The Osho Upanishad",
+   "file": "The Osho Upanishad.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1856559,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-perfect-master-vol-1",
+   "title": "The Perfect Master, Vol 1",
+   "file": "The Perfect Master,Vol 1.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 642400,
+   "series": "The Perfect Master",
+   "vol": 1
+  },
+  {
+   "id": "the-perfect-master-vol-2",
+   "title": "The Perfect Master, Vol 2",
+   "file": "The Perfect Master, Vol 2.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 616143,
+   "series": "The Perfect Master",
+   "vol": 2
+  },
+  {
+   "id": "the-perfect-way",
+   "title": "The Perfect Way",
+   "file": "The Perfect Way.pdf",
+   "group": "early",
+   "keywords": [
+    "meditation"
+   ],
+   "size": 313399,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-psychology-of-the-esoteric",
+   "title": "The Psychology of the Esoteric",
+   "file": "The Psychology of the Esoteric.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "esoteric"
+   ],
+   "size": 452124,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-rainbow-bridge",
+   "title": "The Rainbow Bridge",
+   "file": "The Rainbow Bridge.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "esoteric"
+   ],
+   "size": 444789,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-razor-s-edge",
+   "title": "The Razor's Edge",
+   "file": "The Razor's Edge.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1125590,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-rebel",
+   "title": "The Rebel",
+   "file": "The Rebel.pdf",
+   "group": "life",
+   "keywords": [
+    "education",
+    "rebellion"
+   ],
+   "size": 1239136,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-rebellious-spirit",
+   "title": "The Rebellious Spirit",
+   "file": "The Rebellious Spirit.pdf",
+   "group": "life",
+   "keywords": [
+    "education",
+    "rebellion"
+   ],
+   "size": 1085100,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "returning-to-the-source",
+   "title": "Returning to the Source",
+   "file": "Returning to the Source.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 579324,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-revolution",
+   "title": "The Revolution",
+   "file": "The Revolution.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion",
+    "rebellion"
+   ],
+   "size": 613400,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "revolution-in-education",
+   "title": "Revolution in Education",
+   "file": "Revolution in Education.pdf",
+   "group": "life",
+   "keywords": [
+    "education",
+    "rebellion"
+   ],
+   "size": 415877,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "a-rose-is-a-rose-is-a-rose",
+   "title": "A Rose is a Rose is a Rose",
+   "file": "A Rose is a Rose is a Rose.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 654886,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-sacred-yes",
+   "title": "The Sacred Yes",
+   "file": "The Sacred Yes.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "devotion"
+   ],
+   "size": 538123,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "sat-chit-anand",
+   "title": "Sat Chit Anand",
+   "file": "Sat Chit Anand.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1228818,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "satyam-shivam-sundram",
+   "title": "Satyam Shivam Sundram",
+   "file": "Satyam Shivam Sundram.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1173100,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "scrawny-to-brawny-the-complete-guide-to-building-muscle-the-natural-way-pdfdrive-com",
+   "title": "Scrawny to Brawny: The Complete Guide to Building Muscle the Natural Way",
+   "file": "Scrawny to Brawny_ The Complete Guide to Building Muscle the Natural Way ( PDFDrive.com ).pdf",
+   "group": "other",
+   "keywords": [],
+   "size": 14838228,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-search",
+   "title": "The Search",
+   "file": "The Search.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "awareness"
+   ],
+   "size": 509957,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-secret",
+   "title": "The Secret",
+   "file": "The Secret.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion",
+    "esoteric"
+   ],
+   "size": 1353372,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-secret-of-secrets-vol-01",
+   "title": "The Secret of Secrets, Vol 1",
+   "file": "The Secret of Secrets,Vol 01.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness",
+    "esoteric"
+   ],
+   "size": 1048444,
+   "series": "The Secret of Secrets",
+   "vol": 1
+  },
+  {
+   "id": "the-secret-of-secrets-vol-02",
+   "title": "The Secret of Secrets, Vol 2",
+   "file": "The Secret of Secrets, Vol 02.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness",
+    "esoteric"
+   ],
+   "size": 964453,
+   "series": "The Secret of Secrets",
+   "vol": 2
+  },
+  {
+   "id": "seeds-of-wisdom",
+   "title": "Seeds of Wisdom",
+   "file": "Seeds of Wisdom.pdf",
+   "group": "early",
+   "keywords": [
+    "meditation"
+   ],
+   "size": 290893,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "sermons-in-stones",
+   "title": "Sermons in Stones",
+   "file": "Sermons in Stones.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1443373,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-shadow-of-the-bamboo",
+   "title": "The Shadow of the Bamboo",
+   "file": "The Shadow of the Bamboo.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 341223,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "silent-period",
+   "title": "Silent Period",
+   "file": "Silent Period.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "silence",
+    "meditation"
+   ],
+   "size": 79046,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "snap-your-fingers-slap-your-face-and-wake-up",
+   "title": "Snap Your Fingers, Slap Your Face and Wake Up!",
+   "file": "Snap Your Fingers, Slap Your Face and Wake Up!.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 398169,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "socrates-poisoned-again-after-2025-centuries",
+   "title": "Socrates Poisoned Again After 2025 Centuries",
+   "file": "Socrates Poisoned Again After 2025 Centuries.pdf",
+   "group": "life",
+   "keywords": [
+    "education",
+    "death"
+   ],
+   "size": 1369702,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "sufis-the-people-of-the-path-vol-01",
+   "title": "Sufis: The People of the Path, Vol 1",
+   "file": "Sufis.The People of the Path, Vol 01.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 1041263,
+   "series": "Sufis: The People of the Path",
+   "vol": 1
+  },
+  {
+   "id": "sufis-the-people-of-the-path-vol-02",
+   "title": "Sufis: The People of the Path, Vol 2",
+   "file": "Sufis. The People of the Path, Vol 02.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 984430,
+   "series": "Sufis: The People of the Path",
+   "vol": 2
+  },
+  {
+   "id": "the-sun-behind-the-sun-behind-the-sun",
+   "title": "The Sun Behind the Sun Behind the Sun",
+   "file": "The Sun Behind the Sun Behind the Sun.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 526084,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "sun-of-consciousness",
+   "title": "Sun of Consciousness",
+   "file": "Sun of Consciousness.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "awareness"
+   ],
+   "size": 290621,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-sun-rises-in-the-evening",
+   "title": "The Sun Rises in the Evening",
+   "file": "The Sun Rises in the Evening.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 613346,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-supreme-doctrine",
+   "title": "The Supreme Doctrine",
+   "file": "The Supreme Doctrine.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 761982,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-sword-and-the-lotus",
+   "title": "The Sword and the Lotus",
+   "file": "The Sword and the Lotus.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 1130635,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "take-it-easy-vol-01",
+   "title": "Take It Easy, Vol 1",
+   "file": "Take It Easy, Vol 01.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "let-go"
+   ],
+   "size": 925398,
+   "series": "Take It Easy",
+   "vol": 1
+  },
+  {
+   "id": "take-it-easy-vol-02",
+   "title": "Take It Easy, Vol 2",
+   "file": "Take It Easy,Vol 02.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "let-go"
+   ],
+   "size": 846797,
+   "series": "Take It Easy",
+   "vol": 2
+  },
+  {
+   "id": "the-tantra-vision-vol-01",
+   "title": "The Tantra Vision, Vol 1",
+   "file": "The Tantra Vision, Vol 01.pdf",
+   "group": "tantra",
+   "keywords": [
+    "energy",
+    "love",
+    "meditation"
+   ],
+   "size": 676767,
+   "series": "The Tantra Vision",
+   "vol": 1
+  },
+  {
+   "id": "the-tantra-vision-vol-02",
+   "title": "The Tantra Vision, Vol 2",
+   "file": "The Tantra Vision,Vol 02.pdf",
+   "group": "tantra",
+   "keywords": [
+    "energy",
+    "love",
+    "meditation"
+   ],
+   "size": 671143,
+   "series": "The Tantra Vision",
+   "vol": 2
+  },
+  {
+   "id": "tantra-the-supreme-understanding",
+   "title": "Tantra: The Supreme Understanding",
+   "file": "Tantra. The Supreme Understanding.pdf",
+   "group": "tantra",
+   "keywords": [
+    "energy",
+    "love",
+    "meditation"
+   ],
+   "size": 616043,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "tao-the-golden-gate-vol-1",
+   "title": "Tao: The Golden Gate, Vol 1",
+   "file": "Tao. The Golden Gate, Vol 1.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 603590,
+   "series": "Tao: The Golden Gate",
+   "vol": 1
+  },
+  {
+   "id": "tao-the-golden-gate-vol-02",
+   "title": "Tao: The Golden Gate, Vol 2",
+   "file": "Tao. The Golden Gate, Vol 02.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 559800,
+   "series": "Tao: The Golden Gate",
+   "vol": 2
+  },
+  {
+   "id": "tao-the-pathless-path-vol-01",
+   "title": "Tao: The Pathless Path, Vol 1",
+   "file": "Tao. The Pathless Path,Vol 01.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 894292,
+   "series": "Tao: The Pathless Path",
+   "vol": 1
+  },
+  {
+   "id": "tao-the-pathless-path-vol-02",
+   "title": "Tao: The Pathless Path, Vol 2",
+   "file": "Tao. The Pathless Path, Vol 02.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 960576,
+   "series": "Tao: The Pathless Path",
+   "vol": 2
+  },
+  {
+   "id": "tao-the-three-treasures-vol-1",
+   "title": "Tao: The Three Treasures, Vol 1",
+   "file": "Tao. The Three Treasures, Vol 1.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 574009,
+   "series": "Tao: The Three Treasures",
+   "vol": 1
+  },
+  {
+   "id": "tao-the-three-treasures-vol-2",
+   "title": "Tao: The Three Treasures, Vol 2",
+   "file": "Tao.The Three Treasures, Vol 2.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 552800,
+   "series": "Tao: The Three Treasures",
+   "vol": 2
+  },
+  {
+   "id": "tao-the-three-treasures-vol-3",
+   "title": "Tao: The Three Treasures, Vol 3",
+   "file": "Tao. The Three Treasures,Vol 3.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 539986,
+   "series": "Tao: The Three Treasures",
+   "vol": 3
+  },
+  {
+   "id": "tao-the-three-treasures-vol-4",
+   "title": "Tao: The Three Treasures, Vol 4",
+   "file": "Tao. The Three Treasures, Vol 4.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 527697,
+   "series": "Tao: The Three Treasures",
+   "vol": 4
+  },
+  {
+   "id": "that-art-thou",
+   "title": "That Art Thou",
+   "file": "That Art Thou.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 929351,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "theologia-mystica",
+   "title": "Theologia Mystica",
+   "file": "Theologia Mystica.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 819737,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "this-is-it",
+   "title": "This Is It",
+   "file": "This Is It.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "here-now"
+   ],
+   "size": 652256,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "this-very-body-the-buddha",
+   "title": "This Very Body the Buddha",
+   "file": "This Very Body the Buddha.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 546649,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "this-this-a-thousand-times-this-the-very-essence-of-zen",
+   "title": "This, This, A Thousand Times This: The Very Essence of Zen",
+   "file": "This, This, A Thousand Times This. The Very Essence of Zen.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 372264,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-tongue-tip-taste-of-tao",
+   "title": "The Tongue-Tip Taste of Tao",
+   "file": "The Tongue-Tip Taste of Tao.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 633334,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-transmission-of-the-lamp",
+   "title": "The Transmission of the Lamp",
+   "file": "The Transmission of the Lamp.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "enlightenment"
+   ],
+   "size": 1651291,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-true-name-vol-01",
+   "title": "The True Name, Vol 1",
+   "file": "The True Name, Vol 01.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 659640,
+   "series": "The True Name",
+   "vol": 1
+  },
+  {
+   "id": "the-true-name-vol-02",
+   "title": "The True Name, Vol 2",
+   "file": "The True Name, Vol 02.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 699589,
+   "series": "The True Name",
+   "vol": 2
+  },
+  {
+   "id": "the-true-sage",
+   "title": "The True Sage",
+   "file": "The True Sage.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 506580,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "turn-on-tune-in-and-drop-the-lot",
+   "title": "Turn On, Tune In and Drop the Lot",
+   "file": "Turn On, Tune In and Drop the Lot.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "let-go"
+   ],
+   "size": 611313,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "turning-in",
+   "title": "Turning In",
+   "file": "Turning In.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "awareness"
+   ],
+   "size": 434025,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-ultimate-alchemy-vol-01",
+   "title": "The Ultimate Alchemy, Vol 1",
+   "file": "The Ultimate Alchemy,Vol 01.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 955902,
+   "series": "The Ultimate Alchemy",
+   "vol": 1
+  },
+  {
+   "id": "the-ultimate-alchemy-vol-02",
+   "title": "The Ultimate Alchemy, Vol 2",
+   "file": "The Ultimate Alchemy, Vol 02.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 916315,
+   "series": "The Ultimate Alchemy",
+   "vol": 2
+  },
+  {
+   "id": "unio-mystica-vol-01",
+   "title": "Unio Mystica, Vol 1",
+   "file": "Unio Mystica, Vol 01.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 696347,
+   "series": "Unio Mystica",
+   "vol": 1
+  },
+  {
+   "id": "unio-mystica-vol-02",
+   "title": "Unio Mystica, Vol 2",
+   "file": "Unio Mystica, Vol 02.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 662067,
+   "series": "Unio Mystica",
+   "vol": 2
+  },
+  {
+   "id": "until-you-die",
+   "title": "Until You Die",
+   "file": "Until You Die.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion",
+    "death"
+   ],
+   "size": 581985,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "vedanta-seven-steps-to-samadhi",
+   "title": "Vedanta: Seven Steps to Samadhi",
+   "file": "Vedanta. Seven Steps to Samadhi.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 933951,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "vigyan-bhairav-tantra-vol-1",
+   "title": "Vigyan Bhairav Tantra, Vol 1",
+   "file": "Vigyan Bhairav Tantra, Vol 1.pdf",
+   "group": "tantra",
+   "keywords": [
+    "energy",
+    "love",
+    "meditation"
+   ],
+   "size": 2125141,
+   "series": "Vigyan Bhairav Tantra",
+   "vol": 1
+  },
+  {
+   "id": "vigyan-bhairav-tantra-vol-02",
+   "title": "Vigyan Bhairav Tantra, Vol 2",
+   "file": "Vigyan Bhairav Tantra, Vol 02.pdf",
+   "group": "tantra",
+   "keywords": [
+    "energy",
+    "love",
+    "meditation"
+   ],
+   "size": 2014247,
+   "series": "Vigyan Bhairav Tantra",
+   "vol": 2
+  },
+  {
+   "id": "walk-without-feet-fly-without-wings-and-think-without-mind",
+   "title": "Walk Without Feet, Fly Without Wings and Think Without Mind",
+   "file": "Walk Without Feet, Fly Without Wings and Think Without Mind.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 550385,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "walking-in-zen-sitting-in-zen",
+   "title": "Walking in Zen, Sitting in Zen",
+   "file": "Walking in Zen, Sitting in Zen.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "meditation"
+   ],
+   "size": 869501,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-way-of-tao-volume-01",
+   "title": "The Way of Tao, Vol 1",
+   "file": "The Way of Tao, Volume 01.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 1407894,
+   "series": "The Way of Tao",
+   "vol": 1
+  },
+  {
+   "id": "the-way-of-tao-volume-02",
+   "title": "The Way of Tao, Vol 2",
+   "file": "The Way of Tao, Volume 02.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 1205358,
+   "series": "The Way of Tao",
+   "vol": 2
+  },
+  {
+   "id": "what-is-rebellion",
+   "title": "What is Rebellion",
+   "file": "What is Rebellion.pdf",
+   "group": "life",
+   "keywords": [
+    "education",
+    "rebellion"
+   ],
+   "size": 110528,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "what-is-is-what-ain-t-ain-t",
+   "title": "What Is, Is, What Ain't, Ain't",
+   "file": "What Is, Is, What Ain't, Ain't.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "here-now"
+   ],
+   "size": 608502,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "when-the-shoe-fits",
+   "title": "When the Shoe Fits",
+   "file": "When the Shoe Fits.pdf",
+   "group": "tao",
+   "keywords": [
+    "let-go",
+    "emptiness"
+   ],
+   "size": 576428,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "where-are-the-gandhians",
+   "title": "Where are the Gandhians",
+   "file": "Where are the Gandhians.pdf",
+   "group": "life",
+   "keywords": [
+    "education"
+   ],
+   "size": 55040,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-white-lotus",
+   "title": "The White Lotus",
+   "file": "The White Lotus.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 723232,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-wild-geese-and-the-water",
+   "title": "The Wild Geese and the Water",
+   "file": "The Wild Geese and the Water.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 697114,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "wisdom-of-folly",
+   "title": "Wisdom of Folly",
+   "file": "Wisdom of Folly.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "celebration"
+   ],
+   "size": 153235,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-wisdom-of-the-sands-vol-1",
+   "title": "The Wisdom of the Sands, Vol 1",
+   "file": "The Wisdom of the Sands, Vol 1.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 618967,
+   "series": "The Wisdom of the Sands",
+   "vol": 1
+  },
+  {
+   "id": "the-wisdom-of-the-sands-vol-2",
+   "title": "The Wisdom of the Sands, Vol 2",
+   "file": "The Wisdom of the Sands, Vol 2.pdf",
+   "group": "sufi",
+   "keywords": [
+    "love",
+    "devotion"
+   ],
+   "size": 620956,
+   "series": "The Wisdom of the Sands",
+   "vol": 2
+  },
+  {
+   "id": "won-t-you-join-the-dance",
+   "title": "Won't You Join the Dance",
+   "file": "Won't You Join the Dance.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "celebration"
+   ],
+   "size": 507034,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "yakusan-straight-to-the-point-of-enlightenment",
+   "title": "Yakusan: Straight to the Point of Enlightenment",
+   "file": "Yakusan. Straight to the Point of Enlightenment.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 373459,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "yoga1",
+   "title": "Yoga: The Alpha and the Omega, Vol 1",
+   "file": "Yoga1.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 599516,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 1
+  },
+  {
+   "id": "yoga2",
+   "title": "Yoga: The Alpha and the Omega, Vol 2",
+   "file": "Yoga2.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 597933,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 2
+  },
+  {
+   "id": "yoga3",
+   "title": "Yoga: The Alpha and the Omega, Vol 3",
+   "file": "Yoga3.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 542908,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 3
+  },
+  {
+   "id": "yoga4",
+   "title": "Yoga: The Alpha and the Omega, Vol 4",
+   "file": "Yoga4.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 568471,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 4
+  },
+  {
+   "id": "yoga5",
+   "title": "Yoga: The Alpha and the Omega, Vol 5",
+   "file": "Yoga5.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 555167,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 5
+  },
+  {
+   "id": "yoga6",
+   "title": "Yoga: The Alpha and the Omega, Vol 6",
+   "file": "Yoga6.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 569309,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 6
+  },
+  {
+   "id": "yoga7",
+   "title": "Yoga: The Alpha and the Omega, Vol 7",
+   "file": "Yoga7.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 546733,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 7
+  },
+  {
+   "id": "yoga8",
+   "title": "Yoga: The Alpha and the Omega, Vol 8",
+   "file": "Yoga8.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 615901,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 8
+  },
+  {
+   "id": "yoga9",
+   "title": "Yoga: The Alpha and the Omega, Vol 9",
+   "file": "Yoga9.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 564507,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 9
+  },
+  {
+   "id": "yoga10",
+   "title": "Yoga: The Alpha and the Omega, Vol 10",
+   "file": "Yoga10.pdf",
+   "group": "indian",
+   "keywords": [
+    "meditation",
+    "awareness"
+   ],
+   "size": 645167,
+   "series": "Yoga: The Alpha and the Omega",
+   "vol": 10
+  },
+  {
+   "id": "you-ain-t-seen-nothin-yet",
+   "title": "You Ain't Seen Nothin Yet",
+   "file": "You Ain't Seen Nothin Yet.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions"
+   ],
+   "size": 375942,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "zarathustra-a-god-that-can-dance",
+   "title": "Zarathustra: A God That Can Dance",
+   "file": "Zarathustra. A God That Can Dance.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion",
+    "celebration",
+    "zorba-buddha"
+   ],
+   "size": 985207,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "zarathustra-the-laughing-prophet",
+   "title": "Zarathustra: The Laughing Prophet",
+   "file": "Zarathustra. The Laughing Prophet.pdf",
+   "group": "west",
+   "keywords": [
+    "love",
+    "devotion",
+    "celebration",
+    "zorba-buddha"
+   ],
+   "size": 998763,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-zen-manifesto-freedom-from-oneself",
+   "title": "The Zen Manifesto: Freedom From Oneself",
+   "file": "The Zen Manifesto. Freedom From Oneself.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "freedom"
+   ],
+   "size": 728023,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "zen-the-diamond-thunderbolt",
+   "title": "Zen: The Diamond Thunderbolt",
+   "file": "Zen. The Diamond Thunderbolt.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 508468,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "zen-the-mystery-and-the-poetry-of-the-beyond",
+   "title": "Zen: The Mystery and The Poetry of the Beyond",
+   "file": "Zen. The Mystery and The Poetry of the Beyond.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 289753,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "zen-the-quantum-leap-from-mind-to-no-mind",
+   "title": "Zen: The Quantum Leap From Mind to No-Mind",
+   "file": "Zen. The Quantum Leap From Mind to No-Mind.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 426167,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "zen-the-solitary-bird-cuckoo-of-the-forest",
+   "title": "Zen: The Solitary Bird, Cuckoo of the Forest",
+   "file": "Zen.The Solitary Bird, Cuckoo of the Forest.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 471711,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "zen-the-special-transmission",
+   "title": "Zen: The Special Transmission",
+   "file": "Zen. The Special Transmission.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness"
+   ],
+   "size": 593733,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "zen-zest-zip-zap-and-zing",
+   "title": "Zen: Zest, Zip, Zap and Zing",
+   "file": "Zen. Zest,Zip,Zap and Zing.pdf",
+   "group": "zen",
+   "keywords": [
+    "no-mind",
+    "enlightenment",
+    "emptiness",
+    "celebration"
+   ],
+   "size": 650851,
+   "series": null,
+   "vol": null
+  },
+  {
+   "id": "the-zero-experience",
+   "title": "The Zero Experience",
+   "file": "The Zero Experience.pdf",
+   "group": "talks",
+   "keywords": [
+    "questions",
+    "emptiness"
+   ],
+   "size": 479232,
+   "series": null,
+   "vol": null
+  }
+ ]
+}
