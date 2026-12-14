@@ -1,0 +1,17 @@
+{
+  "name": "Osho Books",
+  "short_name": "Osho Books",
+  "description": "Osho's books grouped by theme, with keywords and core teachings.",
+  "id": "./",
+  "start_url": "./#/books",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6efe4",
+  "theme_color": "#4a1c24",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

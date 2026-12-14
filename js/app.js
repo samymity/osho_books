@@ -1,0 +1,579 @@
+/* Osho Books: a small offline-capable reading app. No build step, no dependencies. */
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'osho-books-v1';
+  var PDF_CACHE = 'osho-pdfs';
+  var CUSTOM_COLORS = ['#3f6e5a', '#4a6b8a', '#b07a24', '#a33b3b', '#6b4a8a', '#2f5d7c', '#8a3a5c', '#5e7a2e'];
+
+  var data = { groups: [], keywords: [], books: [], teachings: [] };
+  var bookById = {};
+  var savedOffline = {};
+  var state = loadState();
+  var ui = { query: '', filter: 'all', kwQuery: '', sheetOpen: false };
+  var deferredInstall = null;
+
+  var $view = document.getElementById('view');
+  var $title = document.getElementById('page-title');
+  var $sub = document.getElementById('page-sub');
+  var $sheet = document.getElementById('sheet');
+  var $backdrop = document.getElementById('sheet-backdrop');
+  var $toast = document.getElementById('toast');
+
+  /* ---------- State ---------- */
+  function loadState() {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { s = {}; }
+    return {
+      bookGroup: s.bookGroup || {},
+      customGroups: s.customGroups || [],
+      renamedGroups: s.renamedGroups || {},
+      deletedGroups: s.deletedGroups || [],
+      collapsed: s.collapsed || {},
+      favs: s.favs || {},
+      status: s.status || {},
+      bookKeywords: s.bookKeywords || {},
+      customKeywords: s.customKeywords || [],
+      notes: s.notes || []
+    };
+  }
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Could not save on this device'); } }
+
+  /* ---------- Helpers ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function h(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; }
+  function uid(p) { return p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function pdfUrl(b) { return encodeURIComponent(b.file); }
+  function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function toast(msg) {
+    $toast.textContent = msg; $toast.classList.remove('hidden');
+    clearTimeout(toast.t); toast.t = setTimeout(function () { $toast.classList.add('hidden'); }, 2200);
+  }
+  var ICON = {
+    search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
+    back: '<svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>'
+  };
+
+  function groups() {
+    var base = data.groups.filter(function (g) { return state.deletedGroups.indexOf(g.id) < 0; });
+    return base.concat(state.customGroups).map(function (g) {
+      return { id: g.id, color: g.color, name: state.renamedGroups[g.id] || g.name, custom: !data.groups.some(function (d) { return d.id === g.id; }) };
+    });
+  }
+  function groupOf(b) {
+    var gid = state.bookGroup[b.id] || b.group;
+    if (!groups().some(function (g) { return g.id === gid; })) gid = groups().some(function (g) { return g.id === b.group; }) ? b.group : 'talks';
+    return gid;
+  }
+  function groupById(id) { return groups().filter(function (g) { return g.id === id; })[0] || { id: id, name: 'Ungrouped', color: '#777' }; }
+  function allKeywords() { return data.keywords.concat(state.customKeywords); }
+  function kwById(id) { return allKeywords().filter(function (k) { return k.id === id; })[0]; }
+  function keywordsOf(b) {
+    var extra = state.bookKeywords[b.id];
+    if (extra) return extra;
+    return b.keywords.slice();
+  }
+  function booksForKeyword(kid) { return data.books.filter(function (b) { return keywordsOf(b).indexOf(kid) >= 0; }); }
+
+  function initials(b) {
+    var t = (b.series || b.title).replace(/^(The|A|An)\s+/i, '').replace(/[^A-Za-z0-9\s]/g, ' ');
+    var w = t.split(/\s+/).filter(function (x) { return x && !/^(the|a|an|of|and|to|in|is|on)$/i.test(x); });
+    return ((w[0] || '?')[0] + (w[1] ? w[1][0] : '')).toUpperCase();
+  }
+  function coverHtml(b) {
+    var g = groupById(groupOf(b));
+    return '<span class="cover" style="background:linear-gradient(160deg,' + g.color + ',' + shade(g.color) + ')">' +
+      esc(initials(b)) + (b.vol ? '<small>' + b.vol + '</small>' : '') + '</span>';
+  }
+  function shade(hex) {
+    var n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, gg = (n >> 8) & 255, bb = n & 255;
+    function d(x) { return Math.round(x * 0.62); }
+    return 'rgb(' + d(r) + ',' + d(gg) + ',' + d(bb) + ')';
+  }
+
+  function bookRow(b) {
+    var st = state.status[b.id];
+    var meta = [];
+    meta.push(esc(mb(b.size)));
+    if (st === 'reading') meta.push('<span class="badge">Reading</span>');
+    if (st === 'done') meta.push('<span class="badge done">Finished</span>');
+    if (savedOffline[b.id]) meta.push('<span>Offline</span>');
+    return '<li class="book">' +
+      '<button class="book-main" data-book="' + esc(b.id) + '">' + coverHtml(b) +
+      '<span class="book-text"><span class="book-title">' + esc(b.title) + '</span>' +
+      '<span class="book-meta">' + meta.join('') + '</span></span></button>' +
+      '<button class="star' + (state.favs[b.id] ? ' on' : '') + '" data-fav="' + esc(b.id) + '" aria-label="Favourite">' + ICON.star + '</button>' +
+      '</li>';
+  }
+
+  /* ---------- Routing ---------- */
+  function route() {
+    var parts = (location.hash || '#/books').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+    var tab = ['books', 'keywords', 'teachings'].indexOf(parts[0]) >= 0 ? parts[0] : 'books';
+    document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === tab); });
+    if (tab === 'books') renderBooks();
+    else if (tab === 'keywords') parts[1] ? renderKeyword(parts[1]) : renderKeywords();
+    else parts[1] ? renderTeaching(parts[1]) : renderTeachings();
+  }
+  function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+  function setHeader(t, s) { $title.textContent = t; $sub.textContent = s || ''; }
+
+  /* ---------- Books tab ---------- */
+  function filteredBooks() {
+    var q = norm(ui.query.trim());
+    return data.books.filter(function (b) {
+      if (ui.filter === 'fav' && !state.favs[b.id]) return false;
+      if (ui.filter === 'reading' && state.status[b.id] !== 'reading') return false;
+      if (ui.filter === 'done' && state.status[b.id] !== 'done') return false;
+      if (ui.filter === 'offline' && !savedOffline[b.id]) return false;
+      if (q && norm(b.title).indexOf(q) < 0 && !keywordsOf(b).some(function (k) { var kw = kwById(k); return kw && norm(kw.name).indexOf(q) >= 0; })) return false;
+      return true;
+    });
+  }
+
+  function renderBooks() {
+    var all = data.books.length;
+    var gs = groups();
+    setHeader('Books', all + ' books in ' + gs.length + ' groups');
+    var count = function (f) { return data.books.filter(f).length; };
+    var chips = [
+      ['all', 'All', all],
+      ['fav', '★ Favourites', count(function (b) { return state.favs[b.id]; })],
+      ['reading', 'Reading', count(function (b) { return state.status[b.id] === 'reading'; })],
+      ['done', 'Finished', count(function (b) { return state.status[b.id] === 'done'; })],
+      ['offline', 'Offline', count(function (b) { return savedOffline[b.id]; })]
+    ];
+    var html = '<div class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search titles or keywords" value="' + esc(ui.query) + '" autocomplete="off"></div>' +
+      '<div class="chips">' + chips.map(function (c) {
+        return '<button class="chip' + (ui.filter === c[0] ? ' on' : '') + '" data-filter="' + c[0] + '">' + c[1] + '<span class="n">' + c[2] + '</span></button>';
+      }).join('') + '</div><div id="groups"></div>' +
+      '<div class="row-actions"><button class="link-btn" id="manage-groups">Manage groups</button><button class="link-btn" id="expand-all">Expand all</button></div>';
+    $view.innerHTML = html;
+    renderGroupList();
+
+    var input = document.getElementById('q');
+    input.addEventListener('input', function () { ui.query = input.value; renderGroupList(); });
+    $view.querySelectorAll('[data-filter]').forEach(function (el) {
+      el.addEventListener('click', function () { ui.filter = el.dataset.filter; renderBooks(); });
+    });
+    document.getElementById('manage-groups').addEventListener('click', openGroupManager);
+    var exp = document.getElementById('expand-all');
+    var anyOpen = gs.some(function (g) { return !state.collapsed[g.id]; });
+    exp.textContent = anyOpen ? 'Collapse all' : 'Expand all';
+    exp.addEventListener('click', function () {
+      gs.forEach(function (g) { state.collapsed[g.id] = anyOpen; });
+      save(); renderBooks();
+    });
+  }
+
+  function renderGroupList() {
+    var box = document.getElementById('groups');
+    if (!box) return;
+    var books = filteredBooks();
+    var searching = ui.query.trim() || ui.filter !== 'all';
+    var html = groups().map(function (g) {
+      var list = books.filter(function (b) { return groupOf(b) === g.id; });
+      if (!list.length && searching) return '';
+      var collapsed = state.collapsed[g.id] && !searching;
+      return '<section class="group' + (collapsed ? ' collapsed' : '') + '">' +
+        '<button class="group-head" data-group="' + esc(g.id) + '"><span class="group-dot" style="background:' + g.color + '"></span>' +
+        '<span class="group-name">' + esc(g.name) + '</span><span class="group-count">' + list.length + '</span>' + ICON.chev + '</button>' +
+        (list.length ? '<ul class="book-list">' + list.map(bookRow).join('') + '</ul>' : '<ul class="book-list"><li class="book"><span class="book-meta">No books yet. Open a book and choose this group.</span></li></ul>') +
+        '</section>';
+    }).join('');
+    box.innerHTML = html || '<p class="empty">No books match.</p>';
+    box.querySelectorAll('[data-group]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var id = el.dataset.group;
+        state.collapsed[id] = !state.collapsed[id]; save();
+        el.parentNode.classList.toggle('collapsed', !!state.collapsed[id]);
+      });
+    });
+    bindBookRows(box);
+  }
+
+  function bindBookRows(root) {
+    root.querySelectorAll('[data-book]').forEach(function (el) {
+      el.addEventListener('click', function () { openBook(el.dataset.book); });
+    });
+    root.querySelectorAll('[data-fav]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var id = el.dataset.fav;
+        if (state.favs[id]) delete state.favs[id]; else state.favs[id] = 1;
+        save(); el.classList.toggle('on', !!state.favs[id]);
+        toast(state.favs[id] ? 'Added to favourites' : 'Removed from favourites');
+      });
+    });
+  }
+
+  /* ---------- Book sheet ---------- */
+  function openBook(id) {
+    var b = bookById[id];
+    if (!b) return;
+    var st = state.status[b.id] || 'none';
+    var kws = keywordsOf(b);
+    var html = '<h2>' + esc(b.title) + '</h2><p class="sub">' + esc(groupById(groupOf(b)).name) + ' · PDF · ' + mb(b.size) + '</p>' +
+      '<div class="actions" style="margin-top:4px"><a class="btn primary full" href="' + pdfUrl(b) + '" target="_blank" rel="noopener" id="open-pdf">Open book</a></div>' +
+      '<label class="field">Status</label><div class="seg" id="seg">' +
+      [['none', 'Not started'], ['reading', 'Reading'], ['done', 'Finished']].map(function (s) {
+        return '<button data-st="' + s[0] + '" class="' + (st === s[0] ? 'on' : '') + '">' + s[1] + '</button>';
+      }).join('') + '</div>' +
+      '<label class="field" for="grp">Group</label><select id="grp">' + groups().map(function (g) {
+        return '<option value="' + esc(g.id) + '"' + (groupOf(b) === g.id ? ' selected' : '') + '>' + esc(g.name) + '</option>';
+      }).join('') + '<option value="__new">+ New group…</option></select>' +
+      '<label class="field">Keywords (tap to add or remove)</label><div class="kw-toggles">' + allKeywords().map(function (k) {
+        return '<button class="chip' + (kws.indexOf(k.id) >= 0 ? ' on' : '') + '" data-kw="' + esc(k.id) + '">' + esc(k.name) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="actions">' +
+      '<button class="btn" id="fav">' + (state.favs[b.id] ? '★ Favourite' : '☆ Favourite') + '</button>' +
+      '<button class="btn" id="offline">' + (savedOffline[b.id] ? 'Remove offline copy' : 'Save for offline') + '</button>' +
+      '</div>';
+    openSheet(html);
+
+    $sheet.querySelectorAll('[data-st]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (el.dataset.st === 'none') delete state.status[b.id]; else state.status[b.id] = el.dataset.st;
+        save();
+        $sheet.querySelectorAll('[data-st]').forEach(function (x) { x.classList.toggle('on', x === el); });
+        refreshBehind();
+      });
+    });
+    document.getElementById('open-pdf').addEventListener('click', function () {
+      if (!state.status[b.id]) { state.status[b.id] = 'reading'; save(); refreshBehind(); }
+    });
+    document.getElementById('grp').addEventListener('change', function (e) {
+      var v = e.target.value;
+      if (v === '__new') {
+        var name = (prompt('Name of the new group') || '').trim();
+        if (!name) { e.target.value = groupOf(b); return; }
+        v = addGroup(name);
+      }
+      state.bookGroup[b.id] = v; save();
+      toast('Moved to ' + groupById(v).name);
+      refreshBehind(); openBook(b.id);
+    });
+    $sheet.querySelectorAll('[data-kw]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var list = keywordsOf(b).slice(), k = el.dataset.kw, i = list.indexOf(k);
+        if (i >= 0) list.splice(i, 1); else list.push(k);
+        state.bookKeywords[b.id] = list; save();
+        el.classList.toggle('on', i < 0);
+        refreshBehind();
+      });
+    });
+    document.getElementById('fav').addEventListener('click', function (e) {
+      if (state.favs[b.id]) delete state.favs[b.id]; else state.favs[b.id] = 1;
+      save(); e.target.textContent = state.favs[b.id] ? '★ Favourite' : '☆ Favourite'; refreshBehind();
+    });
+    document.getElementById('offline').addEventListener('click', function (e) { toggleOffline(b, e.target); });
+  }
+
+  function toggleOffline(b, btn) {
+    if (!('caches' in window)) { toast('Offline saving is not supported here'); return; }
+    var url = new URL(pdfUrl(b), location.href).href;
+    if (savedOffline[b.id]) {
+      caches.open(PDF_CACHE).then(function (c) { return c.delete(url); }).then(function () {
+        delete savedOffline[b.id]; btn.textContent = 'Save for offline'; toast('Offline copy removed'); refreshBehind();
+      });
+      return;
+    }
+    btn.textContent = 'Downloading…'; btn.disabled = true;
+    caches.open(PDF_CACHE).then(function (c) { return c.add(url); }).then(function () {
+      savedOffline[b.id] = true; btn.textContent = 'Remove offline copy'; toast('Saved. You can read it without internet.'); refreshBehind();
+    }).catch(function () { btn.textContent = 'Save for offline'; toast('Download failed. Check your connection.'); })
+      .then(function () { btn.disabled = false; });
+  }
+
+  function refreshOfflineList() {
+    if (!('caches' in window)) return Promise.resolve();
+    return caches.open(PDF_CACHE).then(function (c) { return c.keys(); }).then(function (reqs) {
+      var have = {};
+      reqs.forEach(function (r) { have[decodeURIComponent(r.url.split('/').pop())] = 1; });
+      savedOffline = {};
+      data.books.forEach(function (b) { if (have[b.file]) savedOffline[b.id] = true; });
+    }).catch(function () {});
+  }
+
+  function addGroup(name) {
+    var id = uid('g');
+    state.customGroups.push({ id: id, name: name, color: CUSTOM_COLORS[state.customGroups.length % CUSTOM_COLORS.length] });
+    save();
+    return id;
+  }
+
+  function openGroupManager() {
+    var gs = groups();
+    var html = '<h2>Manage groups</h2><p class="sub">Rename, add or remove groups. Removing a group moves its books back to their default group.</p>' +
+      '<ul class="list-edit">' + gs.map(function (g) {
+        var n = data.books.filter(function (b) { return groupOf(b) === g.id; }).length;
+        return '<li><span class="group-dot" style="background:' + g.color + '"></span><span class="name">' + esc(g.name) + ' <span class="group-count">(' + n + ')</span></span>' +
+          '<button class="mini" data-rename="' + esc(g.id) + '">Rename</button>' +
+          '<button class="mini" data-del="' + esc(g.id) + '">Remove</button></li>';
+      }).join('') + '</ul>' +
+      '<div class="actions"><button class="btn primary" id="add-group">+ New group</button><button class="btn" id="reset-groups">Restore defaults</button></div>';
+    openSheet(html);
+    $sheet.querySelectorAll('[data-rename]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var g = groupById(el.dataset.rename);
+        var name = (prompt('Rename group', g.name) || '').trim();
+        if (!name) return;
+        var c = state.customGroups.filter(function (x) { return x.id === g.id; })[0];
+        if (c) c.name = name; else state.renamedGroups[g.id] = name;
+        save(); refreshBehind(); openGroupManager();
+      });
+    });
+    $sheet.querySelectorAll('[data-del]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var id = el.dataset.del, g = groupById(id);
+        if (groups().length <= 1) { toast('Keep at least one group'); return; }
+        if (!confirm('Remove the group "' + g.name + '"?')) return;
+        state.customGroups = state.customGroups.filter(function (x) { return x.id !== id; });
+        if (data.groups.some(function (d) { return d.id === id; })) state.deletedGroups.push(id);
+        Object.keys(state.bookGroup).forEach(function (bid) { if (state.bookGroup[bid] === id) delete state.bookGroup[bid]; });
+        save(); refreshBehind(); openGroupManager();
+      });
+    });
+    document.getElementById('add-group').addEventListener('click', function () {
+      var name = (prompt('Name of the new group') || '').trim();
+      if (!name) return;
+      addGroup(name); refreshBehind(); openGroupManager();
+      toast('Group added. Open any book to move it there.');
+    });
+    document.getElementById('reset-groups').addEventListener('click', function () {
+      if (!confirm('Restore the original groups? Your own groups and moves will be cleared.')) return;
+      state.customGroups = []; state.renamedGroups = {}; state.deletedGroups = []; state.bookGroup = {};
+      save(); refreshBehind(); openGroupManager();
+    });
+  }
+
+  /* ---------- Keywords tab ---------- */
+  function renderKeywords() {
+    var kws = allKeywords();
+    setHeader('Keywords', kws.length + ' themes across the books');
+    var q = norm(ui.kwQuery.trim());
+    var list = kws.map(function (k) { return { k: k, n: booksForKeyword(k.id).length }; })
+      .filter(function (x) { return !q || norm(x.k.name + ' ' + (x.k.about || '')).indexOf(q) >= 0; })
+      .sort(function (a, b) { return b.n - a.n || a.k.name.localeCompare(b.k.name); });
+    $view.innerHTML = '<div class="search">' + ICON.search + '<input id="kq" type="search" placeholder="Search keywords" value="' + esc(ui.kwQuery) + '" autocomplete="off"></div>' +
+      '<div class="kw-grid">' + list.map(function (x) {
+        return '<button class="kw-card" data-k="' + esc(x.k.id) + '"><h3>' + esc(x.k.name) + '</h3><p>' + esc(x.k.about || '') + '</p><span class="count">' + x.n + ' book' + (x.n === 1 ? '' : 's') + '</span></button>';
+      }).join('') + '</div>' +
+      (list.length ? '' : '<p class="empty">No keyword matches.</p>') +
+      '<div class="row-actions"><button class="link-btn" id="add-kw">+ New keyword</button></div>';
+    var input = document.getElementById('kq');
+    input.addEventListener('input', function () {
+      ui.kwQuery = input.value; var pos = input.selectionStart; renderKeywords();
+      var n = document.getElementById('kq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {}
+    });
+    $view.querySelectorAll('[data-k]').forEach(function (el) {
+      el.addEventListener('click', function () { go('#/keywords/' + encodeURIComponent(el.dataset.k)); });
+    });
+    document.getElementById('add-kw').addEventListener('click', function () { editKeyword(null); });
+  }
+
+  function editKeyword(id) {
+    var k = id ? state.customKeywords.filter(function (x) { return x.id === id; })[0] : null;
+    openSheet('<h2>' + (k ? 'Edit keyword' : 'New keyword') + '</h2><p class="sub">Add your own theme, then tag books with it from any book.</p>' +
+      '<label class="field" for="kn">Name</label><input type="text" id="kn" value="' + esc(k ? k.name : '') + '" maxlength="40">' +
+      '<label class="field" for="ka">What it means to you (optional)</label><textarea id="ka" style="min-height:90px">' + esc(k ? k.about : '') + '</textarea>' +
+      '<div class="actions"><button class="btn primary" id="kw-save">Save</button>' + (k ? '<button class="btn danger" id="kw-del">Delete</button>' : '<button class="btn" id="kw-cancel">Cancel</button>') + '</div>');
+    document.getElementById('kw-save').addEventListener('click', function () {
+      var name = document.getElementById('kn').value.trim();
+      if (!name) { toast('Give the keyword a name'); return; }
+      var about = document.getElementById('ka').value.trim();
+      if (k) { k.name = name; k.about = about; } else { k = { id: uid('k'), name: name, about: about }; state.customKeywords.push(k); }
+      save(); closeSheet(); route();
+    });
+    var del = document.getElementById('kw-del');
+    if (del) del.addEventListener('click', function () {
+      if (!confirm('Delete this keyword?')) return;
+      state.customKeywords = state.customKeywords.filter(function (x) { return x.id !== k.id; });
+      Object.keys(state.bookKeywords).forEach(function (b) { state.bookKeywords[b] = state.bookKeywords[b].filter(function (x) { return x !== k.id; }); });
+      save(); closeSheet(); go('#/keywords');
+    });
+    var cancel = document.getElementById('kw-cancel');
+    if (cancel) cancel.addEventListener('click', closeSheet);
+  }
+
+  function renderKeyword(id) {
+    var k = kwById(id);
+    if (!k) { go('#/keywords'); return; }
+    var books = booksForKeyword(id);
+    var teach = data.teachings.filter(function (t) { return t.keywords.indexOf(id) >= 0; });
+    var custom = state.customKeywords.some(function (x) { return x.id === id; });
+    setHeader('Keywords', k.name);
+    $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'All keywords</button>' +
+      '<div class="hero"><h2>' + esc(k.name) + '</h2>' + (k.about ? '<p class="tagline">' + esc(k.about) + '</p>' : '') +
+      (custom ? '<div class="row-actions"><button class="link-btn" id="edit-kw">Edit keyword</button></div>' : '') + '</div>' +
+      (teach.length ? '<h3 class="section-title">Teachings</h3>' + teach.map(teachCard).join('') : '') +
+      '<h3 class="section-title">Books (' + books.length + ')</h3>' +
+      (books.length ? '<div class="group"><ul class="book-list" style="border-top:0">' + books.map(bookRow).join('') + '</ul></div>'
+        : '<p class="empty">No books tagged yet. Open a book on the Books tab and tap this keyword to tag it.</p>');
+    document.getElementById('back').addEventListener('click', function () { go('#/keywords'); });
+    var ek = document.getElementById('edit-kw');
+    if (ek) ek.addEventListener('click', function () { editKeyword(id); });
+    bindTeachCards($view);
+    bindBookRows($view);
+  }
+
+  /* ---------- Teachings tab ---------- */
+  function teachCard(t) {
+    var n = data.teachings.indexOf(t) + 1;
+    return '<button class="t-card" data-t="' + esc(t.id) + '"><span class="t-num">' + n + '</span><span><h3>' + esc(t.title) + '</h3><p>' + esc(t.tagline) + '</p></span></button>';
+  }
+  function bindTeachCards(root) {
+    root.querySelectorAll('[data-t]').forEach(function (el) {
+      el.addEventListener('click', function () { go('#/teachings/' + encodeURIComponent(el.dataset.t)); });
+    });
+  }
+
+  function renderTeachings() {
+    setHeader('Teachings', data.teachings.length + ' core teachings, and your own notes');
+    var notes = state.notes.slice().sort(function (a, b) { return b.updated - a.updated; });
+    $view.innerHTML = data.teachings.map(teachCard).join('') +
+      '<h3 class="section-title">My notes</h3>' +
+      (notes.length ? notes.map(function (n) {
+        return '<div class="note-card"><h3>' + esc(n.title || 'Untitled') + '</h3><p>' + esc(n.text) + '</p>' +
+          '<div class="meta"><span>' + new Date(n.updated).toLocaleDateString() + '</span><button class="link-btn" data-note="' + esc(n.id) + '">Edit</button></div></div>';
+      }).join('') : '<p class="empty" style="padding:14px">Write down a teaching or line that touched you while reading.</p>') +
+      '<div class="row-actions"><button class="link-btn" id="add-note">+ New note</button></div>' +
+      '<p class="sub" style="font-size:12.5px;color:var(--ink-2);margin:18px 4px 0">Teachings here are short summaries in plain words, not quotations. Read the books for Osho\'s own words.</p>';
+    bindTeachCards($view);
+    document.getElementById('add-note').addEventListener('click', function () { editNote(null); });
+    $view.querySelectorAll('[data-note]').forEach(function (el) { el.addEventListener('click', function () { editNote(el.dataset.note); }); });
+  }
+
+  function editNote(id) {
+    var n = id ? state.notes.filter(function (x) { return x.id === id; })[0] : null;
+    openSheet('<h2>' + (n ? 'Edit note' : 'New note') + '</h2>' +
+      '<label class="field" for="nt">Title</label><input type="text" id="nt" value="' + esc(n ? n.title : '') + '" placeholder="e.g. On watching the mind">' +
+      '<label class="field" for="nx">Note</label><textarea id="nx" placeholder="What did you understand or want to remember?">' + esc(n ? n.text : '') + '</textarea>' +
+      '<div class="actions"><button class="btn primary" id="n-save">Save</button>' + (n ? '<button class="btn danger" id="n-del">Delete</button>' : '<button class="btn" id="n-cancel">Cancel</button>') + '</div>');
+    document.getElementById('n-save').addEventListener('click', function () {
+      var title = document.getElementById('nt').value.trim(), text = document.getElementById('nx').value.trim();
+      if (!title && !text) { toast('The note is empty'); return; }
+      if (n) { n.title = title; n.text = text; n.updated = Date.now(); }
+      else state.notes.push({ id: uid('n'), title: title, text: text, updated: Date.now() });
+      save(); closeSheet(); route();
+    });
+    var del = document.getElementById('n-del');
+    if (del) del.addEventListener('click', function () {
+      if (!confirm('Delete this note?')) return;
+      state.notes = state.notes.filter(function (x) { return x.id !== n.id; }); save(); closeSheet(); route();
+    });
+    var c = document.getElementById('n-cancel');
+    if (c) c.addEventListener('click', closeSheet);
+  }
+
+  function renderTeaching(id) {
+    var t = data.teachings.filter(function (x) { return x.id === id; })[0];
+    if (!t) { go('#/teachings'); return; }
+    setHeader('Teachings', t.title);
+    var books = t.books.map(function (b) { return bookById[b]; }).filter(Boolean);
+    $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'All teachings</button>' +
+      '<div class="hero"><h2>' + esc(t.title) + '</h2><p class="tagline">' + esc(t.tagline) + '</p></div>' +
+      '<div class="prose">' + t.summary.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      '<div class="practice"><h3>Try this</h3><ol>' + t.practice.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></div>' +
+      '<h3 class="section-title">Keywords</h3><div class="chips" style="flex-wrap:wrap">' + t.keywords.map(function (k) {
+        var kw = kwById(k); return kw ? '<button class="chip" data-k="' + esc(k) + '">' + esc(kw.name) + '</button>' : '';
+      }).join('') + '</div>' +
+      '<h3 class="section-title">Read more</h3><div class="group"><ul class="book-list" style="border-top:0">' + books.map(bookRow).join('') + '</ul></div>';
+    document.getElementById('back').addEventListener('click', function () { go('#/teachings'); });
+    $view.querySelectorAll('[data-k]').forEach(function (el) { el.addEventListener('click', function () { go('#/keywords/' + encodeURIComponent(el.dataset.k)); }); });
+    bindBookRows($view);
+  }
+
+  /* ---------- Settings ---------- */
+  function openSettings() {
+    var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    openSheet('<h2>Settings</h2><p class="sub">Your groups, keywords, notes and reading status are saved on this phone.</p>' +
+      (standalone ? '' : '<div class="help"><strong>Install on your phone</strong>' + (ios
+        ? '<ol><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>'
+        : '<ol><li>Open this page in Chrome.</li><li>Tap the ⋮ menu.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>') + '</div>') +
+      '<div class="actions"><button class="btn" id="exp">Back up my data</button><button class="btn" id="imp">Restore backup</button>' +
+      '<button class="btn danger full" id="wipe">Clear all my data</button></div><input type="file" id="impfile" accept="application/json" class="hidden">');
+    document.getElementById('exp').addEventListener('click', function () {
+      var blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = 'osho-books-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+    var f = document.getElementById('impfile');
+    document.getElementById('imp').addEventListener('click', function () { f.click(); });
+    f.addEventListener('change', function () {
+      var file = f.files[0]; if (!file) return;
+      file.text().then(function (txt) {
+        var obj = JSON.parse(txt);
+        if (typeof obj !== 'object' || !obj) throw new Error('bad');
+        localStorage.setItem(STORE_KEY, JSON.stringify(obj)); state = loadState();
+        toast('Backup restored'); closeSheet(); route();
+      }).catch(function () { toast('That file is not a valid backup'); });
+    });
+    document.getElementById('wipe').addEventListener('click', function () {
+      if (!confirm('Clear all your groups, keywords, notes and reading status on this phone?')) return;
+      localStorage.removeItem(STORE_KEY); state = loadState(); toast('Cleared'); closeSheet(); route();
+    });
+  }
+
+  /* ---------- Sheet ---------- */
+  function openSheet(html) {
+    $sheet.innerHTML = '';
+    $sheet.appendChild(h(html));
+    $sheet.scrollTop = 0;
+    if (!ui.sheetOpen) {
+      ui.sheetOpen = true;
+      history.pushState({ sheet: true }, '', location.href);
+    }
+    $sheet.classList.remove('hidden'); $backdrop.classList.remove('hidden');
+  }
+  function hideSheet() {
+    ui.sheetOpen = false;
+    $sheet.classList.add('hidden'); $backdrop.classList.add('hidden');
+  }
+  function closeSheet() { if (ui.sheetOpen) history.back(); }
+  // Re-render the page behind an open sheet, keeping scroll position and search focus.
+  function refreshBehind() {
+    var y = window.scrollY, q = document.getElementById('q'), focused = q && document.activeElement === q;
+    route();
+    window.scrollTo(0, y);
+    if (focused && document.getElementById('q')) document.getElementById('q').focus();
+  }
+
+  $backdrop.addEventListener('click', closeSheet);
+  window.addEventListener('popstate', function () { if (ui.sheetOpen) hideSheet(); });
+  window.addEventListener('hashchange', function () { if (ui.sheetOpen) hideSheet(); route(); window.scrollTo(0, 0); });
+  document.getElementById('settings-btn').addEventListener('click', openSettings);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ui.sheetOpen) closeSheet(); });
+
+  /* ---------- Install ---------- */
+  var $install = document.getElementById('install-btn');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredInstall = e; $install.classList.remove('hidden');
+  });
+  $install.addEventListener('click', function () {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function () { deferredInstall = null; $install.classList.add('hidden'); });
+  });
+  window.addEventListener('appinstalled', function () { $install.classList.add('hidden'); toast('Installed. Find Osho Books on your home screen.'); });
+
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+
+  /* ---------- Boot ---------- */
+  function getJson(url) { return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); }
+  Promise.all([getJson('data/books.json'), getJson('data/teachings.json')]).then(function (res) {
+    data.groups = res[0].groups; data.keywords = res[0].keywords; data.books = res[0].books; data.teachings = res[1];
+    data.books.forEach(function (b) { bookById[b.id] = b; });
+    // First visit: start with groups collapsed so the list is easy to scan.
+    if (!localStorage.getItem(STORE_KEY)) { data.groups.forEach(function (g) { state.collapsed[g.id] = true; }); save(); }
+    return refreshOfflineList();
+  }).then(route).catch(function () {
+    $view.innerHTML = '<p class="empty">Could not load the library. Check your connection and try again.</p>';
+  });
+})();
