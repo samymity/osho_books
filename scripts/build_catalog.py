@@ -186,9 +186,15 @@ def main():
                     kws.append(k)
         vol = re.search(r"Vol (\d+)$", title)
         has_chapters = os.path.exists(os.path.join(ROOT, "data", "chapters", slug(stem) + ".json"))
+        map_kind = None
+        map_path = os.path.join(ROOT, "data", "chapters", slug(stem) + ".map.json")
+        if os.path.exists(map_path):
+            with open(map_path, encoding="utf-8") as mf:
+                map_kind = "auto" if json.load(mf).get("auto") else "hand"
         books.append({
             "id": slug(stem),
             "chapters": has_chapters,
+            "map": map_kind,
             "title": title,
             "file": f,
             "group": group,

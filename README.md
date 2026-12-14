@@ -29,13 +29,21 @@ After changing the app's code, bump `VERSION` in `sw.js` so phones pick up the n
 
 ### Reading a book by chapter
 
-*The Empty Boat* can be read chapter by chapter inside the app (contents page, chapter titles,
-adjustable text size, remembers where you stopped). To do the same for another book:
+Every Osho book in the repository (206 of them) can be read chapter by chapter inside the app
+(contents page, chapter titles, adjustable text size, remembers where you stopped). To add a new book:
 
     python3 scripts/extract_chapters.py "Book Name.pdf"
+    python3 scripts/auto_parts.py
     python3 scripts/build_catalog.py
 
-This needs `pdftotext` (poppler-utils) and works for PDFs laid out as "CHAPTER n" + title + date.
+This needs `pdftotext` (poppler-utils) and works for PDFs laid out as "CHAPTER n" + title + date, or
+"Chapter #n" + title. *Ta Hui* does not split yet, and a few letter and joke collections come out as one
+long chapter.
+
+`scripts/auto_parts.py` writes a simple map for every book without a hand-written one: it cuts each talk
+at its questions and sutras (or every few paragraphs), uses the question as the part title and the first
+line of the answer as its gist, and marks the file `"auto": true`. It also writes `data/parts.json`, the
+titles and gists of every part of every book, which Search uses.
 
 ### Book map
 
@@ -63,8 +71,8 @@ Themes, stories and questions are stored in `data/chapters/<id>.map.json`.
 
 ### Mapped books and connections
 
-Four books are mapped: The Empty Boat, No Water No Moon, Hsin Hsin Ming and Tantra: The Supreme Understanding. Each one has a `data/chapters/<id>.json` (made by `scripts/extract_chapters.py`) and a hand-written `<id>.map.json`, which holds parts, gists, themes, stories and questions.
+Four books have a hand-written map: The Empty Boat, No Water No Moon, Hsin Hsin Ming and Tantra: The Supreme Understanding. Each one has a `data/chapters/<id>.json` (made by `scripts/extract_chapters.py`) and a hand-written `<id>.map.json`, which holds parts, gists, themes, stories and questions.
 
 The themes use one shared set of ids, listed in `data/themes.json`. The **Connections map** (`#/connections`) uses those ids to link the books.
 
-The app also has **Search** (`#/search/<word>`), which looks inside mapped books, a **Today's idea** card, and **Listen** mode in the reader, which uses the phone's own text-to-speech.
+The app also has **Search** (`#/search/<word>`), which matches the parts of every book and the full text of hand-mapped books, a **Today's idea** card, and **Listen** mode in the reader, which uses the phone's own text-to-speech.
