@@ -1,0 +1,93 @@
+[
+ {
+  "id": "ego",
+  "name": "Ego and becoming nobody",
+  "color": "#a33b3b",
+  "about": "The self you defend is borrowed; empty it and nothing can hit you.",
+  "short": "Ego"
+ },
+ {
+  "id": "middle",
+  "name": "The middle way",
+  "color": "#b07a24",
+  "about": "Mind swings between opposites; in the balanced middle it falls silent.",
+  "short": "Middle way"
+ },
+ {
+  "id": "nomind",
+  "name": "No-mind and the watcher",
+  "color": "#4a6b8a",
+  "about": "When the observer and the observed become one, division and the mind dissolve.",
+  "short": "No-mind"
+ },
+ {
+  "id": "spont",
+  "name": "Spontaneity, not planning",
+  "color": "#3f6e5a",
+  "about": "Love, wisdom and skill come from the moment, not from rehearsal.",
+  "short": "Spontaneity"
+ },
+ {
+  "id": "desire",
+  "name": "Desire and the need to win",
+  "color": "#8a3a5c",
+  "about": "Ambition hides inferiority; the prize divides you and drains your energy.",
+  "short": "Desire"
+ },
+ {
+  "id": "whole",
+  "name": "Acceptance and wholeness",
+  "color": "#2f5d7c",
+  "about": "See the total, accept what is, and you become whole and untouchable.",
+  "short": "Acceptance"
+ },
+ {
+  "id": "words",
+  "name": "Words and knowledge",
+  "color": "#6b4a8a",
+  "about": "Words are traps for meaning; knowledge feeds the ego, unlearning frees it.",
+  "short": "Words"
+ },
+ {
+  "id": "play",
+  "name": "Laughter, play and the useless",
+  "color": "#c2622d",
+  "about": "Play, laughter and useless things are the ground that the useful stands on.",
+  "short": "Play"
+ },
+ {
+  "id": "love",
+  "name": "Love and relationship",
+  "color": "#a8475f",
+  "about": "Love needs no apology, display or guarantee; it gives freedom.",
+  "short": "Love"
+ },
+ {
+  "id": "now",
+  "name": "Meditation and the present",
+  "color": "#5e7a2e",
+  "about": "Come back to this moment; meditation is useless, effortless, and finally forgotten.",
+  "short": "Now"
+ },
+ {
+  "id": "master",
+  "name": "Master and disciple",
+  "color": "#2e7d7a",
+  "about": "A master cannot give truth; he creates the situation in which the disciple can see it.",
+  "short": "Master"
+ },
+ {
+  "id": "death",
+  "name": "Death and the deathless",
+  "color": "#5c6470",
+  "about": "Only the ego dies; meet death consciously and you find what never comes or goes.",
+  "short": "Death"
+ },
+ {
+  "id": "energy",
+  "name": "Energy and transformation",
+  "color": "#b8862b",
+  "about": "Nothing is to be suppressed; every energy, sex and anger included, can be transformed by awareness.",
+  "short": "Energy"
+ }
+]

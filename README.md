@@ -60,3 +60,11 @@ It also has four reading modes:
 - **Daily**: one part a day, with a reflection question and a place to write an answer.
 
 Themes, stories and questions are stored in `data/chapters/<id>.map.json`.
+
+### Mapped books and connections
+
+Four books are mapped: The Empty Boat, No Water No Moon, Hsin Hsin Ming and Tantra: The Supreme Understanding. Each one has a `data/chapters/<id>.json` (made by `scripts/extract_chapters.py`) and a hand-written `<id>.map.json`, which holds parts, gists, themes, stories and questions.
+
+The themes use one shared set of ids, listed in `data/themes.json`. The **Connections map** (`#/connections`) uses those ids to link the books.
+
+The app also has **Search** (`#/search/<word>`), which looks inside mapped books, a **Today's idea** card, and **Listen** mode in the reader, which uses the phone's own text-to-speech.

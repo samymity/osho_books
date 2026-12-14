@@ -38,7 +38,8 @@
       reading: s.reading || {},
       fontSize: s.fontSize || 18,
       cards: s.cards || {},
-      daily: s.daily || {}
+      daily: s.daily || {},
+      speechRate: s.speechRate || 1
     };
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Could not save on this device'); } }
@@ -113,10 +114,284 @@
       '</li>';
   }
 
+  /* ---------- Listen mode (read aloud) ---------- */
+  var listen = null, $player = null;
+  var RATES = [0.8, 1, 1.2, 1.5];
+  function canSpeak() { return 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window; }
+  function pickVoice() {
+    var vs = speechSynthesis.getVoices() || [];
+    return vs.filter(function (v) { return /^en[-_](IN|GB)/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  }
+  function splitText(t) {
+    var out = [], cur = '';
+    (t.match(/[^.?!;]+[.?!;]*["”’]?\s*/g) || [t]).forEach(function (s) {
+      if ((cur + s).length > 220 && cur) { out.push(cur); cur = ''; }
+      cur += s;
+    });
+    if (cur.trim()) out.push(cur);
+    return out;
+  }
+  function stopListen() {
+    if (canSpeak()) speechSynthesis.cancel();
+    if (listen) listen.els.forEach(function (el) { el.classList.remove('speaking'); });
+    listen = null;
+    if ($player) $player.classList.add('hidden');
+  }
+  function startListen(article, label) {
+    stopListen();
+    if (!canSpeak()) { toast('Reading aloud is not supported in this browser'); return; }
+    var els = [].slice.call(article.querySelectorAll(':scope > p:not(.ch-kicker):not(.ch-meta), :scope > blockquote, :scope > h3, :scope > h2'));
+    var chunks = [];
+    els.forEach(function (el) { splitText(el.innerText || el.textContent).forEach(function (t) { chunks.push({ el: el, t: t }); }); });
+    if (!chunks.length) return;
+    var start = 0;
+    for (var i = 0; i < chunks.length; i++) { if (chunks[i].el.getBoundingClientRect().bottom > 90) { start = i; break; } }
+    listen = { chunks: chunks, i: start, els: els, paused: false, label: label };
+    showPlayer();
+    speakNext();
+  }
+  function speakNext() {
+    var L = listen;
+    if (!L) return;
+    if (L.i >= L.chunks.length) { stopListen(); toast('Finished reading this chapter'); return; }
+    var ch = L.chunks[L.i];
+    L.els.forEach(function (el) { el.classList.toggle('speaking', el === ch.el); });
+    var r = ch.el.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight - 140) window.scrollTo({ top: r.top + scrollY - 110, behavior: 'smooth' });
+    var u = new SpeechSynthesisUtterance(ch.t);
+    var v = pickVoice(); if (v) u.voice = v;
+    u.rate = state.speechRate || 1;
+    L.cur = u;
+    u.onend = function () { if (listen === L && L.cur === u && !L.paused) { L.i++; speakNext(); } };
+    u.onerror = function (e) {
+      if (listen !== L || L.cur !== u || L.paused || e.error === 'interrupted' || e.error === 'canceled') return;
+      stopListen(); toast('Reading aloud stopped: this phone\'s voice is not available');
+    };
+    speechSynthesis.speak(u);
+    updatePlayer();
+  }
+  function showPlayer() {
+    if (!$player) {
+      $player = document.createElement('div');
+      $player.className = 'player hidden';
+      $player.innerHTML = '<button class="pl-play" aria-label="Pause"></button><span class="pl-label"></span><button class="pl-rate" aria-label="Speed"></button><button class="pl-stop" aria-label="Stop">✕</button>';
+      document.body.appendChild($player);
+      $player.querySelector('.pl-play').addEventListener('click', function () {
+        if (!listen) return;
+        listen.paused = !listen.paused;
+        if (listen.paused) { speechSynthesis.cancel(); updatePlayer(); } else speakNext();
+      });
+      $player.querySelector('.pl-rate').addEventListener('click', function () {
+        var k = RATES.indexOf(state.speechRate || 1);
+        state.speechRate = RATES[(k + 1) % RATES.length]; save();
+        if (listen && !listen.paused) { listen.cur = null; speechSynthesis.cancel(); speakNext(); }
+        updatePlayer();
+      });
+      $player.querySelector('.pl-stop').addEventListener('click', stopListen);
+    }
+    $player.classList.remove('hidden');
+  }
+  function updatePlayer() {
+    if (!$player || !listen) return;
+    $player.querySelector('.pl-play').innerHTML = listen.paused
+      ? '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+    $player.querySelector('.pl-label').textContent = (listen.paused ? 'Paused · ' : 'Listening · ') + listen.label;
+    $player.querySelector('.pl-rate').textContent = (state.speechRate || 1) + '×';
+  }
+
+  /* ---------- Mapped books: daily idea and search ---------- */
+  function mappedBooks() { return data.books.filter(function (b) { return b.chapters; }); }
+  var ideasP = null;
+  function allIdeas() {
+    if (ideasP) return ideasP;
+    return (ideasP = Promise.all(mappedBooks().map(function (b) {
+      return getJson('data/chapters/' + encodeURIComponent(b.id) + '.map.json').then(function (m) {
+        var out = [];
+        m.chapters.forEach(function (c) { (c.sections || []).forEach(function (s, k) { out.push({ b: b, n: c.n, k: k + 1, s: s }); }); });
+        return out;
+      }).catch(function () { return []; });
+    })).then(function (rs) { return [].concat.apply([], rs); }));
+  }
+  function dayNumber() { var t = new Date(); return Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5); }
+  function renderIdeaCard(box) {
+    allIdeas().then(function (ideas) {
+      if (!ideas.length || !box.isConnected) return;
+      var i = ((dayNumber() * 7919) % ideas.length + (ui.ideaShift || 0)) % ideas.length;
+      var x = ideas[i];
+      box.innerHTML = '<div class="idea"><div class="idea-top"><span>Today\'s idea</span><button class="linkish" id="idea-next">Another</button></div>' +
+        '<h3>' + esc(x.s.title) + '</h3><p>' + esc(x.s.gist) + '</p>' +
+        '<a href="' + partHref(x.b.id, x.n, x.k) + '">' + esc(x.b.title) + ' · chapter ' + x.n + ' →</a></div>';
+      document.getElementById('idea-next').addEventListener('click', function () { ui.ideaShift = (ui.ideaShift || 0) + 1; renderIdeaCard(box); });
+    });
+  }
+
+  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function snippet(text, q) {
+    var ns = '', map = [];
+    for (var k = 0; k < text.length; k++) { var n = norm(text[k]); for (var j = 0; j < n.length; j++) { ns += n[j]; map.push(k); } }
+    var hit = ns.indexOf(q);
+    if (hit < 0) return esc(text.slice(0, 180));
+    var i = map[hit], e = map[hit + q.length - 1] + 1;
+    var a = Math.max(0, i - 70), z = Math.min(text.length, e + 110);
+    return (a ? '…' : '') + esc(text.slice(a, i)) + '<mark>' + esc(text.slice(i, e)) + '</mark>' + esc(text.slice(e, z)) + (z < text.length ? '…' : '');
+  }
+  function renderSearch(q) {
+    stopScrollSave();
+    var nq = norm(q.trim());
+    var nm = mappedBooks().length;
+    setHeader('Search', 'Inside ' + nm + ' mapped book' + (nm === 1 ? '' : 's') + ', plus all titles');
+    $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'Books</button>' +
+      '<form class="search" id="sform">' + ICON.search + '<input id="sq" type="search" placeholder="Search a word or idea, e.g. fear" value="' + esc(q) + '" autocomplete="off"></form>' +
+      '<div id="sres"><p class="empty">' + (nq.length > 1 ? 'Searching…' : 'Type at least two letters.') + '</p></div>';
+    document.getElementById('back').addEventListener('click', function () { go('#/books'); });
+    document.getElementById('sform').addEventListener('submit', function (e) { e.preventDefault(); go('#/search/' + encodeURIComponent(document.getElementById('sq').value.trim())); });
+    if (nq.length < 2) { document.getElementById('sq').focus(); return; }
+    var want = location.hash;
+    var titles = data.books.filter(function (b) { return norm(b.title).indexOf(nq) >= 0; });
+    Promise.all(mappedBooks().map(function (b) { return loadChapters(b.id).then(function (d) { return { b: b, d: d }; }).catch(function () { return null; }); })).then(function (rs) {
+      if (location.hash !== want) return;
+      var parts = [], text = [], total = 0;
+      rs.forEach(function (r) {
+        if (!r) return;
+        r.d.chapters.forEach(function (c) {
+          var secs = c.sections || [];
+          secs.forEach(function (s, k) {
+            if (norm(s.title + ' ' + s.gist).indexOf(nq) >= 0) parts.push({ b: r.b, c: c, k: k + 1, s: s });
+          });
+          c.blocks.forEach(function (bl, i) {
+            var t = bl.type === 'sutra' ? sentenceCase(bl.lines).join(' ') : bl.text;
+            if (norm(t).indexOf(nq) < 0) return;
+            total++;
+            if (text.length >= 60) return;
+            var k = 0; secs.forEach(function (s, j) { if (s.at <= i) k = j + 1; });
+            text.push({ b: r.b, c: c, k: k, t: t });
+          });
+        });
+      });
+      var html = '';
+      if (parts.length) html += '<h3 class="section-title">Parts about “' + esc(q) + '” (' + parts.length + ')</h3><ol class="twigs">' + parts.map(function (x) {
+        return '<li><a href="' + partHref(x.b.id, x.c.n, x.k) + '"><span class="twig-title">' + esc(x.s.title) + '</span><span class="twig-gist">' + esc(x.b.title) + ', ch ' + x.c.n + ' · ' + esc(x.s.gist) + '</span></a></li>';
+      }).join('') + '</ol>';
+      if (text.length) html += '<h3 class="section-title">In the text (' + total + (total > text.length ? ', first ' + text.length + ' shown' : '') + ')</h3><div class="hits">' + text.map(function (x) {
+        var href = x.k ? partHref(x.b.id, x.c.n, x.k) : '#/read/' + encodeURIComponent(x.b.id) + '/' + x.c.n;
+        return '<a class="hit" href="' + href + '"><small>' + esc(x.b.title) + ' · ' + esc(x.c.title) + (x.k ? ', part ' + x.k : '') + '</small><span>' + snippet(x.t, nq) + '</span></a>';
+      }).join('') + '</div>';
+      if (titles.length) html += '<h3 class="section-title">Book titles (' + titles.length + ')</h3><ul class="book-list">' + titles.map(bookRow).join('') + '</ul>';
+      document.getElementById('sres').innerHTML = html || '<p class="empty">Nothing found for “' + esc(q) + '”. Only mapped books are searched inside; other books are matched by title.</p>';
+      bindBookRows(document.getElementById('sres'));
+    });
+  }
+
+  /* ---------- Connections between mapped books ---------- */
+  function shortTitle(t) { return t.replace(/^The /, '').split(/[.:]/)[0].trim(); }
+  function renderConnections(sel) {
+    stopScrollSave();
+    var books = mappedBooks();
+    setHeader('Connections', books.length + ' mapped books, linked by the ideas they share');
+    $view.innerHTML = '<p class="empty">Loading…</p>';
+    var want = location.hash;
+    Promise.all([getJson('data/themes.json')].concat(books.map(function (b) {
+      return getJson('data/chapters/' + encodeURIComponent(b.id) + '.map.json').catch(function () { return null; });
+    }))).then(function (r) {
+      if (location.hash !== want) return;
+      var themes = r[0], maps = r.slice(1);
+      var bk = books.map(function (b, i) { return { b: b, m: maps[i], label: shortTitle(b.title) }; }).filter(function (x) { return x.m; });
+      var count = {};
+      themes.forEach(function (t) { count[t.id] = bk.map(function (x) { var th = (x.m.themes || []).filter(function (y) { return y.id === t.id; })[0]; return th ? th.parts.length : 0; }); });
+      themes = themes.filter(function (t) { return count[t.id].some(Boolean); });
+      var tot = function (id) { return count[id].reduce(function (a, c) { return a + c; }, 0); };
+      var shared = themes.filter(function (t) { return count[t.id].every(Boolean); }).sort(function (a, c) { return tot(c.id) - tot(a.id); });
+      var W = 360, C = W / 2, R = 128, rb = 56;
+      var tp = themes.map(function (t, i) { var a = -Math.PI / 2 + i / themes.length * 2 * Math.PI; return { t: t, x: C + R * Math.cos(a), y: C + R * Math.sin(a), a: a }; });
+      var bp = bk.map(function (x, i) { var a = -Math.PI / 2 + (i + 0.5) / bk.length * 2 * Math.PI; return { x: C + rb * Math.cos(a), y: C + rb * Math.sin(a) }; });
+      var lines = '';
+      tp.forEach(function (p) {
+        bk.forEach(function (x, j) {
+          var n = count[p.t.id][j]; if (!n) return;
+          lines += '<line data-t="' + p.t.id + '" data-b="' + j + '" x1="' + bp[j].x.toFixed(1) + '" y1="' + bp[j].y.toFixed(1) + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '" stroke="' + p.t.color + '" stroke-width="' + (1 + n / 3).toFixed(1) + '"/>';
+        });
+      });
+      var nodes = tp.map(function (p) {
+        var nr = 6 + Math.sqrt(tot(p.t.id)) * 1.3, off = R + nr + 6;
+        var lx = C + off * Math.cos(p.a), ly = C + off * Math.sin(p.a) + (Math.abs(Math.cos(p.a)) < 0.3 ? (Math.sin(p.a) < 0 ? -4 : 10) : 0);
+        var anchor = Math.abs(Math.cos(p.a)) < 0.3 ? 'middle' : (Math.cos(p.a) > 0 ? 'start' : 'end');
+        return '<g class="cn-theme" data-t="' + p.t.id + '" tabindex="0" role="button" aria-label="' + esc(p.t.name) + '"><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + nr.toFixed(1) + '" fill="' + p.t.color + '"/>' +
+          '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(p.t.short || p.t.name) + '</text></g>';
+      }).join('') + bk.map(function (x, j) {
+        return '<g class="cn-book" data-b="' + j + '" tabindex="0" role="button" aria-label="' + esc(x.b.title) + '"><circle cx="' + bp[j].x.toFixed(1) + '" cy="' + bp[j].y.toFixed(1) + '" r="13"/><text x="' + bp[j].x.toFixed(1) + '" y="' + (bp[j].y + 4).toFixed(1) + '" text-anchor="middle">' + (j + 1) + '</text></g>';
+      }).join('');
+      var grid = '<div class="cgrid" style="grid-template-columns:minmax(0,1fr) repeat(' + bk.length + ',38px)"><span></span>' + bk.map(function (x, j) { return '<span class="cg-b">' + (j + 1) + '</span>'; }).join('') +
+        themes.map(function (t) {
+          var mx = Math.max.apply(null, count[t.id]);
+          return '<button class="cg-t" data-t="' + t.id + '"><i style="background:' + t.color + '"></i>' + esc(t.name) + '</button>' + count[t.id].map(function (n) {
+            return n ? '<button class="cg-c" data-t="' + t.id + '" style="background:' + t.color + ';opacity:' + (0.3 + 0.7 * n / Math.max(mx, 1)).toFixed(2) + '">' + n + '</button>' : '<span class="cg-c empty"></span>';
+          }).join('');
+        }).join('') + '</div>';
+      $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'Books</button>' +
+        '<p class="viz-note">Each colored dot on the ring is an idea; the numbered dots in the middle are books. A line means the book talks about that idea, and thicker lines mean more parts. Tap an idea or a book.</p>' +
+        '<div class="cn-wrap"><svg class="cn" viewBox="-62 -14 ' + (W + 124) + ' ' + (W + 28) + '">' + '<g class="cn-lines">' + lines + '</g>' + nodes + '</svg></div>' +
+        '<ol class="cn-legend">' + bk.map(function (x, j) { return '<li><button data-b="' + j + '"><b>' + (j + 1) + '</b>' + esc(x.b.title) + '</button></li>'; }).join('') + '</ol>' +
+        '<div id="cn-detail"></div>' +
+        (shared.length ? '<p class="cn-shared">Strongest threads through every book: ' + shared.slice(0, 5).map(function (t) { return '<button class="linkish" data-t="' + t.id + '">' + esc(t.short || t.name) + '</button>'; }).join(', ') + '.</p>' : '') +
+        '<h3 class="section-title">Ideas × books</h3>' + grid;
+      document.getElementById('back').addEventListener('click', function () { go('#/books'); });
+      var svg = $view.querySelector('.cn');
+      function highlight(kind, v) {
+        svg.classList.toggle('focus', !!kind);
+        svg.querySelectorAll('line').forEach(function (l) { l.classList.toggle('on', kind === 't' ? l.dataset.t === v : kind === 'b' ? l.dataset.b === String(v) : false); });
+        svg.querySelectorAll('.cn-theme').forEach(function (g) { g.classList.toggle('on', kind === 't' ? g.dataset.t === v : kind === 'b' ? count[g.dataset.t][v] > 0 : false); });
+        svg.querySelectorAll('.cn-book').forEach(function (g) { g.classList.toggle('on', kind === 'b' ? g.dataset.b === String(v) : kind === 't' ? count[v][+g.dataset.b] > 0 : false); });
+      }
+      function showTheme(id) {
+        var t = themes.filter(function (x) { return x.id === id; })[0]; if (!t) return;
+        highlight('t', id);
+        document.getElementById('cn-detail').innerHTML = '<div class="cn-card" style="--tc:' + t.color + '"><h3><i></i>' + esc(t.name) + '</h3><p>' + esc(t.about) + '</p>' +
+          bk.map(function (x, j) {
+            var th = (x.m.themes || []).filter(function (y) { return y.id === id; })[0];
+            if (!th) return '';
+            return '<h4>' + (j + 1) + '. ' + esc(x.b.title) + ' <small>' + th.parts.length + ' parts</small></h4><ol class="twigs">' + th.parts.slice(0, 4).map(function (p) {
+              var c = x.m.chapters.filter(function (cc) { return cc.n === p[0]; })[0], s = c && c.sections[p[1] - 1];
+              return s ? '<li><a href="' + partHref(x.b.id, p[0], p[1]) + '"><span class="twig-title">' + esc(s.title) + '</span><span class="twig-gist">' + esc(s.gist) + '</span></a></li>' : '';
+            }).join('') + '</ol>' + (th.parts.length > 4 ? '<a class="cn-more" href="#/read/' + encodeURIComponent(x.b.id) + '/themes">All ' + th.parts.length + ' in this book →</a>' : '');
+          }).join('') + '</div>';
+        document.getElementById('cn-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function showBook(j) {
+        var x = bk[j]; highlight('b', j);
+        var ts = themes.filter(function (t) { return count[t.id][j]; }).sort(function (a, c) { return count[c.id][j] - count[a.id][j]; });
+        document.getElementById('cn-detail').innerHTML = '<div class="cn-card"><h3>' + (j + 1) + '. ' + esc(x.b.title) + '</h3><p>' + esc(x.m.essence || '') + '</p>' +
+          '<div class="cn-chips">' + ts.map(function (t) { return '<button class="chip" data-t="' + t.id + '"><i style="background:' + t.color + '"></i>' + esc(t.short || t.name) + '<span class="n">' + count[t.id][j] + '</span></button>'; }).join('') + '</div>' +
+          '<a class="btn primary read-ch" href="#/read/' + encodeURIComponent(x.b.id) + '/river">Open its river map</a></div>';
+        bindT(document.getElementById('cn-detail'));
+        document.getElementById('cn-detail').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function bindT(root) {
+        root.querySelectorAll('[data-t]').forEach(function (el) { if (el.tagName === 'line') return; el.addEventListener('click', function () { showTheme(el.dataset.t); }); });
+      }
+      bindT($view.querySelector('.cn')); bindT($view.querySelector('.cgrid')); var sh = $view.querySelector('.cn-shared'); if (sh) bindT(sh);
+      $view.querySelectorAll('[data-b]').forEach(function (el) { if (el.tagName === 'line') return; el.addEventListener('click', function () { showBook(+el.dataset.b); }); });
+      if (sel) showTheme(sel);
+    }).catch(function () { $view.innerHTML = '<p class="empty">Could not load the connections. Check your connection.</p>'; });
+  }
+
   /* ---------- Routing ---------- */
   function route() {
     var parts = (location.hash || '#/books').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     var tab = ['books', 'keywords', 'teachings'].indexOf(parts[0]) >= 0 ? parts[0] : 'books';
+    stopListen();
+    if (parts[0] === 'connections') {
+      document.body.classList.remove('reading');
+      document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
+      renderConnections(parts[1]);
+      return;
+    }
+    if (parts[0] === 'search') {
+      document.body.classList.remove('reading');
+      document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
+      renderSearch(parts.slice(1).join('/'));
+      return;
+    }
     document.body.classList.toggle('reading', parts[0] === 'read' && /^\d+$/.test(parts[2] || ''));
     if (parts[0] === 'read') {
       document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
@@ -161,13 +436,23 @@
     var html = '<div class="search">' + ICON.search + '<input id="q" type="search" placeholder="Search titles or keywords" value="' + esc(ui.query) + '" autocomplete="off"></div>' +
       '<div class="chips">' + chips.map(function (c) {
         return '<button class="chip' + (ui.filter === c[0] ? ' on' : '') + '" data-filter="' + c[0] + '">' + c[1] + '<span class="n">' + c[2] + '</span></button>';
-      }).join('') + '</div><div id="groups"></div>' +
+      }).join('') + '</div><div id="deep"></div><div id="idea-box"></div>' +
+      '<a class="conn-link" id="conn-link" href="#/connections"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l3.8 9M17 7l-3.8 9M7.2 6h9.6"/></svg><span><strong>Connections map</strong><small>See how ' + mappedBooks().length + ' mapped books link through shared ideas</small></span></a>' +
+      '<div id="groups"></div>' +
       '<div class="row-actions"><button class="link-btn" id="manage-groups">Manage groups</button><button class="link-btn" id="expand-all">Expand all</button></div>';
     $view.innerHTML = html;
     renderGroupList();
+    function updTop() {
+      var q = ui.query.trim();
+      document.getElementById('deep').innerHTML = q.length > 1 ? '<a class="btn deep-search" href="#/search/' + encodeURIComponent(q) + '">' + ICON.search + 'Search inside books for “' + esc(q) + '”</a>' : '';
+      document.getElementById('idea-box').classList.toggle('hidden', !!q || ui.filter !== 'all');
+      document.getElementById('conn-link').classList.toggle('hidden', !!q || ui.filter !== 'all' || mappedBooks().length < 2);
+    }
+    updTop();
+    renderIdeaCard(document.getElementById('idea-box'));
 
     var input = document.getElementById('q');
-    input.addEventListener('input', function () { ui.query = input.value; renderGroupList(); });
+    input.addEventListener('input', function () { ui.query = input.value; renderGroupList(); updTop(); });
     $view.querySelectorAll('[data-filter]').forEach(function (el) {
       el.addEventListener('click', function () { ui.filter = el.dataset.filter; renderBooks(); });
     });
@@ -594,7 +879,7 @@
       (c.sections || []).forEach(function (s, k) { secAt[s.at] = k + 1; });
       $view.innerHTML =
         '<div class="reader-bar"><button class="back" id="toc">' + ICON.back + 'Contents</button>' +
-        '<span class="font-ctl"><button id="fs-down" aria-label="Smaller text">A−</button><button id="fs-up" aria-label="Larger text">A+</button></span></div>' +
+        '<span class="font-ctl"><button id="listen" aria-label="Listen to this chapter"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="fs-down" aria-label="Smaller text">A−</button><button id="fs-up" aria-label="Larger text">A+</button></span></div>' +
         '<article class="reader" style="font-size:' + state.fontSize + 'px">' +
         '<p class="ch-kicker">Chapter ' + n + '</p><h2 class="ch-title">' + esc(c.title) + '</h2>' +
         '<p class="ch-meta">' + esc(c.date) + (c.date ? ' · ' : '') + c.minutes + ' min read</p>' +
@@ -605,7 +890,7 @@
           var hk = secAt[i];
           var head = hk ? '<h3 class="sec-head" id="sec-' + hk + '"><small>Part ' + hk + '</small>' + esc(c.sections[hk - 1].title) + '</h3>' : '';
           return head + (bl.type === 'sutra'
-            ? '<blockquote class="sutra">' + bl.lines.map(esc).join('<br>') + '</blockquote>'
+            ? '<blockquote class="sutra">' + sentenceCase(bl.lines).map(esc).join('<br>') + '</blockquote>'
             : '<p>' + esc(bl.text) + '</p>');
         }).join('') + '</article>' +
         '<div class="ch-nav">' +
@@ -624,6 +909,7 @@
       document.getElementById('fs-down').addEventListener('click', function () { setFont(-1); });
       document.getElementById('fs-up').addEventListener('click', function () { setFont(1); });
       document.getElementById('toc').addEventListener('click', function () { go('#/read/' + encodeURIComponent(id)); });
+      document.getElementById('listen').addEventListener('click', function () { startListen(article, c.title); });
       document.getElementById('next-ch').addEventListener('click', function () { markDone(); });
       function jump(k) {
         var h = document.getElementById('sec-' + k);
