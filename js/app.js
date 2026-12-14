@@ -317,7 +317,13 @@
       var shared = themes.filter(function (t) { return count[t.id].every(Boolean); }).sort(function (a, c) { return tot(c.id) - tot(a.id); });
       var W = 360, C = W / 2, R = 128, rb = 56;
       var tp = themes.map(function (t, i) { var a = -Math.PI / 2 + i / themes.length * 2 * Math.PI; return { t: t, x: C + R * Math.cos(a), y: C + R * Math.sin(a), a: a }; });
-      var bp = bk.map(function (x, i) { var a = -Math.PI / 2 + (i + 0.5) / bk.length * 2 * Math.PI; return { x: C + rb * Math.cos(a), y: C + rb * Math.sin(a) }; });
+      // Few books sit on one inner ring; many books are spread over up to three rings with smaller dots.
+      var dr = bk.length > 12 ? 9 : 13, rings = bk.length > 12 ? [92, 66, 40] : [rb];
+      var caps = rings.map(function (r) { return Math.max(1, Math.floor(2 * Math.PI * r / (2 * dr + 3))); });
+      var capSum = caps.reduce(function (a, c) { return a + c; }, 0), onRing = [], left = bk.length;
+      rings.forEach(function (r, k) { var n = k === rings.length - 1 ? left : Math.min(left, Math.ceil(bk.length * caps[k] / capSum)); onRing.push(n); left -= n; });
+      var bp = [];
+      onRing.forEach(function (n, k) { for (var i = 0; i < n; i++) { var a = -Math.PI / 2 + (i + 0.5 + k * 0.5) / n * 2 * Math.PI; bp.push({ x: C + rings[k] * Math.cos(a), y: C + rings[k] * Math.sin(a) }); } });
       var lines = '';
       tp.forEach(function (p) {
         bk.forEach(function (x, j) {
@@ -332,9 +338,9 @@
         return '<g class="cn-theme" data-t="' + p.t.id + '" tabindex="0" role="button" aria-label="' + esc(p.t.name) + '"><circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + nr.toFixed(1) + '" fill="' + p.t.color + '"/>' +
           '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="' + anchor + '">' + esc(p.t.short || p.t.name) + '</text></g>';
       }).join('') + bk.map(function (x, j) {
-        return '<g class="cn-book" data-b="' + j + '" tabindex="0" role="button" aria-label="' + esc(x.b.title) + '"><circle cx="' + bp[j].x.toFixed(1) + '" cy="' + bp[j].y.toFixed(1) + '" r="13"/><text x="' + bp[j].x.toFixed(1) + '" y="' + (bp[j].y + 4).toFixed(1) + '" text-anchor="middle">' + (j + 1) + '</text></g>';
+        return '<g class="cn-book" data-b="' + j + '" tabindex="0" role="button" aria-label="' + esc(x.b.title) + '"><circle cx="' + bp[j].x.toFixed(1) + '" cy="' + bp[j].y.toFixed(1) + '" r="' + dr + '"/><text x="' + bp[j].x.toFixed(1) + '" y="' + (bp[j].y + (dr > 10 ? 4 : 3.5)).toFixed(1) + '" text-anchor="middle"' + (dr > 10 ? '' : ' style="font-size:10px"') + '>' + (j + 1) + '</text></g>';
       }).join('');
-      var grid = '<div class="cgrid" style="grid-template-columns:minmax(0,1fr) repeat(' + bk.length + ',38px)"><span></span>' + bk.map(function (x, j) { return '<span class="cg-b">' + (j + 1) + '</span>'; }).join('') +
+      var grid = '<div class="cgrid" style="grid-template-columns:minmax(' + (bk.length > 8 ? 120 : 0) + 'px,1fr) repeat(' + bk.length + ',' + (bk.length > 8 ? 30 : 38) + 'px)"><span></span>' + bk.map(function (x, j) { return '<span class="cg-b">' + (j + 1) + '</span>'; }).join('') +
         themes.map(function (t) {
           var mx = Math.max.apply(null, count[t.id]);
           return '<button class="cg-t" data-t="' + t.id + '"><i style="background:' + t.color + '"></i>' + esc(t.name) + '</button>' + count[t.id].map(function (n) {
@@ -1236,7 +1242,7 @@
       if (!d.themes) { go('#/read/' + encodeURIComponent(id)); return; }
       setHeader(b.title, d.themes.length + ' themes across ' + d.chapters.length + ' chapters');
       var nCh = d.chapters.length;
-      var grid = '<div class="tgrid" style="grid-template-columns: minmax(0,1fr) repeat(' + nCh + ', 24px)">' +
+      var grid = '<div class="tgrid" style="grid-template-columns: minmax(' + (nCh > 10 ? 112 : 0) + 'px,1fr) repeat(' + nCh + ', 24px)">' +
         '<span class="tg-corner">Chapter →</span>' + d.chapters.map(function (c) { return '<span class="tg-ch">' + c.n + '</span>'; }).join('') +
         d.themes.map(function (t, ti) {
           return '<button class="tg-name" data-t="' + ti + '"><i style="background:' + t.color + '"></i>' + esc(t.name) + '</button>' +
