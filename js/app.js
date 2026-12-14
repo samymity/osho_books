@@ -50,7 +50,7 @@
   function uid(p) { return p + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function pdfUrl(b) { return encodeURIComponent(b.file); }
   function mb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
-  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function toast(msg) {
     $toast.textContent = msg; $toast.classList.remove('hidden');
     clearTimeout(toast.t); toast.t = setTimeout(function () { $toast.classList.add('hidden'); }, 2200);
@@ -202,10 +202,12 @@
 
   /* ---------- Mapped books: daily idea and search ---------- */
   function mappedBooks() { return data.books.filter(function (b) { return b.chapters; }); }
+  // Books with a hand-written map (themes, stories, hand-picked gists).
+  function handBooks() { return data.books.filter(function (b) { return b.map === 'hand'; }); }
   var ideasP = null;
   function allIdeas() {
     if (ideasP) return ideasP;
-    return (ideasP = Promise.all(mappedBooks().map(function (b) {
+    return (ideasP = Promise.all(handBooks().map(function (b) {
       return getJson('data/chapters/' + encodeURIComponent(b.id) + '.map.json').then(function (m) {
         var out = [];
         m.chapters.forEach(function (c) { (c.sections || []).forEach(function (s, k) { out.push({ b: b, n: c.n, k: k + 1, s: s }); }); });
@@ -226,7 +228,6 @@
     });
   }
 
-  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function snippet(text, q) {
     var ns = '', map = [];
     for (var k = 0; k < text.length; k++) { var n = norm(text[k]); for (var j = 0; j < n.length; j++) { ns += n[j]; map.push(k); } }
@@ -239,8 +240,8 @@
   function renderSearch(q) {
     stopScrollSave();
     var nq = norm(q.trim());
-    var nm = mappedBooks().length;
-    setHeader('Search', 'Inside ' + nm + ' mapped book' + (nm === 1 ? '' : 's') + ', plus all titles');
+    var nm = mappedBooks().length, nh = handBooks().length;
+    setHeader('Search', 'Parts of all ' + nm + ' books, full text of ' + nh + ' mapped ones');
     $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'Books</button>' +
       '<form class="search" id="sform">' + ICON.search + '<input id="sq" type="search" placeholder="Search a word or idea, e.g. fear" value="' + esc(q) + '" autocomplete="off"></form>' +
       '<div id="sres"><p class="empty">' + (nq.length > 1 ? 'Searching…' : 'Type at least two letters.') + '</p></div>';
@@ -249,16 +250,28 @@
     if (nq.length < 2) { document.getElementById('sq').focus(); return; }
     var want = location.hash;
     var titles = data.books.filter(function (b) { return norm(b.title).indexOf(nq) >= 0; });
-    Promise.all(mappedBooks().map(function (b) { return loadChapters(b.id).then(function (d) { return { b: b, d: d }; }).catch(function () { return null; }); })).then(function (rs) {
+    // Part titles and gists of every book come from one small index; the full
+    // text is searched only in hand-mapped books, so a phone never downloads the library.
+    var pidx = getJson('data/parts.json').catch(function () { return []; });
+    Promise.all([pidx].concat(handBooks().map(function (b) { return loadChapters(b.id).then(function (d) { return { b: b, d: d }; }).catch(function () { return null; }); }))).then(function (all) {
       if (location.hash !== want) return;
-      var parts = [], text = [], total = 0;
+      var rs = all.slice(1), parts = [], text = [], total = 0, ptotal = 0;
+      all[0].forEach(function (row) {
+        var b = bookById[row[0]]; if (!b) return;
+        row[2].forEach(function (ch) {
+          ch[1].forEach(function (s, k) {
+            if (norm(s[0] + ' ' + s[1]).indexOf(nq) < 0) return;
+            ptotal++;
+            parts.push({ b: b, c: { n: ch[0] }, k: k + 1, s: { title: s[0], gist: s[1] }, r: (row[1] ? 0 : 2) + (norm(s[0]).indexOf(nq) >= 0 ? 1 : 0) });
+          });
+        });
+      });
+      // Hand-mapped parts first, then parts whose title (often the question) names the word.
+      parts = parts.map(function (x, i) { x.i = i; return x; }).sort(function (x, y) { return y.r - x.r || x.i - y.i; }).slice(0, 80);
       rs.forEach(function (r) {
         if (!r) return;
         r.d.chapters.forEach(function (c) {
           var secs = c.sections || [];
-          secs.forEach(function (s, k) {
-            if (norm(s.title + ' ' + s.gist).indexOf(nq) >= 0) parts.push({ b: r.b, c: c, k: k + 1, s: s });
-          });
           c.blocks.forEach(function (bl, i) {
             var t = bl.type === 'sutra' ? sentenceCase(bl.lines).join(' ') : bl.text;
             if (norm(t).indexOf(nq) < 0) return;
@@ -270,7 +283,7 @@
         });
       });
       var html = '';
-      if (parts.length) html += '<h3 class="section-title">Parts about “' + esc(q) + '” (' + parts.length + ')</h3><ol class="twigs">' + parts.map(function (x) {
+      if (parts.length) html += '<h3 class="section-title">Parts about “' + esc(q) + '” (' + ptotal + (ptotal > parts.length ? ', first ' + parts.length + ' shown' : '') + ')</h3><ol class="twigs">' + parts.map(function (x) {
         return '<li><a href="' + partHref(x.b.id, x.c.n, x.k) + '"><span class="twig-title">' + esc(x.s.title) + '</span><span class="twig-gist">' + esc(x.b.title) + ', ch ' + x.c.n + ' · ' + esc(x.s.gist) + '</span></a></li>';
       }).join('') + '</ol>';
       if (text.length) html += '<h3 class="section-title">In the text (' + total + (total > text.length ? ', first ' + text.length + ' shown' : '') + ')</h3><div class="hits">' + text.map(function (x) {
@@ -278,7 +291,7 @@
         return '<a class="hit" href="' + href + '"><small>' + esc(x.b.title) + ' · ' + esc(x.c.title) + (x.k ? ', part ' + x.k : '') + '</small><span>' + snippet(x.t, nq) + '</span></a>';
       }).join('') + '</div>';
       if (titles.length) html += '<h3 class="section-title">Book titles (' + titles.length + ')</h3><ul class="book-list">' + titles.map(bookRow).join('') + '</ul>';
-      document.getElementById('sres').innerHTML = html || '<p class="empty">Nothing found for “' + esc(q) + '”. Only mapped books are searched inside; other books are matched by title.</p>';
+      document.getElementById('sres').innerHTML = html || '<p class="empty">Nothing found for “' + esc(q) + '”. Try a shorter word.</p>';
       bindBookRows(document.getElementById('sres'));
     });
   }
@@ -287,7 +300,7 @@
   function shortTitle(t) { return t.replace(/^The /, '').split(/[.:]/)[0].trim(); }
   function renderConnections(sel) {
     stopScrollSave();
-    var books = mappedBooks();
+    var books = handBooks();
     setHeader('Connections', books.length + ' mapped books, linked by the ideas they share');
     $view.innerHTML = '<p class="empty">Loading…</p>';
     var want = location.hash;
@@ -437,7 +450,7 @@
       '<div class="chips">' + chips.map(function (c) {
         return '<button class="chip' + (ui.filter === c[0] ? ' on' : '') + '" data-filter="' + c[0] + '">' + c[1] + '<span class="n">' + c[2] + '</span></button>';
       }).join('') + '</div><div id="deep"></div><div id="idea-box"></div>' +
-      '<a class="conn-link" id="conn-link" href="#/connections"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l3.8 9M17 7l-3.8 9M7.2 6h9.6"/></svg><span><strong>Connections map</strong><small>See how ' + mappedBooks().length + ' mapped books link through shared ideas</small></span></a>' +
+      '<a class="conn-link" id="conn-link" href="#/connections"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7l3.8 9M17 7l-3.8 9M7.2 6h9.6"/></svg><span><strong>Connections map</strong><small>See how ' + handBooks().length + ' mapped books link through shared ideas</small></span></a>' +
       '<div id="groups"></div>' +
       '<div class="row-actions"><button class="link-btn" id="manage-groups">Manage groups</button><button class="link-btn" id="expand-all">Expand all</button></div>';
     $view.innerHTML = html;
@@ -446,7 +459,7 @@
       var q = ui.query.trim();
       document.getElementById('deep').innerHTML = q.length > 1 ? '<a class="btn deep-search" href="#/search/' + encodeURIComponent(q) + '">' + ICON.search + 'Search inside books for “' + esc(q) + '”</a>' : '';
       document.getElementById('idea-box').classList.toggle('hidden', !!q || ui.filter !== 'all');
-      document.getElementById('conn-link').classList.toggle('hidden', !!q || ui.filter !== 'all' || mappedBooks().length < 2);
+      document.getElementById('conn-link').classList.toggle('hidden', !!q || ui.filter !== 'all' || handBooks().length < 2);
     }
     updTop();
     renderIdeaCard(document.getElementById('idea-box'));
@@ -803,6 +816,7 @@
       d.themes = (r[1] && r[1].themes) || null;
       d.stories = (r[1] && r[1].stories) || null;
       d.questions = (r[1] && r[1].questions) || null;
+      d.auto = !!(r[1] && r[1].auto);
       chapterCache[id] = d; return d;
     });
   }
@@ -831,6 +845,7 @@
         viewSwitch(id, 'tree', d) +
         '<div class="row-actions"><h3 class="section-title" style="margin:18px 4px 10px">' + (hasMap ? 'Book map' : 'Chapters') + '</h3>' +
         (hasMap ? '<button class="link-btn" id="tree-all">Open all</button>' : '') + '</div>' +
+        (d.auto ? '<p class="auto-note">Parts here were found automatically, from the questions and sutras in each talk. A hand-made map with themes and stories comes later.</p>' : '') +
         '<ol class="toc tree">' + d.chapters.map(function (c) {
           var done = info.done.indexOf(c.n) >= 0, href = '#/read/' + encodeURIComponent(id) + '/' + c.n;
           var head = '<span class="toc-n">' + (done ? '✓' : c.n) + '</span><span class="toc-text"><span class="toc-title">' + esc(c.title) + '</span>' +

@@ -68,7 +68,13 @@ def main(pdf):
     junk = {stem.strip(), title.strip(), "Osho"}
     starts = [i for i, l in enumerate(lines) if re.fullmatch(r"CHAPTER \d+", l.strip())]
     if not starts:
-        sys.exit("No 'CHAPTER n' headings found; this PDF needs a different splitter.")
+        # Second layout: "Chapter #n" then "Chapter title: ..." (Dhammapada, Yoga, Bodhidharma...)
+        starts = [i for i, l in enumerate(lines) if re.fullmatch(r"Chapter #\d+", l.strip())]
+        full_title = next((l.strip() for l in lines if l.strip()), "")
+        if full_title:
+            junk.add(full_title)
+    if not starts:
+        sys.exit("No 'CHAPTER n' or 'Chapter #n' headings found; this PDF needs a different splitter.")
 
     intro = [l for l in lines[:starts[0]] if l.strip()]
     chapters = []
@@ -79,10 +85,20 @@ def main(pdf):
         if not body:
             print(f"  skipped chapter {idx + 1}: no text in the PDF")
             continue
-        ch_title, date = body[0], ""
+        ch_title, date = re.sub(r"^Chapter title:\s*", "", body[0]), ""
         rest = body[1:]
-        if rest and re.match(r"^\d{1,2} [A-Z][a-z]+ (19|20)\d\d\b", rest[0]) and len(rest[0]) < 80:
+        date_re = r"^\d{1,2} [A-Z][a-z]+ (19|20)\d\d\b"
+        # Titles can wrap onto the next line(s) before the date line.
+        # Only join when a date line follows soon, so body text never ends up in the title.
+        dated = any(re.match(date_re, l) for l in rest[:4])
+        while dated and rest and not re.match(date_re, rest[0]) and len(rest[0]) < 80 and (
+                not ch_title.strip() or re.search(r"([,:;\-–]|\b(and|the|of))$", ch_title.rstrip())
+                or rest[0][:1].islower()):
+            ch_title = (ch_title.strip() + " " + rest[0]).strip()
+            rest = rest[1:]
+        if rest and re.match(date_re, rest[0]) and len(rest[0]) < 80:
             date, rest = rest[0], rest[1:]
+        ch_title = ch_title.strip().rstrip(",;:–-").strip() or f"Talk {len(chapters) + 1}"
         clean = [l for l in rest
                  if not l.isdigit() and l not in junk and not header_re.match(l)]
         blocks = to_blocks(clean)
@@ -102,7 +118,7 @@ def main(pdf):
     os.makedirs(os.path.join(ROOT, "data", "chapters"), exist_ok=True)
     path = os.path.join(ROOT, "data", "chapters", slug(stem) + ".json")
     with open(path, "w", encoding="utf-8") as fh:
-        json.dump(out, fh, ensure_ascii=False, indent=1)
+        json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
     print(f"{title}: {len(chapters)} chapters -> {os.path.relpath(path, ROOT)}")
     for c in chapters:
         print(f"  {c['n']:>2}. {c['title']}  ({c['minutes']} min, {len(c['blocks'])} blocks)")

@@ -429,3 +429,4 @@ form.search { margin-top: 12px; }
 .cg-c.empty { background: var(--surface-2); opacity: .5; }
 .cn text { stroke: none; }
 .cn-theme circle { stroke: var(--surface); stroke-width: 2; }
+.auto-note { margin: -2px 4px 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
