@@ -161,8 +161,12 @@
     var u = new SpeechSynthesisUtterance(ch.t);
     var v = pickVoice(); if (v) u.voice = v;
     u.rate = state.speechRate || 1;
-    u.onend = function () { if (listen === L && !L.paused) { L.i++; speakNext(); } };
-    u.onerror = function (e) { if (listen === L && !L.paused && e.error !== 'interrupted' && e.error !== 'canceled') { L.i++; speakNext(); } };
+    L.cur = u;
+    u.onend = function () { if (listen === L && L.cur === u && !L.paused) { L.i++; speakNext(); } };
+    u.onerror = function (e) {
+      if (listen !== L || L.cur !== u || L.paused || e.error === 'interrupted' || e.error === 'canceled') return;
+      stopListen(); toast('Reading aloud stopped: this phone\'s voice is not available');
+    };
     speechSynthesis.speak(u);
     updatePlayer();
   }
@@ -180,7 +184,7 @@
       $player.querySelector('.pl-rate').addEventListener('click', function () {
         var k = RATES.indexOf(state.speechRate || 1);
         state.speechRate = RATES[(k + 1) % RATES.length]; save();
-        if (listen && !listen.paused) { var L = listen; L.paused = true; speechSynthesis.cancel(); L.paused = false; speakNext(); }
+        if (listen && !listen.paused) { listen.cur = null; speechSynthesis.cancel(); speakNext(); }
         updatePlayer();
       });
       $player.querySelector('.pl-stop').addEventListener('click', stopListen);
@@ -198,14 +202,16 @@
 
   /* ---------- Mapped books: daily idea and search ---------- */
   function mappedBooks() { return data.books.filter(function (b) { return b.chapters; }); }
+  var ideasP = null;
   function allIdeas() {
-    return Promise.all(mappedBooks().map(function (b) {
+    if (ideasP) return ideasP;
+    return (ideasP = Promise.all(mappedBooks().map(function (b) {
       return getJson('data/chapters/' + encodeURIComponent(b.id) + '.map.json').then(function (m) {
         var out = [];
         m.chapters.forEach(function (c) { (c.sections || []).forEach(function (s, k) { out.push({ b: b, n: c.n, k: k + 1, s: s }); }); });
         return out;
       }).catch(function () { return []; });
-    })).then(function (rs) { return [].concat.apply([], rs); });
+    })).then(function (rs) { return [].concat.apply([], rs); }));
   }
   function dayNumber() { var t = new Date(); return Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5); }
   function renderIdeaCard(box) {
@@ -222,9 +228,13 @@
 
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function snippet(text, q) {
-    var i = norm(text).indexOf(q);
-    var a = Math.max(0, i - 70), z = Math.min(text.length, i + q.length + 110);
-    return (a ? '…' : '') + esc(text.slice(a, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length, z)) + (z < text.length ? '…' : '');
+    var ns = '', map = [];
+    for (var k = 0; k < text.length; k++) { var n = norm(text[k]); for (var j = 0; j < n.length; j++) { ns += n[j]; map.push(k); } }
+    var hit = ns.indexOf(q);
+    if (hit < 0) return esc(text.slice(0, 180));
+    var i = map[hit], e = map[hit + q.length - 1] + 1;
+    var a = Math.max(0, i - 70), z = Math.min(text.length, e + 110);
+    return (a ? '…' : '') + esc(text.slice(a, i)) + '<mark>' + esc(text.slice(i, e)) + '</mark>' + esc(text.slice(e, z)) + (z < text.length ? '…' : '');
   }
   function renderSearch(q) {
     stopScrollSave();
