@@ -790,7 +790,7 @@
       $view.innerHTML = viewShell(id, 'stories', d, 'Osho teaches through stories. Read only these and you will have the whole book in a form that is easy to remember.') +
         d.chapters.filter(function (c) { return by[c.n]; }).map(function (c) {
           return '<h3 class="section-title">' + c.n + '. ' + esc(c.title) + '</h3><div class="stories">' + by[c.n].map(function (k) {
-            var s = c.sections[k - 1];
+            var s = (c.sections || [])[k - 1];
             return s ? '<a class="story" href="' + partHref(id, c.n, k) + '"><strong>' + esc(s.title) + '</strong><span>' + esc(s.gist) + '</span></a>' : '';
           }).join('') + '</div>';
         }).join('');
@@ -821,17 +821,19 @@
   function renderDaily(id) {
     withMap(id, function (b, d) {
       var parts = flatParts(d);
-      var st = state.daily[id] || (state.daily[id] = { pos: 0, doneDate: '', days: 0, answers: {} });
+      var st = state.daily[id] || (state.daily[id] = { pos: 0, doneDate: '', read: {}, answers: {} });
+      st.read = st.read || {};
+      var nRead = Object.keys(st.read).length;
       var now = today();
       if (st.doneDate && st.doneDate !== now && st.donePos === st.pos) { st.pos = (st.pos + 1) % parts.length; save(); }
       var p = parts[st.pos], done = st.doneDate === now && st.donePos === st.pos;
       var qs = (d.questions && d.questions[p.c.n]) || ['What in this part speaks to your life today?'];
       var q = qs[p.k % qs.length];
-      setHeader(b.title, 'One part a day · day ' + (st.days + (done ? 0 : 1)) + ' of ' + parts.length);
+      setHeader(b.title, 'One part a day · ' + nRead + ' of ' + parts.length + ' parts read');
       var past = Object.keys(st.answers).map(Number).filter(function (i) { return i !== st.pos && st.answers[i]; }).sort(function (a, c) { return c - a; });
       $view.innerHTML = viewShell(id, 'daily', d, 'Read one small part each day, then answer one question in a line or two. It takes about ten minutes.') +
         '<div class="daily">' +
-        '<div class="qc-bar"><span style="width:' + (st.days / parts.length * 100) + '%"></span></div>' +
+        '<div class="qc-bar"><span style="width:' + Math.min(100, nRead / parts.length * 100) + '%"></span></div>' +
         '<div class="qc-ch">Today · Chapter ' + p.c.n + ', part ' + p.k + '</div>' +
         '<h2 class="qc-title">' + esc(p.s.title) + '</h2><p class="qc-gist">' + esc(p.s.gist) + '</p>' + dots(partThemes(d, p.c.n, p.k)) +
         '<a class="btn primary read-ch" href="' + partHref(id, p.c.n, p.k) + '">Read today\'s part</a>' +
@@ -847,7 +849,7 @@
       bindBack(id);
       document.getElementById('daily-a').addEventListener('input', function (e) { st.answers[st.pos] = e.target.value; save(); });
       var doneBtn = document.getElementById('daily-done');
-      if (doneBtn) doneBtn.addEventListener('click', function () { st.doneDate = now; st.donePos = st.pos; st.days++; save(); toast('Well done. See you tomorrow.'); renderDaily(id); });
+      if (doneBtn) doneBtn.addEventListener('click', function () { st.doneDate = now; st.donePos = st.pos; st.read[st.pos] = 1; save(); toast('Well done. See you tomorrow.'); renderDaily(id); });
       var more = document.getElementById('daily-more');
       if (more) more.addEventListener('click', function () { st.pos = (st.pos + 1) % parts.length; st.donePos = -1; save(); renderDaily(id); });
     });

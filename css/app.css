@@ -270,7 +270,7 @@ body.reading main { padding-bottom: calc(30px + var(--safe-b)); }
 .fab { position: fixed; right: 16px; bottom: calc(18px + var(--safe-b)); z-index: 26; width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--accent); color: var(--bg); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
 
 /* View switcher */
-.seg.views { display: flex; margin: 14px 0 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.seg.views { display: flex; margin: 14px 0 6px; padding: 5px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .seg.views::-webkit-scrollbar { display: none; }
 .seg.views a { flex: 1 0 auto; white-space: nowrap; text-align: center; padding: 8px 12px; border-radius: 9px; font-size: 14px; text-decoration: none; color: var(--ink); }
 .seg.views a.on { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.15); font-weight: 700; color: var(--accent); }
