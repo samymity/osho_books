@@ -278,7 +278,7 @@
   {
    "id": "bodhidharma",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Bodhidharma",
    "file": "Bodhidharma.pdf",
    "group": "zen",
@@ -309,7 +309,7 @@
   {
    "id": "the-buddha-disease",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "The Buddha Disease",
    "file": "The Buddha Disease.pdf",
    "group": "zen",
@@ -696,7 +696,7 @@
   {
    "id": "dogen-the-zen-master-a-search-and-a-fulfillment",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Dogen, the Zen Master: A Search and a Fulfillment",
    "file": "Dogen, the Zen Master. A Search and a Fulfillment.pdf",
    "group": "zen",
@@ -713,7 +713,7 @@
   {
    "id": "don-t-bite-my-finger-look-where-i-m-pointing",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Don't Bite My Finger, Look Where I'm Pointing",
    "file": "Don't Bite My Finger, Look Where I'm Pointing.pdf",
    "group": "zen",
@@ -746,7 +746,7 @@
   {
    "id": "don-t-let-yourself-be-upset-by-the-sutra-rather-upset-the-sutra-yourself",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Don't Let Yourself Be Upset by the Sutra, rather Upset the Sutra Yourself",
    "file": "Don't Let Yourself Be Upset by the Sutra, rather Upset the Sutra Yourself.pdf",
    "group": "zen",
@@ -1059,7 +1059,7 @@
   {
    "id": "god-is-dead-now-zen-is-the-only-living-truth",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "God is Dead, Now Zen is the Only Living Truth",
    "file": "God is Dead, Now Zen is the Only Living Truth.pdf",
    "group": "zen",
@@ -1179,8 +1179,8 @@
   },
   {
    "id": "osho-thegreatzenmastertahui",
-   "chapters": false,
-   "map": null,
+   "chapters": true,
+   "map": "hand",
    "title": "The Great Zen Master Ta Hui",
    "file": "Osho-TheGreatZenMasterTaHui.pdf",
    "group": "zen",
@@ -1317,7 +1317,7 @@
   {
    "id": "hyakujo-the-everest-of-zen-with-basho-s-haikus",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Hyakujo: The Everest of Zen, with Basho's Haikus",
    "file": "Hyakujo. The Everest of Zen, with Basho's Haikus.pdf",
    "group": "zen",
@@ -1485,7 +1485,7 @@
   {
    "id": "kyozan-a-true-man-of-zen",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Kyozan: A True Man of Zen",
    "file": "Kyozan. A True Man of Zen.pdf",
    "group": "zen",
@@ -1531,7 +1531,7 @@
   {
    "id": "live-zen",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Live Zen",
    "file": "Live Zen.pdf",
    "group": "zen",
@@ -1636,7 +1636,7 @@
   {
    "id": "nansen-the-point-of-departure",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Nansen: The Point of Departure",
    "file": "Nansen. The Point of Departure.pdf",
    "group": "zen",
@@ -1681,7 +1681,7 @@
   {
    "id": "nirvana-the-last-nightmare",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Nirvana: The Last Nightmare",
    "file": "Nirvana. The Last Nightmare.pdf",
    "group": "zen",
@@ -1713,7 +1713,7 @@
   {
    "id": "no-mind-the-flowers-of-eternity",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "No Mind: The Flowers of Eternity",
    "file": "No Mind. The Flowers of Eternity.pdf",
    "group": "zen",
@@ -1892,7 +1892,7 @@
   {
    "id": "returning-to-the-source",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Returning to the Source",
    "file": "Returning to the Source.pdf",
    "group": "zen",
@@ -2008,7 +2008,7 @@
   {
    "id": "the-search",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "The Search",
    "file": "The Search.pdf",
    "group": "zen",
@@ -2131,7 +2131,7 @@
   {
    "id": "snap-your-fingers-slap-your-face-and-wake-up",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Snap Your Fingers, Slap Your Face and Wake Up!",
    "file": "Snap Your Fingers, Slap Your Face and Wake Up!.pdf",
    "group": "zen",
@@ -2221,7 +2221,7 @@
   {
    "id": "the-sun-rises-in-the-evening",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "The Sun Rises in the Evening",
    "file": "The Sun Rises in the Evening.pdf",
    "group": "zen",
@@ -2266,7 +2266,7 @@
   {
    "id": "take-it-easy-vol-01",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Take It Easy, Vol 1",
    "file": "Take It Easy, Vol 01.pdf",
    "group": "zen",
@@ -2283,7 +2283,7 @@
   {
    "id": "take-it-easy-vol-02",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "Take It Easy, Vol 2",
    "file": "Take It Easy,Vol 02.pdf",
    "group": "zen",
@@ -2894,7 +2894,7 @@
   {
    "id": "the-white-lotus",
    "chapters": true,
-   "map": "auto",
+   "map": "hand",
    "title": "The White Lotus",
    "file": "The White Lotus.pdf",
    "group": "zen",
