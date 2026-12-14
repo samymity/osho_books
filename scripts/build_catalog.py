@@ -2,8 +2,7 @@
 """Build data/books.json from the PDF files in the repository root.
 
 Run it after adding or removing PDFs:  python3 scripts/build_catalog.py
-The GitHub Pages workflow also runs it on every deploy, so new PDFs show up
-in the app automatically. The groups and keywords below are only defaults:
+The groups and keywords below are only defaults:
 in the app you can move any book to another group or make your own groups.
 """
 import json

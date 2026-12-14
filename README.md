@@ -11,11 +11,10 @@ It has three tabs at the bottom:
 
 Your groups, tags, notes and reading status are saved on your phone. Use the ⋯ menu to back them up.
 
-### Publish it (one time)
+### Where it lives
 
-1. On GitHub open **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Merge to `master`. The workflow in `.github/workflows/pages.yml` publishes the app to
-   `https://samymity.github.io/osho_books/`.
+GitHub Pages serves the `master` branch, so every push to `master` updates the app at
+`https://samymity.github.io/osho_books/`.
 
 ### Install it on your phone
 
@@ -24,8 +23,8 @@ Your groups, tags, notes and reading status are saved on your phone. Use the ⋯
 
 ### Adding books
 
-Just add the PDF to the repository root and push. The deploy runs `scripts/build_catalog.py`,
-which adds it to the catalog. Edit the rules at the top of that script to change its default group or keywords.
+Add the PDF to the repository root, run `python3 scripts/build_catalog.py`, and push both the PDF
+and the updated `data/books.json`. Edit the rules at the top of that script to change its default group or keywords.
 After changing the app's code, bump `VERSION` in `sw.js` so phones pick up the new version.
 
 ### Reading a book by chapter
