@@ -1,0 +1,906 @@
+{
+ "book": "the-empty-boat",
+ "essence": "Empty your boat: when nobody is inside, nothing can collide with you, nothing can wound you, and life flows like Tao.",
+ "chapters": [
+  {
+   "n": 1,
+   "key": "Empty yourself of the ego and nobody can collide with you; the perfect man is an empty boat.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "The parable of the empty boat",
+     "gist": "Chuang Tzu's sutra: if a boat with nobody in it hits you, you don't get angry."
+    },
+    {
+     "at": 1,
+     "title": "A dangerous step",
+     "gist": "Coming close to the master means losing yourself; you are the only barrier to the divine."
+    },
+    {
+     "at": 5,
+     "title": "The prince who became a rooster",
+     "gist": "A sage cures a mad prince by first joining his madness, then slowly bringing him back."
+    },
+    {
+     "at": 18,
+     "title": "From somebody to nobody",
+     "gist": "Every identity is a kind of madness; sanity is the formless, and society trains you to be somebody."
+    },
+    {
+     "at": 35,
+     "title": "His boat is empty",
+     "gist": "The perfect man has nobody inside. The mind lives in tomorrow, and the ego is the accumulated past."
+    },
+    {
+     "at": 57,
+     "title": "Ruling and being ruled",
+     "gist": "The urge to rule comes from confusion and spreads it; the one who is ruled lives in sorrow."
+    },
+    {
+     "at": 73,
+     "title": "Neither master nor slave",
+     "gist": "The ego survives at both extremes; in the middle you are not needed, and the ego dies."
+    },
+    {
+     "at": 84,
+     "title": "The tightrope walker",
+     "gist": "Balance in the middle and the mind stops; the land of the void opens there."
+    },
+    {
+     "at": 102,
+     "title": "Why people collide with you",
+     "gist": "Others get angry because you are there. Even a saint's heaviness invites anger."
+    },
+    {
+     "at": 113,
+     "title": "Don't cultivate character",
+     "gist": "A halo of goodness is ego too; achievement is the beginning of failure."
+    },
+    {
+     "at": 130,
+     "title": "Nameless and homeless",
+     "gist": "Sannyas as freedom from name, goal and success: learning how to fail without worry."
+    },
+    {
+     "at": 134,
+     "title": "Simple, without distinction",
+     "gist": "Simplicity cannot be practised; a renunciate who feels superior is still distinct."
+    },
+    {
+     "at": 141,
+     "title": "To all appearances a fool",
+     "gist": "The sage hides his wisdom in foolishness. Socrates was killed for being too clever."
+    },
+    {
+     "at": 156,
+     "title": "No trace, no power",
+     "gist": "The sage cannot be imitated or predicted; he is energy with no controller."
+    },
+    {
+     "at": 164,
+     "title": "Empty your boat",
+     "gist": "Meditation is throwing everything out, even yourself; that nothing is the blessing."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "key": "The man of Tao moves whole, without division, and does not even know that he is good.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "The sutra of the man of Tao",
+     "gist": "He acts without impediment, harms no one, and does not know himself to be kind."
+    },
+    {
+     "at": 1,
+     "title": "The mind swings between opposites",
+     "gist": "Overeating leads to fasting, love to hate. The mind lives on imbalance."
+    },
+    {
+     "at": 9,
+     "title": "Stopping in the middle",
+     "gist": "Buddha's 'right' effort: in the middle no momentum gathers and the clock of the mind stops."
+    },
+    {
+     "at": 15,
+     "title": "The pull of the distant",
+     "gist": "The mind always longs for the far-off, and the opposite is the most distant of all."
+    },
+    {
+     "at": 23,
+     "title": "Always half, never whole",
+     "gist": "Love hides hate in the unconscious; seeing both at once dissolves both."
+    },
+    {
+     "at": 30,
+     "title": "Meditation as just another opposite",
+     "gist": "Meditating to escape tension is only a swing of the pendulum; real meditation leaves the game."
+    },
+    {
+     "at": 44,
+     "title": "Acting without impediment",
+     "gist": "When you are undivided, movement itself is bliss."
+    },
+    {
+     "at": 51,
+     "title": "The centipede and the fox",
+     "gist": "Asked how it walks, the centipede starts thinking and can no longer walk. The mind is division."
+    },
+    {
+     "at": 63,
+     "title": "When the observer disappears",
+     "gist": "Bliss comes when the seer and the seen become one; 'I love you' already divides love."
+    },
+    {
+     "at": 74,
+     "title": "Harming no one",
+     "gist": "You harm others only after harming yourself; you can only give what you have."
+    },
+    {
+     "at": 89,
+     "title": "Only the essential",
+     "gist": "The man of Tao does only what is necessary; most activity just keeps madness busy."
+    },
+    {
+     "at": 112,
+     "title": "Kind without knowing it",
+     "gist": "Goodness you are aware of is still a show, like a newly rich man's three pools."
+    },
+    {
+     "at": 126,
+     "title": "The self cannot be known",
+     "gist": "The knower always stands behind what is known; real innocence is unaware of itself."
+    },
+    {
+     "at": 131,
+     "title": "Henry Ford's old coat",
+     "gist": "The truly rich need no display; a wise man is free to look foolish."
+    },
+    {
+     "at": 140,
+     "title": "The madman of God",
+     "gist": "A holy madman argues with God, and God listens; wisdom cannot be imitated."
+    },
+    {
+     "at": 157,
+     "title": "Neither money nor poverty",
+     "gist": "He doesn't chase wealth or make a virtue of being poor."
+    },
+    {
+     "at": 164,
+     "title": "Alone without pride",
+     "gist": "He relies on no one, yet takes no pride in walking alone."
+    },
+    {
+     "at": 169,
+     "title": "The man of Tao remains unknown",
+     "gist": "Power only reveals what you are; the ego can live with praise or stones, but not with indifference."
+    },
+    {
+     "at": 181,
+     "title": "Perfect virtue produces nothing",
+     "gist": "Virtue needs nothing, so it produces nothing; there is no self, only layers like an onion."
+    },
+    {
+     "at": 188,
+     "title": "The greatest man is nobody",
+     "gist": "Buddha tells an astrologer he is neither god nor king nor anyone: he is nobody."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "key": "Ambition is hidden inferiority; the inner phoenix wants nothing from the owl's dead rat.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "The prime minister and the phoenix",
+     "gist": "Hui Tzu fears Chuang Tzu wants his job; Chuang Tzu answers with a parable."
+    },
+    {
+     "at": 1,
+     "title": "Ambition hides inferiority",
+     "gist": "Feeling inferior, you either go mad or go into politics to prove you are superior."
+    },
+    {
+     "at": 6,
+     "title": "Madmen with proofs",
+     "gist": "Stories of false Nehrus and Lloyd Georges; politicians are madmen who achieve their goals."
+    },
+    {
+     "at": 17,
+     "title": "Two kinds of superiority",
+     "gist": "One covers inferiority up; the other is its absence. Comparison is politics, not religion."
+    },
+    {
+     "at": 27,
+     "title": "The beggar who is a king",
+     "gist": "Chuang Tzu, Ramateertha and Jesus: an inner kingdom that power always misunderstands."
+    },
+    {
+     "at": 38,
+     "title": "You find only what you are",
+     "gist": "The police cannot find Chuang Tzu; we see ourselves in others, like a rabbi who sees only good."
+    },
+    {
+     "at": 53,
+     "title": "No picture of a Buddha",
+     "gist": "Tathagata comes and goes like the wind; a man living in the present leaves nothing to catch."
+    },
+    {
+     "at": 59,
+     "title": "Of his own accord",
+     "gist": "Chuang Tzu appears freely; with no mind you act from freedom, not from being pushed."
+    },
+    {
+     "at": 63,
+     "title": "The phoenix that never grows old",
+     "gist": "Myth speaks of eternity, not history; India as an inner place, the south within."
+    },
+    {
+     "at": 84,
+     "title": "The owl and the dead rat",
+     "gist": "The phoenix eats only rare fruit; the owl clutches a rotten rat and fears for it."
+    },
+    {
+     "at": 94,
+     "title": "The still, small voice",
+     "gist": "You know your desires are not for you; meditation silences the noisy owl."
+    },
+    {
+     "at": 102,
+     "title": "Mind never doubts itself",
+     "gist": "'But, Dad, I never feel in doubt': the mind doubts everyone except itself."
+    },
+    {
+     "at": 108,
+     "title": "Hertz and Baal Shem",
+     "gist": "Even a vision of his dead master gets the answer 'I will think it over'."
+    },
+    {
+     "at": 115,
+     "title": "Look at the path, not the lightning",
+     "gist": "In a flash the mystic sees the path while the philosopher stares at the sky."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "key": "Where there is love and awareness, apologies, explanations and guarantees are not needed.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "The sutra of apologies",
+     "gist": "A stranger gets an apology, a brother a 'sorry', and a child nothing at all."
+    },
+    {
+     "at": 1,
+     "title": "The real cannot be planned",
+     "gist": "Love, truth and beauty are spontaneous; planning splits you into controller and controlled."
+    },
+    {
+     "at": 6,
+     "title": "Flowering is a luxury",
+     "gist": "Overflowing energy becomes celebration; condemning yourself divides you and drives God away."
+    },
+    {
+     "at": 13,
+     "title": "Spontaneity is the highest prayer",
+     "gist": "You plan because you doubt you will be present; planning makes you more unconscious."
+    },
+    {
+     "at": 22,
+     "title": "Priests are trained, Jesus wasn't",
+     "gist": "Prepared sermons versus speaking from the moment, as Buddha, Jesus and Chuang Tzu did."
+    },
+    {
+     "at": 28,
+     "title": "Why we apologize",
+     "gist": "Apology and explanation stand in for missing love; religion means taking total responsibility."
+    },
+    {
+     "at": 39,
+     "title": "Saying sorry is waking from a dream",
+     "gist": "The villager's trick, and stumbling as a sign of unconscious walking."
+    },
+    {
+     "at": 43,
+     "title": "Explanations reveal what they hide",
+     "gist": "Nasruddin's 'ants' on the plane; accepting your fear frees you."
+    },
+    {
+     "at": 54,
+     "title": "Brother and parent",
+     "gist": "The closer the bond, the fewer words are needed."
+    },
+    {
+     "at": 58,
+     "title": "Free of all formality",
+     "gist": "Love can't be learned from a manual; clever people stay on the surface."
+    },
+    {
+     "at": 66,
+     "title": "The king who marked his forehead",
+     "gist": "When everyone goes mad, remember that you are mad. Self-remembering is the core of meditation."
+    },
+    {
+     "at": 80,
+     "title": "Nobody is a stranger",
+     "gist": "Life is one organism; stepping on someone is stepping on your own foot."
+    },
+    {
+     "at": 87,
+     "title": "Politeness hides ego",
+     "gist": "Polite and 'humble' people are often the most cunning."
+    },
+    {
+     "at": 92,
+     "title": "Confucius meets Lao Tzu",
+     "gist": "Lao Tzu doesn't stand up: 'Nobody is older than me.' Formality can't understand him."
+    },
+    {
+     "at": 104,
+     "title": "Perfect conduct is free of concern",
+     "gist": "Duty and policy replace love; honesty as policy destroys honesty."
+    },
+    {
+     "at": 115,
+     "title": "Perfect wisdom is unplanned",
+     "gist": "The wise live moment to moment, like a cloud with no destination."
+    },
+    {
+     "at": 119,
+     "title": "Love needs no demonstration",
+     "gist": "Display shows inner poverty, like Nasruddin falling for his own house's advert."
+    },
+    {
+     "at": 126,
+     "title": "Sincerity offers no guarantee",
+     "gist": "The future is unknown, so a sincere person can promise only this moment."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "key": "Changing the arrangement changes nothing, the total is always seven; the wise see the whole and stop choosing.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "Three in the morning",
+     "gist": "The monkeys reject three chestnuts in the morning and four at night, but accept four and three."
+    },
+    {
+     "at": 2,
+     "title": "The monkey mind",
+     "gist": "The mind is never still; giving up smoking for mantras is only a substitute."
+    },
+    {
+     "at": 7,
+     "title": "Do you call this being alive?",
+     "gist": "Nasruddin's lion story and the village where nobody lives and nobody dies: people just drag."
+    },
+    {
+     "at": 24,
+     "title": "The total is always seven",
+     "gist": "Rich and poor, success and failure: each gain comes with its own loss."
+    },
+    {
+     "at": 31,
+     "title": "Revolutions change the managers",
+     "gist": "The Russian revolution only rearranged things; the four human types remain."
+    },
+    {
+     "at": 45,
+     "title": "Thirty-two potato pancakes",
+     "gist": "The abstract mind draws a 'cure' from one case; the inner type never changes."
+    },
+    {
+     "at": 55,
+     "title": "The monkeys and the trainer",
+     "gist": "The monkeys see only the morning; the trainer sees the total."
+    },
+    {
+     "at": 63,
+     "title": "Only the surface",
+     "gist": "We choose by surfaces, like marrying for the colour of someone's eyes."
+    },
+    {
+     "at": 70,
+     "title": "Seeing the whole",
+     "gist": "A drowning man sees his whole life; the religious man sees it every moment."
+    },
+    {
+     "at": 79,
+     "title": "Mad either way",
+     "gist": "In the madhouse, one man went mad for not getting the woman, the other for getting her."
+    },
+    {
+     "at": 84,
+     "title": "Every choice is half-hearted",
+     "gist": "Choosing divides the heart; meditation needs the energy of youth, not old age."
+    },
+    {
+     "at": 91,
+     "title": "The monk and the prostitute",
+     "gist": "The outer ascetic dreamed of the world and went to hell; the prostitute who longed for God went to heaven."
+    },
+    {
+     "at": 98,
+     "title": "Moksha: choiceless awareness",
+     "gist": "Heaven and hell are both prisons; freedom comes from seeing the total."
+    },
+    {
+     "at": 104,
+     "title": "The mind looks for trouble",
+     "gist": "The wife who even finds a fight in a bald hair; you cannot choose God."
+    },
+    {
+     "at": 111,
+     "title": "Meeting objective conditions",
+     "gist": "The trainer yields like grass in the wind and loses nothing."
+    },
+    {
+     "at": 113,
+     "title": "Angry at a door",
+     "gist": "We project our feelings onto things and people instead of seeing the facts."
+    },
+    {
+     "at": 121,
+     "title": "Judge Nasruddin says yes",
+     "gist": "'You are right' to both sides: the wise man yields and loses nothing."
+    },
+    {
+     "at": 129,
+     "title": "Pain first, pleasure later",
+     "gist": "The old Eastern way of austere youth makes the rest of life feel like plenty."
+    },
+    {
+     "at": 140,
+     "title": "Let the wise arrange",
+     "gist": "When monkeys vote, they choose foolishly; wise men once advised kings."
+    },
+    {
+     "at": 144,
+     "title": "Two courses at once",
+     "gist": "The wise man sees both sides in the light of Tao and holds them together."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "key": "Play makes you whole and skilful; the need to win divides you and drains your energy.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "The archer shooting for fun",
+     "gist": "With no prize he has all his skill; for gold he goes blind."
+    },
+    {
+     "at": 1,
+     "title": "Desire is the greatest drug",
+     "gist": "Religion brings you back here and now, like drunk Nasruddin asking where Nasruddin lives."
+    },
+    {
+     "at": 13,
+     "title": "Cutting the legs off the bed",
+     "gist": "The man scared of someone under his bed is 'cured' by a carpenter: remove the space desire creates."
+    },
+    {
+     "at": 18,
+     "title": "Desire creates time",
+     "gist": "Without desire there are no two moments; the East's many lives versus the West's hurry."
+    },
+    {
+     "at": 28,
+     "title": "Only this moment",
+     "gist": "The present is too small to think about; you can only live it."
+    },
+    {
+     "at": 35,
+     "title": "Why we need to win",
+     "gist": "You are already a winner, but not knowing the inner kingdom you chase victories."
+    },
+    {
+     "at": 38,
+     "title": "Alexander and Diogenes",
+     "gist": "'Stand aside, you are blocking my sun.' The beggar who needs nothing makes the emperor feel poor."
+    },
+    {
+     "at": 54,
+     "title": "Two ways: prove it or realize it",
+     "gist": "Go out and prove you are somebody, or go in and discover that nobody is the all."
+    },
+    {
+     "at": 64,
+     "title": "Meeting again at the river",
+     "gist": "Diogenes haunts Alexander, and they meet again at death; ego is borrowed, the self is your own."
+    },
+    {
+     "at": 72,
+     "title": "Shooting for fun",
+     "gist": "In play there is no tension; a father lets his child win."
+    },
+    {
+     "at": 77,
+     "title": "Let the arrow shoot itself",
+     "gist": "Herrigel learns Zen archery only when he gives up and simply watches his master."
+    },
+    {
+     "at": 89,
+     "title": "The divided architect",
+     "gist": "A master spoils 99 designs while a disciple watches; meditation should be fun, not work."
+    },
+    {
+     "at": 99,
+     "title": "Brass buckle, prize of gold",
+     "gist": "Gold blinds and makes you see double; everyone is a little out of their mind."
+    },
+    {
+     "at": 108,
+     "title": "Life as play",
+     "gist": "Krishna's life is leela, play, like a child who simply enjoys."
+    },
+    {
+     "at": 113,
+     "title": "The prize divides him",
+     "gist": "Give the strong beggar boy one rupee and a daily duty, and worry drains his strength."
+    },
+    {
+     "at": 125,
+     "title": "Arjuna's heavy bow",
+     "gist": "Krishna: don't think of the result, be the instrument (nimitta); division makes you powerless."
+    },
+    {
+     "at": 138,
+     "title": "Jump back to the present",
+     "gist": "Whenever the mind runs to the future, come back; energy returns and you can dance."
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "key": "Life has no explanation; faced with its mystery, friends laugh and become one, even at death.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "Three friends discussing life",
+     "gist": "They ask a question, look at each other and burst out laughing; when one dies, the others sing."
+    },
+    {
+     "at": 1,
+     "title": "Life has no explanation",
+     "gist": "Philosophy deals with dead things; Mahakashyapa's laugh understood more than any theory."
+    },
+    {
+     "at": 11,
+     "title": "The poet's way",
+     "gist": "Dissection kills; love knows the flower without uprooting it, and a lover hears a different heartbeat."
+    },
+    {
+     "at": 19,
+     "title": "Dialogue, not debate",
+     "gist": "Only friends can discuss life; those who already have answers can only clash."
+    },
+    {
+     "at": 37,
+     "title": "An authentic question",
+     "gist": "A real question asks from not-knowing, not from a hidden answer."
+    },
+    {
+     "at": 40,
+     "title": "Living together, knowing nothing of it",
+     "gist": "Couples who only tolerate each other; marriage as convenience, not celebration."
+    },
+    {
+     "at": 54,
+     "title": "Maturity",
+     "gist": "Stop blaming others for your misery; the perfect husband still gets complaints."
+    },
+    {
+     "at": 68,
+     "title": "Three friends looked at each other",
+     "gist": "No answer was needed; real questions should be lived with, like Buddha's silence."
+    },
+    {
+     "at": 82,
+     "title": "Laughter, the human mystery",
+     "gist": "Only humans laugh; faced with mystery you either weep or laugh."
+    },
+    {
+     "at": 89,
+     "title": "Better friends than before",
+     "gist": "Explanations divide people; the birds follow the leader only because he has the map."
+    },
+    {
+     "at": 105,
+     "title": "Confucius sends a disciple",
+     "gist": "Manners and formality versus love; the friends sing at the body instead."
+    },
+    {
+     "at": 113,
+     "title": "Hey, Sung Hu, where'd you go?",
+     "gist": "'You've gone where you really were, and we are still here.' Death completes the circle."
+    },
+    {
+     "at": 127,
+     "title": "The new liturgy",
+     "gist": "The scandalized disciple; Osho belongs to no tradition."
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "key": "The useful stands on the useless: play, sleep, meditation and God are the ground everything else rests on.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "All your teaching is useless",
+     "gist": "Hui Tzu's charge, and Chuang Tzu's reply about the ground a man stands on."
+    },
+    {
+     "at": 1,
+     "title": "Life moves through opposites",
+     "gist": "Life needs death, silence needs sound; only small minds stay consistent, as Whitman knew."
+    },
+    {
+     "at": 9,
+     "title": "Yin and yang",
+     "gist": "A world run only by men denies the feminine, and the wife takes her revenge at home."
+    },
+    {
+     "at": 17,
+     "title": "The house is its emptiness",
+     "gist": "Walls can be bought, but we live in the space; denying the useless leaves no room to live."
+    },
+    {
+     "at": 23,
+     "title": "You are yourself in useless things",
+     "gist": "Play, painting and gardening for no reason; meditation has no benefit, only bliss."
+    },
+    {
+     "at": 29,
+     "title": "The vagabonds",
+     "gist": "'The whole world is my home' and 'next door to him': the useless bring beauty to the world."
+    },
+    {
+     "at": 36,
+     "title": "Kierkegaard's prayer",
+     "gist": "From asking, to talking, to silence, to listening: religion begins when doing is seen as futile."
+    },
+    {
+     "at": 42,
+     "title": "In praise of the useless",
+     "gist": "The hunchback escapes the army; young Osho, sent to market, comes back with everything wrong."
+    },
+    {
+     "at": 54,
+     "title": "Even sleep must be useful?",
+     "gist": "Sleep and play are being cut out; sleep is the nightly return to the useless."
+    },
+    {
+     "at": 63,
+     "title": "Meditation is moving knowingly",
+     "gist": "Meditation is falling into the useless while staying aware."
+    },
+    {
+     "at": 65,
+     "title": "The ground you stand on",
+     "gist": "Dig away all the earth you are not using and you fall into the abyss: that's why life feels meaningless."
+    },
+    {
+     "at": 70,
+     "title": "Love left to servants",
+     "gist": "Sartre's tale; ulcers and heart attacks as badges of success."
+    },
+    {
+     "at": 77,
+     "title": "Nothing fails like success",
+     "gist": "The politician who paid for twelve garlands and got eleven: every success ends feeling cheated."
+    },
+    {
+     "at": 83,
+     "title": "Garden and forest",
+     "gist": "The useful is a tidy garden in the forest of the useless. God is the most useless of all."
+    },
+    {
+     "at": 94,
+     "title": "Life has no purpose",
+     "gist": "Happiness and love never ask why; sannyasins as a symbol of the useless."
+    },
+    {
+     "at": 104,
+     "title": "The useless is the base",
+     "gist": "Without sleep you go mad, without meditation the mind goes mad, without love sex is perverted."
+    },
+    {
+     "at": 109,
+     "title": "Don't get stuck at either extreme",
+     "gist": "Don't get addicted to the useless either; a sannyasin can use both."
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "key": "Words, methods and even meditation are traps for catching the fish; once the meaning is caught, drop the trap.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "The fish trap",
+     "gist": "When the fish is caught, the trap is forgotten; when the meaning is grasped, the words are."
+    },
+    {
+     "at": 1,
+     "title": "Carrying the boat",
+     "gist": "Men who crossed a river carry the boat on their heads out of gratitude; religions worship the vehicle."
+    },
+    {
+     "at": 9,
+     "title": "A man who has forgotten words",
+     "gist": "Talkers can't listen; 'I am the next speaker'; Ramana sends a scholar to a university."
+    },
+    {
+     "at": 20,
+     "title": "Locked inside the bar",
+     "gist": "Nasruddin isn't waiting to get in, he wants to get out: a mind locked inside its words."
+    },
+    {
+     "at": 28,
+     "title": "Wisdom forgets knowledge",
+     "gist": "A real knower drops what he knows; just sitting near such a person is enough."
+    },
+    {
+     "at": 32,
+     "title": "Words become our base",
+     "gist": "A child absorbs words as truth; the cannibal back from Oxford now uses a knife and fork."
+    },
+    {
+     "at": 37,
+     "title": "Teach children silence",
+     "gist": "Real education would teach clouds, love and silence; the noise of words is old conditioning."
+    },
+    {
+     "at": 44,
+     "title": "Listen to the sage's silence",
+     "gist": "His words are secondary; love that needs saying is already gone."
+    },
+    {
+     "at": 52,
+     "title": "Repetition makes it seem real",
+     "gist": "Hitler repeated lies until they were believed; Coue's suggestions; illness made of words."
+    },
+    {
+     "at": 70,
+     "title": "Falling in love with the trap",
+     "gist": "The professor who never drives his beloved car, and three hundred unworn saris."
+    },
+    {
+     "at": 80,
+     "title": "How relationships turn sour",
+     "gist": "Everyone has their own system of torture; real love gives the other freedom."
+    },
+    {
+     "at": 89,
+     "title": "The mind is dead hair",
+     "gist": "Mind is the past, the excreta of experience; meditation unburdens you of it."
+    },
+    {
+     "at": 94,
+     "title": "Mahakashyapa forgot the words",
+     "gist": "The enlightened disciples couldn't recall Buddha's words; only Ananda could."
+    },
+    {
+     "at": 107,
+     "title": "Upeksha: indifference",
+     "gist": "Don't fight thoughts or feed them; simply be indifferent and the roots dry up."
+    },
+    {
+     "at": 114,
+     "title": "Nasruddin's net",
+     "gist": "Appointed as the humblest man, he throws away the net he wore: 'the fish is caught'."
+    },
+    {
+     "at": 121,
+     "title": "The inner voice at the races",
+     "gist": "The gambler wins while he listens to the voice and loses when the mind takes over."
+    },
+    {
+     "at": 133,
+     "title": "Shifting to no-mind",
+     "gist": "Glimpses come when the mind is absent; don't let it claim them."
+    },
+    {
+     "at": 142,
+     "title": "Forget the meditation",
+     "gist": "When meditation is complete you forget it; then Chuang Tzu may start talking to you."
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "key": "Drop cunning and ego and you become whole; rooted in the One, there is no flaw for anything to enter.",
+   "sections": [
+    {
+     "at": 0,
+     "title": "Walking through walls",
+     "gist": "The man of Tao passes through walls and fire, not by cunning or learning, but by unlearning."
+    },
+    {
+     "at": 1,
+     "title": "Cunning against the whole",
+     "gist": "Strategy is a fight with existence; Nasruddin teaches his son never to trust, even his father."
+    },
+    {
+     "at": 9,
+     "title": "Zendo: the sword that is accepted",
+     "gist": "A monk defeats a clever challenger by laughing; anger and desire leave holes in your being."
+    },
+    {
+     "at": 26,
+     "title": "Tathata: total acceptance",
+     "gist": "Desire comes from non-acceptance; discontent is the only poverty."
+    },
+    {
+     "at": 29,
+     "title": "Why drunkards don't break",
+     "gist": "A child survives a fire and a drunk survives the bull: no ego, no resistance."
+    },
+    {
+     "at": 35,
+     "title": "The divine wine",
+     "gist": "We drink to forget the ego; Tao is the wine that dissolves it for good, as the Sufis sing."
+    },
+    {
+     "at": 38,
+     "title": "The child's first fight",
+     "gist": "The ego arises in the child; the West strengthens it, the East sees it as the problem."
+    },
+    {
+     "at": 51,
+     "title": "You are the world",
+     "gist": "Ramateertha sees the stars moving within him; be the whole, not a part."
+    },
+    {
+     "at": 57,
+     "title": "The dog in the hall of mirrors",
+     "gist": "Fighting its reflections, the dog dies alone; the ego fights itself."
+    },
+    {
+     "at": 61,
+     "title": "Only the whole is beautiful",
+     "gist": "The genie says 'put me back in the bottle'; a severed hand loses its beauty."
+    },
+    {
+     "at": 73,
+     "title": "He has unlearned",
+     "gist": "Learning feeds the ego; 'Can you swim?' Nasruddin asks the grammarian in the storm."
+    },
+    {
+     "at": 85,
+     "title": "Not knowing is ecstasy",
+     "gist": "Science has solved nothing; the ego kills the mystery outside and inside."
+    },
+    {
+     "at": 91,
+     "title": "Sinking to the root",
+     "gist": "Go down from the head to the toe and the roots; at the deepest point all is one."
+    },
+    {
+     "at": 98,
+     "title": "No flaw for a wedge",
+     "gist": "Rooted in the One, no sword can cut him; Dandami tells Alexander to cut off his head."
+    },
+    {
+     "at": 110,
+     "title": "The drunken man falls",
+     "gist": "He is bruised but not destroyed; drugs give glimpses, religion builds the non-ego first."
+    },
+    {
+     "at": 125,
+     "title": "Nothing can touch him",
+     "gist": "Only the ego is touchy; don't react for 24 hours. You are both Judas and Jesus."
+    }
+   ]
+  }
+ ]
+}

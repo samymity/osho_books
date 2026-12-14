@@ -36,3 +36,10 @@ adjustable text size, remembers where you stopped). To do the same for another b
     python3 scripts/build_catalog.py
 
 This needs `pdftotext` (poppler-utils) and works for PDFs laid out as "CHAPTER n" + title + date.
+
+### Book map
+
+`data/chapters/<book>.map.json` (optional) splits each chapter into named parts: `at` is the index of the
+block where a part starts, with a title and a one-line gist, plus a key idea per chapter and one line for
+the whole book. The contents page then shows a collapsible tree, and the reader shows part headings
+and a jump menu. *The Empty Boat* has one (168 parts across 10 chapters).
