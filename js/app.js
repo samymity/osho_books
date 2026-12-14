@@ -115,10 +115,12 @@
   function route() {
     var parts = (location.hash || '#/books').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     var tab = ['books', 'keywords', 'teachings'].indexOf(parts[0]) >= 0 ? parts[0] : 'books';
-    document.body.classList.toggle('reading', parts[0] === 'read' && !!parts[2]);
+    document.body.classList.toggle('reading', parts[0] === 'read' && /^\d+$/.test(parts[2] || ''));
     if (parts[0] === 'read') {
       document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
-      parts[2] ? renderChapter(parts[1], +parts[2], parts[3] ? +parts[3] : 0) : renderContents(parts[1]);
+      if (parts[2] === 'river') renderRiver(parts[1]);
+      else if (parts[2] === 'themes') renderThemes(parts[1]);
+      else parts[2] ? renderChapter(parts[1], +parts[2], parts[3] ? +parts[3] : 0) : renderContents(parts[1]);
       return;
     }
     stopScrollSave();
@@ -512,6 +514,7 @@
       var d = r[0];
       if (r[1]) r[1].chapters.forEach(function (m) { var c = d.chapters[m.n - 1]; if (c) { c.key = m.key; c.sections = m.sections; } });
       d.essence = r[1] && r[1].essence;
+      d.themes = (r[1] && r[1].themes) || null;
       chapterCache[id] = d; return d;
     });
   }
@@ -537,6 +540,7 @@
         '<a class="btn primary full continue" href="#/read/' + encodeURIComponent(id) + '/' + (cont ? cont.n : 1) + '">' +
         (cont ? 'Continue: Chapter ' + cont.n + ', ' + esc(cont.title) : 'Start reading: Chapter 1') + '</a>' +
         (d.essence ? '<div class="essence"><span>The book in one line</span>' + esc(d.essence) + '</div>' : '') +
+        viewSwitch(id, 'tree', d) +
         '<div class="row-actions"><h3 class="section-title" style="margin:18px 4px 10px">' + (hasMap ? 'Book map' : 'Chapters') + '</h3>' +
         (hasMap ? '<button class="link-btn" id="tree-all">Open all</button>' : '') + '</div>' +
         '<ol class="toc tree">' + d.chapters.map(function (c) {
@@ -665,6 +669,131 @@
         scrollSaver();
       });
     }).catch(function () { $view.innerHTML = '<p class="empty">Could not load this chapter. Check your connection.</p>'; });
+  }
+
+
+  /* ---------- Book views: river journey and themes ---------- */
+  function viewSwitch(id, cur, d) {
+    if (!d.chapters.some(function (c) { return c.sections; })) return '';
+    var base = '#/read/' + encodeURIComponent(id);
+    var v = [['tree', 'Tree', base], ['river', 'River map', base + '/river']];
+    if (d.themes) v.push(['themes', 'Themes', base + '/themes']);
+    return '<nav class="seg views">' + v.map(function (x) {
+      return '<a href="' + x[2] + '" class="' + (x[0] === cur ? 'on' : '') + '">' + x[1] + '</a>';
+    }).join('') + '</nav>';
+  }
+  function partHref(id, n, k) { return '#/read/' + encodeURIComponent(id) + '/' + n + '/' + k; }
+  function chapterThemes(d, n) {
+    return (d.themes || []).filter(function (t) { return t.parts.some(function (p) { return p[0] === n; }); });
+  }
+
+  var BOAT = '<svg viewBox="0 0 64 40" class="boat"><path d="M4 22h56l-8 12H12z" fill="currentColor"/><path d="M31 4v18M31 4l14 14H31" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>';
+
+  function renderRiver(id) {
+    var b = bookById[id];
+    stopScrollSave();
+    if (!b || !b.chapters) { go('#/books'); return; }
+    var want = location.hash;
+    loadChapters(id).then(function (d) {
+      if (location.hash !== want) return;
+      setHeader(b.title, 'The book as a river journey');
+      $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'Contents</button>' + viewSwitch(id, 'river', d) +
+        '<p class="viz-note">Follow the river from top to bottom. Each stop is a talk; tap a stop to see its parts.</p>' +
+        '<div class="river-wrap" id="river"><svg class="river-svg" aria-hidden="true"></svg>' +
+        '<div class="river-source"><span class="river-dot src"></span><div>' + BOAT + '<p class="essence-text">' + esc(d.essence || b.title) + '</p></div></div>' +
+        d.chapters.map(function (c, i) {
+          var th = chapterThemes(d, c.n);
+          return '<div class="stop ' + (i % 2 ? 'r' : 'l') + '" data-n="' + c.n + '">' +
+            '<button class="river-dot" data-open="' + c.n + '">' + c.n + '</button>' +
+            '<div class="stop-card"><button class="stop-head" data-open="' + c.n + '"><span class="stop-title">' + esc(c.title) + '</span>' +
+            '<span class="stop-key">' + esc(c.key || '') + '</span></button>' +
+            (th.length ? '<div class="theme-dots">' + th.map(function (t) { return '<span style="background:' + t.color + '" title="' + esc(t.name) + '"></span>'; }).join('') + '</div>' : '') +
+            '<div class="stop-parts hidden"><ol class="twigs">' + (c.sections || []).map(function (s, k) {
+              return '<li><a href="' + partHref(id, c.n, k + 1) + '"><span class="twig-title">' + esc(s.title) + '</span><span class="twig-gist">' + esc(s.gist) + '</span></a></li>';
+            }).join('') + '</ol><a class="btn primary read-ch" href="#/read/' + encodeURIComponent(id) + '/' + c.n + '">Read chapter ' + c.n + '</a></div>' +
+            '</div></div>';
+        }).join('') +
+        '<div class="river-sea"><span class="river-dot sea"></span><div><strong>The ocean</strong><p>' +
+        esc((d.chapters[d.chapters.length - 1].sections || []).slice(-1).map(function (s) { return s.gist; })[0] || '') + '</p></div></div>' +
+        '</div>' +
+        (d.themes ? '<div class="legend"><h3 class="section-title">Colour dots = themes</h3>' + d.themes.map(function (t) {
+          return '<span><i style="background:' + t.color + '"></i>' + esc(t.name) + '</span>';
+        }).join('') + '</div>' : '');
+      document.getElementById('back').addEventListener('click', function () { go('#/read/' + encodeURIComponent(id)); });
+      var wrap = document.getElementById('river');
+      $view.querySelectorAll('[data-open]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var stop = el.closest('.stop');
+          stop.querySelector('.stop-parts').classList.toggle('hidden');
+          stop.classList.toggle('open');
+          drawRiver(wrap);
+        });
+      });
+      drawRiver(wrap);
+      if (!renderRiver.bound) { renderRiver.bound = true; window.addEventListener('resize', function () { var w = document.getElementById('river'); if (w) drawRiver(w); }); }
+    }).catch(function () { $view.innerHTML = '<p class="empty">Could not load the map. Check your connection.</p>'; });
+  }
+
+  function drawRiver(wrap) {
+    var svg = wrap.querySelector('.river-svg');
+    var box = wrap.getBoundingClientRect();
+    var pts = [].map.call(wrap.querySelectorAll('.river-dot'), function (el) {
+      var r = el.getBoundingClientRect();
+      return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
+    });
+    if (pts.length < 2) return;
+    svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+    svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+    var dpath = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], c = pts[i], my = (a[1] + c[1]) / 2;
+      dpath += ' C' + a[0] + ' ' + my + ' ' + c[0] + ' ' + my + ' ' + c[0] + ' ' + c[1];
+    }
+    svg.innerHTML = '<path d="' + dpath + '" class="river-bank"/><path d="' + dpath + '" class="river-water"/><path d="' + dpath + '" class="river-flow"/>';
+  }
+
+  function renderThemes(id) {
+    var b = bookById[id];
+    stopScrollSave();
+    if (!b || !b.chapters) { go('#/books'); return; }
+    var want = location.hash;
+    loadChapters(id).then(function (d) {
+      if (location.hash !== want) return;
+      if (!d.themes) { go('#/read/' + encodeURIComponent(id)); return; }
+      setHeader(b.title, d.themes.length + ' themes across ' + d.chapters.length + ' chapters');
+      var nCh = d.chapters.length;
+      var grid = '<div class="tgrid" style="grid-template-columns: minmax(0,1fr) repeat(' + nCh + ', 24px)">' +
+        '<span class="tg-corner">Chapter →</span>' + d.chapters.map(function (c) { return '<span class="tg-ch">' + c.n + '</span>'; }).join('') +
+        d.themes.map(function (t, ti) {
+          return '<button class="tg-name" data-t="' + ti + '"><i style="background:' + t.color + '"></i>' + esc(t.name) + '</button>' +
+            d.chapters.map(function (c) {
+              var ks = t.parts.filter(function (p) { return p[0] === c.n; });
+              if (!ks.length) return '<span class="tg-cell"></span>';
+              var op = Math.min(1, 0.35 + 0.25 * ks.length);
+              return '<a class="tg-cell on" href="' + partHref(id, c.n, ks[0][1]) + '" style="background:' + t.color + ';opacity:' + op + '" aria-label="' + esc(t.name) + ', chapter ' + c.n + '">' + (ks.length > 1 ? ks.length : '') + '</a>';
+            }).join('');
+        }).join('') + '</div>';
+      $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'Contents</button>' + viewSwitch(id, 'themes', d) +
+        '<p class="viz-note">Each row is an idea that runs through the book. A coloured square means that chapter talks about it (the number is how many parts). Tap a square to jump there, or a theme name to read its thread.</p>' +
+        grid +
+        '<h3 class="section-title">Read by theme</h3>' +
+        d.themes.map(function (t, ti) {
+          return '<details class="theme-card" id="theme-' + ti + '" style="--tc:' + t.color + '"><summary><i></i><span><strong>' + esc(t.name) + '</strong><small>' + esc(t.about) + '</small></span>' + ICON.chev + '</summary>' +
+            '<ol class="twigs">' + t.parts.map(function (p) {
+              var c = d.chapters[p[0] - 1], s = c && c.sections && c.sections[p[1] - 1];
+              if (!s) return '';
+              return '<li><a href="' + partHref(id, p[0], p[1]) + '"><span class="twig-title">' + esc(s.title) + '</span><span class="twig-gist">Ch ' + p[0] + ', ' + esc(c.title) + ' · ' + esc(s.gist) + '</span></a></li>';
+            }).join('') + '</ol></details>';
+        }).join('');
+      document.getElementById('back').addEventListener('click', function () { go('#/read/' + encodeURIComponent(id)); });
+      $view.querySelectorAll('.tg-name').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var card = document.getElementById('theme-' + el.dataset.t);
+          card.open = true;
+          window.scrollTo(0, card.getBoundingClientRect().top + scrollY - 80);
+        });
+      });
+    }).catch(function () { $view.innerHTML = '<p class="empty">Could not load the themes. Check your connection.</p>'; });
   }
 
   /* ---------- Settings ---------- */

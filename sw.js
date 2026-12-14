@@ -1,6 +1,6 @@
 /* Service worker: keeps the app working offline.
    Bump VERSION when you change the app's HTML, CSS or JS. */
-var VERSION = 'v4';
+var VERSION = 'v5';
 var SHELL_CACHE = 'osho-shell-' + VERSION;
 var PDF_CACHE = 'osho-pdfs';
 var SHELL = [

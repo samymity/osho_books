@@ -902,5 +902,419 @@
     }
    ]
   }
+ ],
+ "themes": [
+  {
+   "id": "ego",
+   "name": "Ego and becoming nobody",
+   "color": "#a33b3b",
+   "about": "The self you defend is borrowed; empty it and nothing can hit you.",
+   "parts": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     5
+    ],
+    [
+     1,
+     15
+    ],
+    [
+     2,
+     18
+    ],
+    [
+     2,
+     20
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     10,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "middle",
+   "name": "The middle way",
+   "color": "#b07a24",
+   "about": "Mind swings between opposites; in the balanced middle it falls silent.",
+   "parts": [
+    [
+     1,
+     7
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     5,
+     20
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     9,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "nomind",
+   "name": "No-mind and the watcher",
+   "color": "#4a6b8a",
+   "about": "When the observer and the observed become one, division and the mind dissolve.",
+   "parts": [
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     6,
+     11
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     10,
+     13
+    ]
+   ]
+  },
+  {
+   "id": "spont",
+   "name": "Spontaneity, not planning",
+   "color": "#3f6e5a",
+   "about": "Love, wisdom and skill come from the moment, not from rehearsal.",
+   "parts": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     16
+    ],
+    [
+     4,
+     18
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "desire",
+   "name": "Desire and the need to win",
+   "color": "#8a3a5c",
+   "about": "Ambition hides inferiority; the prize divides you and drains your energy.",
+   "parts": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     13
+    ],
+    [
+     6,
+     15
+    ]
+   ]
+  },
+  {
+   "id": "whole",
+   "name": "Acceptance and wholeness",
+   "color": "#2f5d7c",
+   "about": "See the total, accept what is, and you become whole and untouchable.",
+   "parts": [
+    [
+     5,
+     4
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     10,
+     10
+    ],
+    [
+     10,
+     14
+    ]
+   ]
+  },
+  {
+   "id": "words",
+   "name": "Words and knowledge",
+   "color": "#6b4a8a",
+   "about": "Words are traps for meaning; knowledge feeds the ego, unlearning frees it.",
+   "parts": [
+    [
+     7,
+     2
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     9,
+     1
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     5
+    ],
+    [
+     9,
+     9
+    ],
+    [
+     9,
+     13
+    ],
+    [
+     10,
+     11
+    ],
+    [
+     10,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "play",
+   "name": "Laughter, play and the useless",
+   "color": "#c2622d",
+   "about": "Play, laughter and useless things are the ground that the useful stands on.",
+   "parts": [
+    [
+     1,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     14
+    ],
+    [
+     8,
+     15
+    ]
+   ]
+  },
+  {
+   "id": "love",
+   "name": "Love and relationship",
+   "color": "#a8475f",
+   "about": "Love needs no apology, display or guarantee; it gives freedom.",
+   "parts": [
+    [
+     2,
+     9
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     4,
+     17
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     7
+    ],
+    [
+     9,
+     10
+    ],
+    [
+     9,
+     11
+    ]
+   ]
+  },
+  {
+   "id": "now",
+   "name": "Meditation and the present",
+   "color": "#5e7a2e",
+   "about": "Come back to this moment; meditation is useless, effortless, and finally forgotten.",
+   "parts": [
+    [
+     2,
+     6
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     17
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     18
+    ]
+   ]
+  }
  ]
 }

@@ -43,3 +43,13 @@ This needs `pdftotext` (poppler-utils) and works for PDFs laid out as "CHAPTER n
 block where a part starts, with a title and a one-line gist, plus a key idea per chapter and one line for
 the whole book. The contents page then shows a collapsible tree, and the reader shows part headings
 and a jump menu. *The Empty Boat* has one (168 parts across 10 chapters).
+
+### Seeing the whole book
+
+The contents page of The Empty Boat offers three ways to view it:
+
+- **Tree**: chapters and their parts.
+- **River map**: the whole book drawn as one river journey, with a stop for each talk and the key idea of each one.
+- **Themes**: a grid showing which of ten ideas each chapter takes up. Tap a theme to read only the parts about it.
+
+Themes are stored in `data/chapters/<id>.map.json`.
