@@ -76,9 +76,12 @@ def main(pdf):
         end = starts[idx + 1] if idx + 1 < len(starts) else len(lines)
         body = [l.strip() for l in lines[s + 1:end]]
         body = [l for l in body if l]
+        if not body:
+            print(f"  skipped chapter {idx + 1}: no text in the PDF")
+            continue
         ch_title, date = body[0], ""
         rest = body[1:]
-        if rest and re.search(r"\b(19|20)\d\d\b", rest[0]) and len(rest[0]) < 80:
+        if rest and re.match(r"^\d{1,2} [A-Z][a-z]+ (19|20)\d\d\b", rest[0]) and len(rest[0]) < 80:
             date, rest = rest[0], rest[1:]
         clean = [l for l in rest
                  if not l.isdigit() and l not in junk and not header_re.match(l)]

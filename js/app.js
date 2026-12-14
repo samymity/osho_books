@@ -292,7 +292,9 @@
       return;
     }
     btn.textContent = 'Downloading…'; btn.disabled = true;
-    caches.open(PDF_CACHE).then(function (c) { return c.add(url); }).then(function () {
+    caches.open(PDF_CACHE).then(function (c) {
+      return Promise.all([c.add(url)].concat(b.chapters ? [c.add(new URL('data/chapters/' + encodeURIComponent(b.id) + '.json', location.href).href)] : []));
+    }).then(function () {
       savedOffline[b.id] = true; btn.textContent = 'Remove offline copy'; toast('Saved. You can read it without internet.'); refreshBehind();
     }).catch(function () { btn.textContent = 'Save for offline'; toast('Download failed. Check your connection.'); })
       .then(function () { btn.disabled = false; });
@@ -512,7 +514,9 @@
     if (!b || !b.chapters) { go('#/books'); return; }
     setHeader(b.title, 'Loading chapters…');
     $view.innerHTML = '<p class="empty">Loading…</p>';
+    var want = location.hash;
     loadChapters(id).then(function (d) {
+      if (location.hash !== want) return;
       var info = readInfo(id);
       var mins = d.chapters.reduce(function (a, c) { return a + c.minutes; }, 0);
       setHeader(b.title, d.chapters.length + ' chapters · about ' + Math.round(mins / 60) + ' hours');
@@ -539,7 +543,9 @@
     var b = bookById[id];
     stopScrollSave();
     if (!b || !b.chapters) { go('#/books'); return; }
+    var want = location.hash;
     loadChapters(id).then(function (d) {
+      if (location.hash !== want) return;
       var c = d.chapters.filter(function (x) { return x.n === n; })[0];
       if (!c) { go('#/read/' + encodeURIComponent(id)); return; }
       var info = readInfo(id); info.last = n; save();
@@ -581,7 +587,7 @@
         var max = document.documentElement.scrollHeight - innerHeight;
         var r = max > 0 ? Math.min(1, scrollY / max) : 1;
         bar.style.width = (r * 100) + '%';
-        if (r > 0.97) markDone();
+        if (max > 0 && r > 0.97) markDone();
         clearTimeout(t); t = setTimeout(function () { info.pos[n] = r; save(); }, 300);
       };
       window.addEventListener('scroll', scrollSaver, { passive: true });
