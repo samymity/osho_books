@@ -1316,5 +1316,265 @@
     ]
    ]
   }
- ]
+ ],
+ "stories": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   1,
+   8
+  ],
+  [
+   2,
+   8
+  ],
+  [
+   2,
+   14
+  ],
+  [
+   2,
+   15
+  ],
+  [
+   2,
+   20
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   3,
+   10
+  ],
+  [
+   3,
+   12
+  ],
+  [
+   3,
+   13
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   11
+  ],
+  [
+   4,
+   14
+  ],
+  [
+   4,
+   17
+  ],
+  [
+   5,
+   1
+  ],
+  [
+   5,
+   3
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   10
+  ],
+  [
+   5,
+   12
+  ],
+  [
+   5,
+   14
+  ],
+  [
+   5,
+   17
+  ],
+  [
+   6,
+   1
+  ],
+  [
+   6,
+   3
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   6,
+   12
+  ],
+  [
+   6,
+   15
+  ],
+  [
+   6,
+   16
+  ],
+  [
+   7,
+   1
+  ],
+  [
+   7,
+   12
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   8,
+   6
+  ],
+  [
+   8,
+   8
+  ],
+  [
+   8,
+   11
+  ],
+  [
+   8,
+   13
+  ],
+  [
+   9,
+   1
+  ],
+  [
+   9,
+   2
+  ],
+  [
+   9,
+   4
+  ],
+  [
+   9,
+   6
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   9,
+   15
+  ],
+  [
+   9,
+   16
+  ],
+  [
+   10,
+   1
+  ],
+  [
+   10,
+   3
+  ],
+  [
+   10,
+   5
+  ],
+  [
+   10,
+   9
+  ],
+  [
+   10,
+   10
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   10,
+   14
+  ]
+ ],
+ "questions": {
+  "1": [
+   "When someone bumped into you today, who inside you got hurt?",
+   "Which label about yourself would be hardest to drop, and why?"
+  ],
+  "2": [
+   "Where today did you swing from one extreme to the other?",
+   "What good thing did you do mainly so that others would see it?"
+  ],
+  "3": [
+   "What 'dead rat' are you guarding that you are afraid someone will take?",
+   "Where are you trying to prove you are better than someone?"
+  ],
+  "4": [
+   "What did you plan today that could have happened on its own?",
+   "With whom are you formal where you could simply be loving?"
+  ],
+  "5": [
+   "Where are you choosing by the surface, like the monkeys did?",
+   "What would yielding, instead of winning, look like in one situation today?"
+  ],
+  "6": [
+   "What would you do differently today if there were no prize for it?",
+   "When did your mind run to the future today, and what pulled you back?"
+  ],
+  "7": [
+   "Which question in your life would you rather live with than answer?",
+   "When did you last laugh at the mystery instead of explaining it?"
+  ],
+  "8": [
+   "What 'useless' thing gives you the most joy?",
+   "Where are you so busy being useful that there is no space left to live?"
+  ],
+  "9": [
+   "Which words or beliefs are you still carrying after their job is done?",
+   "Can you sit for five minutes today and just be indifferent to your thoughts?"
+  ],
+  "10": [
+   "What are you resisting right now that you could simply accept?",
+   "Where were you touchy today, and what part of you felt touched?"
+  ]
+ }
 }

@@ -36,7 +36,9 @@
       customKeywords: s.customKeywords || [],
       notes: s.notes || [],
       reading: s.reading || {},
-      fontSize: s.fontSize || 18
+      fontSize: s.fontSize || 18,
+      cards: s.cards || {},
+      daily: s.daily || {}
     };
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Could not save on this device'); } }
@@ -118,8 +120,7 @@
     document.body.classList.toggle('reading', parts[0] === 'read' && /^\d+$/.test(parts[2] || ''));
     if (parts[0] === 'read') {
       document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
-      if (parts[2] === 'river') renderRiver(parts[1]);
-      else if (parts[2] === 'themes') renderThemes(parts[1]);
+      if (Object.prototype.hasOwnProperty.call(VIEWS, parts[2])) VIEWS[parts[2]](parts[1]);
       else parts[2] ? renderChapter(parts[1], +parts[2], parts[3] ? +parts[3] : 0) : renderContents(parts[1]);
       return;
     }
@@ -515,6 +516,8 @@
       if (r[1]) r[1].chapters.forEach(function (m) { var c = d.chapters[m.n - 1]; if (c) { c.key = m.key; c.sections = m.sections; } });
       d.essence = r[1] && r[1].essence;
       d.themes = (r[1] && r[1].themes) || null;
+      d.stories = (r[1] && r[1].stories) || null;
+      d.questions = (r[1] && r[1].questions) || null;
       chapterCache[id] = d; return d;
     });
   }
@@ -678,10 +681,180 @@
     var base = '#/read/' + encodeURIComponent(id);
     var v = [['tree', 'Tree', base], ['river', 'River map', base + '/river']];
     if (d.themes) v.push(['themes', 'Themes', base + '/themes']);
+    v.push(['cards', 'Quick cards', base + '/cards']);
+    if (d.stories) v.push(['stories', 'Stories', base + '/stories']);
+    v.push(['sutras', 'Sutras', base + '/sutras'], ['daily', 'Daily', base + '/daily']);
     return '<nav class="seg views">' + v.map(function (x) {
       return '<a href="' + x[2] + '" class="' + (x[0] === cur ? 'on' : '') + '">' + x[1] + '</a>';
     }).join('') + '</nav>';
   }
+  var VIEWS = {
+    river: function (id) { renderRiver(id); },
+    themes: function (id) { renderThemes(id); },
+    cards: function (id) { renderCards(id); },
+    stories: function (id) { renderStories(id); },
+    sutras: function (id) { renderSutras(id); },
+    daily: function (id) { renderDaily(id); }
+  };
+  function flatParts(d) {
+    var out = [];
+    d.chapters.forEach(function (c) { (c.sections || []).forEach(function (s, k) { out.push({ c: c, k: k + 1, s: s }); }); });
+    return out;
+  }
+  function partThemes(d, n, k) {
+    return (d.themes || []).filter(function (t) { return t.parts.some(function (p) { return p[0] === n && p[1] === k; }); });
+  }
+  function dots(ts) {
+    return ts.length ? '<div class="theme-dots">' + ts.map(function (t) { return '<span style="background:' + t.color + '" title="' + esc(t.name) + '"></span>'; }).join('') + '</div>' : '';
+  }
+  var PROPER = { i: 'I', tao: 'Tao', chuang: 'Chuang', tzu: 'Tzu', hui: 'Hui', liang: 'Liang', confucius: 'Confucius', sung: 'Sung', hu: 'Hu' };
+  function sentenceCase(lines) {
+    var start = true;
+    return lines.map(function (l) {
+      var s = l.toLowerCase().replace(/[a-z’']+/g, function (w) { return PROPER[w] || w; });
+      s = s.replace(/[a-zA-Z]/g, function (ch, i) {
+        var before = s.slice(0, i);
+        if (start && /^[\s"“”‘’'(]*$/.test(before)) return ch.toUpperCase();
+        return ch;
+      });
+      s = s.replace(/([.?!:]["”’]?\s+["“‘]?)([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); });
+      start = /[.?!:]["”’]?\s*$/.test(s);
+      return s;
+    });
+  }
+  function viewShell(id, cur, d, note) {
+    return '<button class="back" id="back">' + ICON.back + 'Contents</button>' + viewSwitch(id, cur, d) + (note ? '<p class="viz-note">' + note + '</p>' : '');
+  }
+  function bindBack(id) {
+    document.getElementById('back').addEventListener('click', function () { go('#/read/' + encodeURIComponent(id)); });
+    var on = $view.querySelector('.seg.views a.on');
+    if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  function withMap(id, fn) {
+    var b = bookById[id];
+    stopScrollSave();
+    if (!b || !b.chapters) { go('#/books'); return; }
+    var want = location.hash;
+    loadChapters(id).then(function (d) {
+      if (location.hash !== want) return;
+      if (!d.chapters.some(function (c) { return c.sections; })) { go('#/read/' + encodeURIComponent(id)); return; }
+      fn(b, d);
+    }).catch(function () { $view.innerHTML = '<p class="empty">Could not load this book. Check your connection.</p>'; });
+  }
+
+  // Quick cards: one idea per card, swipe through the whole book.
+  function renderCards(id) {
+    withMap(id, function (b, d) {
+      var parts = flatParts(d);
+      var pos = Math.min(state.cards[id] || 0, parts.length - 1);
+      setHeader(b.title, 'Quick cards · the whole book, one idea at a time');
+      $view.innerHTML = viewShell(id, 'cards', d, 'Swipe or tap the arrows. Each card is one part of a talk in a single line.') +
+        '<div class="qc-bar"><span id="qc-fill"></span></div><div class="qc" id="qc"></div>' +
+        '<div class="qc-nav"><button class="btn" id="qc-prev" aria-label="Previous card">‹ Back</button><span id="qc-count"></span><button class="btn primary" id="qc-next" aria-label="Next card">Next ›</button></div>';
+      bindBack(id);
+      var box = document.getElementById('qc');
+      function show(i, dir) {
+        pos = Math.max(0, Math.min(parts.length - 1, i));
+        state.cards[id] = pos; save();
+        var p = parts[pos];
+        box.className = 'qc' + (dir ? ' in-' + dir : '');
+        box.innerHTML = '<div class="qc-ch">Chapter ' + p.c.n + ' · ' + esc(p.c.title) + '</div>' +
+          '<h2 class="qc-title">' + esc(p.s.title) + '</h2><p class="qc-gist">' + esc(p.s.gist) + '</p>' + dots(partThemes(d, p.c.n, p.k)) +
+          '<a class="qc-read" href="' + partHref(id, p.c.n, p.k) + '">Read this part →</a>';
+        document.getElementById('qc-count').textContent = (pos + 1) + ' / ' + parts.length;
+        document.getElementById('qc-fill').style.width = ((pos + 1) / parts.length * 100) + '%';
+        document.getElementById('qc-prev').disabled = pos === 0;
+        document.getElementById('qc-next').textContent = pos === parts.length - 1 ? 'Start again' : 'Next ›';
+      }
+      document.getElementById('qc-prev').addEventListener('click', function () { show(pos - 1, 'r'); });
+      document.getElementById('qc-next').addEventListener('click', function () { show(pos === parts.length - 1 ? 0 : pos + 1, 'l'); });
+      var x0 = null, y0 = null;
+      box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      box.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(pos + (dx < 0 ? 1 : -1), dx < 0 ? 'l' : 'r');
+      });
+      show(pos);
+    });
+  }
+
+  // Stories only: every parable and joke, in order.
+  function renderStories(id) {
+    withMap(id, function (b, d) {
+      var list = d.stories || [];
+      setHeader(b.title, list.length + ' stories that carry the teaching');
+      var by = {};
+      list.forEach(function (p) { (by[p[0]] = by[p[0]] || []).push(p[1]); });
+      $view.innerHTML = viewShell(id, 'stories', d, 'Osho teaches through stories. Read only these and you will have the whole book in a form that is easy to remember.') +
+        d.chapters.filter(function (c) { return by[c.n]; }).map(function (c) {
+          return '<h3 class="section-title">' + c.n + '. ' + esc(c.title) + '</h3><div class="stories">' + by[c.n].map(function (k) {
+            var s = (c.sections || [])[k - 1];
+            return s ? '<a class="story" href="' + partHref(id, c.n, k) + '"><strong>' + esc(s.title) + '</strong><span>' + esc(s.gist) + '</span></a>' : '';
+          }).join('') + '</div>';
+        }).join('');
+      bindBack(id);
+    });
+  }
+
+  // Sutra first: Chuang Tzu's verses on their own.
+  function renderSutras(id) {
+    withMap(id, function (b, d) {
+      setHeader(b.title, 'Chuang Tzu\'s verses, before the commentary');
+      $view.innerHTML = viewShell(id, 'sutras', d, 'Each talk opens with a short text by Chuang Tzu. Read it slowly, sit with it, then open Osho\'s commentary.') +
+        d.chapters.map(function (c, i) {
+          var blk = c.blocks && c.blocks[0] && c.blocks[0].type === 'sutra' ? c.blocks[0] : null;
+          if (!blk) return '';
+          var lines = sentenceCase(blk.lines);
+          var next = c.sections && c.sections.length > 1 ? partHref(id, c.n, 2) : '#/read/' + encodeURIComponent(id) + '/' + c.n;
+          return '<details class="sutra-card"' + (i === 0 ? ' open' : '') + '><summary><span class="sutra-n">' + c.n + '</span><span><strong>' + esc(c.title) + '</strong><small>' + esc(lines[0]) + '</small></span>' + ICON.chev + '</summary>' +
+            '<blockquote class="sutra-text">' + lines.map(esc).join('<br>') + '</blockquote>' +
+            '<a class="btn primary read-ch" href="' + next + '">Read Osho\'s commentary</a></details>';
+        }).join('');
+      bindBack(id);
+    });
+  }
+
+  // One part a day, with a question to reflect on.
+  function today() { var t = new Date(); return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2); }
+  function renderDaily(id) {
+    withMap(id, function (b, d) {
+      var parts = flatParts(d);
+      var st = state.daily[id] || (state.daily[id] = { pos: 0, doneDate: '', read: {}, answers: {} });
+      st.read = st.read || {};
+      var nRead = Object.keys(st.read).length;
+      var now = today();
+      if (st.doneDate && st.doneDate !== now && st.donePos === st.pos) { st.pos = (st.pos + 1) % parts.length; save(); }
+      var p = parts[st.pos], done = st.doneDate === now && st.donePos === st.pos;
+      var qs = (d.questions && d.questions[p.c.n]) || ['What in this part speaks to your life today?'];
+      var q = qs[p.k % qs.length];
+      setHeader(b.title, 'One part a day · ' + nRead + ' of ' + parts.length + ' parts read');
+      var past = Object.keys(st.answers).map(Number).filter(function (i) { return i !== st.pos && st.answers[i]; }).sort(function (a, c) { return c - a; });
+      $view.innerHTML = viewShell(id, 'daily', d, 'Read one small part each day, then answer one question in a line or two. It takes about ten minutes.') +
+        '<div class="daily">' +
+        '<div class="qc-bar"><span style="width:' + Math.min(100, nRead / parts.length * 100) + '%"></span></div>' +
+        '<div class="qc-ch">Today · Chapter ' + p.c.n + ', part ' + p.k + '</div>' +
+        '<h2 class="qc-title">' + esc(p.s.title) + '</h2><p class="qc-gist">' + esc(p.s.gist) + '</p>' + dots(partThemes(d, p.c.n, p.k)) +
+        '<a class="btn primary read-ch" href="' + partHref(id, p.c.n, p.k) + '">Read today\'s part</a>' +
+        '<label class="daily-q" for="daily-a">' + esc(q) + '</label>' +
+        '<textarea id="daily-a" rows="4" placeholder="Write a line or two…">' + esc(st.answers[st.pos] || '') + '</textarea>' +
+        (done ? '<p class="daily-done">Done for today. Your next part opens tomorrow. <button class="linkish" id="daily-more">Read one more now</button></p>'
+              : '<button class="btn read-ch" id="daily-done">I have read it today</button>') +
+        '</div>' +
+        (past.length ? '<h3 class="section-title">Your earlier reflections</h3>' + past.map(function (i) {
+          var pp = parts[i];
+          return pp ? '<div class="reflection"><small>Ch ' + pp.c.n + ' · ' + esc(pp.s.title) + '</small><p>' + esc(st.answers[i]) + '</p></div>' : '';
+        }).join('') : '');
+      bindBack(id);
+      document.getElementById('daily-a').addEventListener('input', function (e) { st.answers[st.pos] = e.target.value; save(); });
+      var doneBtn = document.getElementById('daily-done');
+      if (doneBtn) doneBtn.addEventListener('click', function () { st.doneDate = now; st.donePos = st.pos; st.read[st.pos] = 1; save(); toast('Well done. See you tomorrow.'); renderDaily(id); });
+      var more = document.getElementById('daily-more');
+      if (more) more.addEventListener('click', function () { st.pos = (st.pos + 1) % parts.length; st.donePos = -1; save(); renderDaily(id); });
+    });
+  }
+
   function partHref(id, n, k) { return '#/read/' + encodeURIComponent(id) + '/' + n + '/' + k; }
   function chapterThemes(d, n) {
     return (d.themes || []).filter(function (t) { return t.parts.some(function (p) { return p[0] === n; }); });

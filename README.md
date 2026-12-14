@@ -52,4 +52,11 @@ The contents page of The Empty Boat offers three ways to view it:
 - **River map**: the whole book drawn as one river journey, with a stop for each talk and the key idea of each one.
 - **Themes**: a grid showing which of ten ideas each chapter takes up. Tap a theme to read only the parts about it.
 
-Themes are stored in `data/chapters/<id>.map.json`.
+It also has four reading modes:
+
+- **Quick cards**: swipe through all 168 parts, one idea per card.
+- **Stories**: only the parables and jokes.
+- **Sutras**: Chuang Tzu's verses on their own, each with a link to Osho's commentary.
+- **Daily**: one part a day, with a reflection question and a place to write an answer.
+
+Themes, stories and questions are stored in `data/chapters/<id>.map.json`.
