@@ -27,3 +27,13 @@ Your groups, tags, notes and reading status are saved on your phone. Use the ⋯
 Just add the PDF to the repository root and push. The deploy runs `scripts/build_catalog.py`,
 which adds it to the catalog. Edit the rules at the top of that script to change its default group or keywords.
 After changing the app's code, bump `VERSION` in `sw.js` so phones pick up the new version.
+
+### Reading a book by chapter
+
+*The Empty Boat* can be read chapter by chapter inside the app (contents page, chapter titles,
+adjustable text size, remembers where you stopped). To do the same for another book:
+
+    python3 scripts/extract_chapters.py "Book Name.pdf"
+    python3 scripts/build_catalog.py
+
+This needs `pdftotext` (poppler-utils) and works for PDFs laid out as "CHAPTER n" + title + date.

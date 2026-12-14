@@ -34,7 +34,9 @@
       status: s.status || {},
       bookKeywords: s.bookKeywords || {},
       customKeywords: s.customKeywords || [],
-      notes: s.notes || []
+      notes: s.notes || [],
+      reading: s.reading || {},
+      fontSize: s.fontSize || 18
     };
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Could not save on this device'); } }
@@ -97,7 +99,7 @@
   function bookRow(b) {
     var st = state.status[b.id];
     var meta = [];
-    meta.push(esc(mb(b.size)));
+    meta.push(b.chapters ? '<span class="badge chap">Chapters</span>' : esc(mb(b.size)));
     if (st === 'reading') meta.push('<span class="badge">Reading</span>');
     if (st === 'done') meta.push('<span class="badge done">Finished</span>');
     if (savedOffline[b.id]) meta.push('<span>Offline</span>');
@@ -113,6 +115,13 @@
   function route() {
     var parts = (location.hash || '#/books').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     var tab = ['books', 'keywords', 'teachings'].indexOf(parts[0]) >= 0 ? parts[0] : 'books';
+    document.body.classList.toggle('reading', parts[0] === 'read' && !!parts[2]);
+    if (parts[0] === 'read') {
+      document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === 'books'); });
+      parts[2] ? renderChapter(parts[1], +parts[2]) : renderContents(parts[1]);
+      return;
+    }
+    stopScrollSave();
     document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === tab); });
     if (tab === 'books') renderBooks();
     else if (tab === 'keywords') parts[1] ? renderKeyword(parts[1]) : renderKeywords();
@@ -216,7 +225,9 @@
     var st = state.status[b.id] || 'none';
     var kws = keywordsOf(b);
     var html = '<h2>' + esc(b.title) + '</h2><p class="sub">' + esc(groupById(groupOf(b)).name) + ' · PDF · ' + mb(b.size) + '</p>' +
-      '<div class="actions" style="margin-top:4px"><a class="btn primary full" href="' + pdfUrl(b) + '" target="_blank" rel="noopener" id="open-pdf">Open book</a></div>' +
+      '<div class="actions" style="margin-top:4px">' + (b.chapters
+        ? '<a class="btn primary full" href="#/read/' + encodeURIComponent(b.id) + '" id="read-ch">Read by chapter</a><a class="btn full" href="' + pdfUrl(b) + '" target="_blank" rel="noopener" id="open-pdf">Open PDF</a>'
+        : '<a class="btn primary full" href="' + pdfUrl(b) + '" target="_blank" rel="noopener" id="open-pdf">Open book</a>') + '</div>' +
       '<label class="field">Status</label><div class="seg" id="seg">' +
       [['none', 'Not started'], ['reading', 'Reading'], ['done', 'Finished']].map(function (s) {
         return '<button data-st="' + s[0] + '" class="' + (st === s[0] ? 'on' : '') + '">' + s[1] + '</button>';
@@ -484,6 +495,103 @@
     document.getElementById('back').addEventListener('click', function () { go('#/teachings'); });
     $view.querySelectorAll('[data-k]').forEach(function (el) { el.addEventListener('click', function () { go('#/keywords/' + encodeURIComponent(el.dataset.k)); }); });
     bindBookRows($view);
+  }
+
+
+  /* ---------- Chapter reader ---------- */
+  var chapterCache = {};
+  function loadChapters(id) {
+    if (chapterCache[id]) return Promise.resolve(chapterCache[id]);
+    return getJson('data/chapters/' + encodeURIComponent(id) + '.json').then(function (d) { chapterCache[id] = d; return d; });
+  }
+  function readInfo(id) { return state.reading[id] || (state.reading[id] = { last: 0, done: [], pos: {} }); }
+
+  function renderContents(id) {
+    var b = bookById[id];
+    stopScrollSave();
+    if (!b || !b.chapters) { go('#/books'); return; }
+    setHeader(b.title, 'Loading chapters…');
+    $view.innerHTML = '<p class="empty">Loading…</p>';
+    loadChapters(id).then(function (d) {
+      var info = readInfo(id);
+      var mins = d.chapters.reduce(function (a, c) { return a + c.minutes; }, 0);
+      setHeader(b.title, d.chapters.length + ' chapters · about ' + Math.round(mins / 60) + ' hours');
+      var cont = info.last ? d.chapters.filter(function (c) { return c.n === info.last; })[0] : null;
+      $view.innerHTML = '<button class="back" id="back">' + ICON.back + 'Books</button>' +
+        '<div class="hero book-hero">' + coverHtml(b) + '<div><h2>' + esc(b.title) + '</h2><p class="tagline">' + esc(d.about || '') + '</p>' +
+        '<p class="progress-line">' + info.done.length + ' of ' + d.chapters.length + ' chapters read</p></div></div>' +
+        '<a class="btn primary full continue" href="#/read/' + encodeURIComponent(id) + '/' + (cont ? cont.n : 1) + '">' +
+        (cont ? 'Continue: Chapter ' + cont.n + ', ' + esc(cont.title) : 'Start reading: Chapter 1') + '</a>' +
+        '<h3 class="section-title">Chapters</h3><ol class="toc">' + d.chapters.map(function (c) {
+          var done = info.done.indexOf(c.n) >= 0;
+          return '<li><a href="#/read/' + encodeURIComponent(id) + '/' + c.n + '" class="' + (done ? 'done' : '') + '">' +
+            '<span class="toc-n">' + (done ? '✓' : c.n) + '</span><span class="toc-text"><span class="toc-title">' + esc(c.title) + '</span>' +
+            '<span class="toc-meta">' + esc(c.date.replace(/ in .*$/, '')) + (c.date ? ' · ' : '') + c.minutes + ' min read</span></span></a></li>';
+        }).join('') + '</ol>';
+      document.getElementById('back').addEventListener('click', function () { go('#/books'); });
+    }).catch(function () { $view.innerHTML = '<p class="empty">Could not load the chapters. Check your connection.</p>'; });
+  }
+
+  var scrollSaver = null;
+  function stopScrollSave() { if (scrollSaver) { window.removeEventListener('scroll', scrollSaver); scrollSaver = null; } }
+
+  function renderChapter(id, n) {
+    var b = bookById[id];
+    stopScrollSave();
+    if (!b || !b.chapters) { go('#/books'); return; }
+    loadChapters(id).then(function (d) {
+      var c = d.chapters.filter(function (x) { return x.n === n; })[0];
+      if (!c) { go('#/read/' + encodeURIComponent(id)); return; }
+      var info = readInfo(id); info.last = n; save();
+      var total = d.chapters.length;
+      setHeader('Chapter ' + n + ' of ' + total, b.title);
+      var prev = n > 1 ? d.chapters[n - 2] : null, next = n < total ? d.chapters[n] : null;
+      var link = function (x) { return '#/read/' + encodeURIComponent(id) + '/' + x.n; };
+      $view.innerHTML =
+        '<div class="reader-bar"><button class="back" id="toc">' + ICON.back + 'Contents</button>' +
+        '<span class="font-ctl"><button id="fs-down" aria-label="Smaller text">A−</button><button id="fs-up" aria-label="Larger text">A+</button></span></div>' +
+        '<article class="reader" style="font-size:' + state.fontSize + 'px">' +
+        '<p class="ch-kicker">Chapter ' + n + '</p><h2 class="ch-title">' + esc(c.title) + '</h2>' +
+        '<p class="ch-meta">' + esc(c.date) + (c.date ? ' · ' : '') + c.minutes + ' min read</p>' +
+        c.blocks.map(function (bl) {
+          return bl.type === 'sutra'
+            ? '<blockquote class="sutra">' + bl.lines.map(esc).join('<br>') + '</blockquote>'
+            : '<p>' + esc(bl.text) + '</p>';
+        }).join('') + '</article>' +
+        '<div class="ch-nav">' +
+        (prev ? '<a class="btn" href="' + link(prev) + '"><small>Previous</small>' + esc(prev.title) + '</a>' : '<span></span>') +
+        (next ? '<a class="btn primary" id="next-ch" href="' + link(next) + '"><small>Next</small>' + esc(next.title) + '</a>'
+          : '<a class="btn primary" id="next-ch" href="#/read/' + encodeURIComponent(id) + '"><small>Finished</small>Back to contents</a>') +
+        '</div>' +
+        '<div class="read-progress"><span id="rp"></span></div>';
+
+      var article = $view.querySelector('.reader');
+      function setFont(delta) {
+        state.fontSize = Math.max(14, Math.min(26, state.fontSize + delta)); save();
+        article.style.fontSize = state.fontSize + 'px';
+      }
+      document.getElementById('fs-down').addEventListener('click', function () { setFont(-1); });
+      document.getElementById('fs-up').addEventListener('click', function () { setFont(1); });
+      document.getElementById('toc').addEventListener('click', function () { go('#/read/' + encodeURIComponent(id)); });
+      document.getElementById('next-ch').addEventListener('click', function () { markDone(); });
+
+      function markDone() { if (info.done.indexOf(n) < 0) { info.done.push(n); save(); } }
+      var bar = document.getElementById('rp'), t = 0;
+      scrollSaver = function () {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        var r = max > 0 ? Math.min(1, scrollY / max) : 1;
+        bar.style.width = (r * 100) + '%';
+        if (r > 0.97) markDone();
+        clearTimeout(t); t = setTimeout(function () { info.pos[n] = r; save(); }, 300);
+      };
+      window.addEventListener('scroll', scrollSaver, { passive: true });
+      var r0 = info.pos[n] || 0;
+      requestAnimationFrame(function () {
+        window.scrollTo(0, r0 > 0.02 && r0 < 0.97 ? r0 * (document.documentElement.scrollHeight - innerHeight) : 0);
+        if (r0 > 0.02 && r0 < 0.97) toast('Back where you left off');
+        scrollSaver();
+      });
+    }).catch(function () { $view.innerHTML = '<p class="empty">Could not load this chapter. Check your connection.</p>'; });
   }
 
   /* ---------- Settings ---------- */

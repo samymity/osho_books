@@ -186,8 +186,10 @@ def main():
                 if re.search(pat, low) and k not in kws:
                     kws.append(k)
         vol = re.search(r"Vol (\d+)$", title)
+        has_chapters = os.path.exists(os.path.join(ROOT, "data", "chapters", slug(stem) + ".json"))
         books.append({
             "id": slug(stem),
+            "chapters": has_chapters,
             "title": title,
             "file": f,
             "group": group,
