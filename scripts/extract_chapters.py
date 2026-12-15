@@ -74,6 +74,23 @@ def main(pdf):
         if full_title:
             junk.add(full_title)
     if not starts:
+        # Third layout (Ta Hui): only a running header "Chapter n - Title" on every page.
+        # The first header of each n starts that chapter; the rest are page furniture.
+        run_re = re.compile(r"^\s*Chapter (\d+) - (.+?)\s*$")
+        seen, fixed = set(), []
+        for l in lines:
+            m = run_re.match(l)
+            if m:
+                if m.group(1) not in seen:
+                    seen.add(m.group(1))
+                    fixed.append("CHAPTER " + m.group(1))  # the page repeats the title below
+                continue
+            if re.fullmatch(r"\s*Osho - .*", l) or re.fullmatch(r"\s*\d+\s*", l):
+                continue
+            fixed.append(l)
+        lines = fixed
+        starts = [i for i, l in enumerate(lines) if re.fullmatch(r"CHAPTER \d+", l.strip())]
+    if not starts:
         sys.exit("No 'CHAPTER n' or 'Chapter #n' headings found; this PDF needs a different splitter.")
 
     intro = [l for l in lines[:starts[0]] if l.strip()]

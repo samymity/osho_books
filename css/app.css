@@ -306,11 +306,12 @@ body.reading main { padding-bottom: calc(30px + var(--safe-b)); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 
 /* Themes grid */
-.tgrid { display: grid; gap: 4px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
+.tgrid { display: grid; gap: 4px; align-items: center; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; }
 .tg-corner { font-size: 11px; color: var(--ink-2); font-weight: 700; }
 .tg-ch { text-align: center; font-size: 11px; font-weight: 700; color: var(--ink-2); }
 .tg-name { display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 2px 0; text-align: left; font-size: 12.5px; line-height: 1.2; color: var(--ink); min-width: 0; }
 .tg-name i, .theme-card summary i { flex: none; width: 9px; height: 9px; border-radius: 50%; }
+.tg-name, .tg-corner { position: sticky; left: 0; z-index: 1; background: var(--surface); }
 .tg-cell { width: 24px; height: 24px; border-radius: 6px; background: var(--surface-2); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; text-decoration: none; }
 .theme-card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--tc); border-radius: 14px; margin-bottom: 10px; padding: 0 14px; scroll-margin-top: 80px; }
 .theme-card summary { list-style: none; display: flex; gap: 10px; align-items: center; padding: 12px 0; cursor: pointer; }
@@ -421,12 +422,30 @@ form.search { margin-top: 12px; }
 .cn-more { font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
 .cn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
 .cn-chips .chip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-.cgrid { display: grid; gap: 4px; align-items: center; margin-bottom: 20px; }
+.cgrid { display: grid; gap: 4px; align-items: center; margin-bottom: 20px; overflow-x: auto; }
 .cg-b { text-align: center; font: 700 13px var(--serif); color: var(--accent); }
-.cg-t { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 0; text-align: left; font: inherit; font-size: 14px; color: var(--ink); min-width: 0; }
+.cg-t { position: sticky; left: 0; z-index: 1; display: flex; align-items: center; gap: 8px; border: 0; background: var(--bg); padding: 4px 0; text-align: left; font: inherit; font-size: 14px; color: var(--ink); min-width: 0; }
 .cg-t i { flex: none; width: 9px; height: 9px; border-radius: 50%; }
 .cg-c { height: 30px; border: 0; border-radius: 7px; color: #fff; font-weight: 700; font-size: 13px; }
 .cg-c.empty { background: var(--surface-2); opacity: .5; }
 .cn text { stroke: none; }
 .cn-theme circle { stroke: var(--surface); stroke-width: 2; }
 .auto-note { margin: -2px 4px 12px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+
+/* Listen: player controls, Hindi line, settings sheet */
+.player .pl-prev, .player .pl-next { width: 32px; height: 32px; padding: 0; display: grid; place-items: center; }
+.player .pl-prev svg, .player .pl-next svg { width: 18px; height: 18px; fill: currentColor; }
+.player .pl-lang { min-width: 34px; border: 1px solid color-mix(in srgb, var(--bg) 40%, transparent); }
+.player { gap: 4px; }
+.hi-line { margin: -4px 0 16px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 10px 10px 0; font-size: .95em; line-height: 1.7; }
+.ls-lang { grid-template-columns: repeat(2, 1fr); }
+.ls-rate { grid-template-columns: repeat(6, 1fr); }
+.ls-voice { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; margin-bottom: 10px; }
+.ls-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14px; }
+.ls-check input { margin-top: 3px; }
+/* Reading in Hindi */
+.read-lang { margin: 10px 0 4px; }
+.reader .tr-wait { opacity: .55; }
+.reader .tr-hi { line-height: 1.85; }
+.hi-tr { margin: -6px 0 18px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 10px 10px 0; line-height: 1.85; }
+.reader blockquote.tr-hi { white-space: pre-line; }
