@@ -39,7 +39,10 @@
       fontSize: s.fontSize || 18,
       cards: s.cards || {},
       daily: s.daily || {},
-      speechRate: s.speechRate || 1
+      speechRate: s.speechRate || 1,
+      speechLang: s.speechLang || 'en',
+      voices: s.voices || {},
+      showHindi: s.showHindi !== false
     };
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Could not save on this device'); } }
@@ -114,55 +117,122 @@
       '</li>';
   }
 
-  /* ---------- Listen mode (read aloud) ---------- */
+  /* ---------- Listen mode (read aloud, in English or Hindi) ---------- */
   var listen = null, $player = null;
-  var RATES = [0.8, 1, 1.2, 1.5];
+  var RATES = [0.6, 0.8, 1, 1.2, 1.5, 2];
+  var LANGS = { en: { name: 'English', short: 'EN', re: /^en/i, pref: /^en[-_](IN|GB)/i }, hi: { name: 'हिंदी (Hindi)', short: 'हि', re: /^hi/i, pref: /^hi[-_]IN/i } };
   function canSpeak() { return 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window; }
-  function pickVoice() {
-    var vs = speechSynthesis.getVoices() || [];
-    return vs.filter(function (v) { return /^en[-_](IN|GB)/i.test(v.lang); })[0] || vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  function speechLang() { return state.speechLang === 'hi' ? 'hi' : 'en'; }
+  function voicesFor(lang) {
+    var vs = (canSpeak() && speechSynthesis.getVoices()) || [];
+    return vs.filter(function (v) { return LANGS[lang].re.test(v.lang); });
   }
-  function splitText(t) {
+  function pickVoice(lang) {
+    var vs = voicesFor(lang), want = (state.voices || {})[lang];
+    return vs.filter(function (v) { return v.voiceURI === want; })[0] || vs.filter(function (v) { return LANGS[lang].pref.test(v.lang); })[0] || vs[0] || null;
+  }
+  // Voices load late on Android: refresh the settings sheet when they arrive.
+  if (canSpeak()) speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', function () {
+    if (ui.listenSheet && ui.sheetOpen) openListenSettings();
+  });
+  function splitText(t, lang) {
     var out = [], cur = '';
-    (t.match(/[^.?!;]+[.?!;]*["”’]?\s*/g) || [t]).forEach(function (s) {
+    var re = lang === 'hi' ? /[^।.?!;]+[।.?!;]*["”’]?\s*/g : /[^.?!;]+[.?!;]*["”’]?\s*/g;
+    (t.match(re) || [t]).forEach(function (s) {
       if ((cur + s).length > 220 && cur) { out.push(cur); cur = ''; }
       cur += s;
     });
     if (cur.trim()) out.push(cur);
     return out;
   }
+
+  /* Hindi: each paragraph is translated when it is reached (and the next one ahead of time),
+     then kept for this session. Uses Google's free web translator; Chrome's built-in
+     translator is the fallback when that fails. */
+  var trCache = {}, trBuiltin = null;
+  function gtx(text) {
+    var parts = [], cur = '';
+    splitText(text, 'en').forEach(function (s) { if ((cur + s).length > 1500 && cur) { parts.push(cur); cur = ''; } cur += s; });
+    if (cur) parts.push(cur);
+    return Promise.all(parts.map(function (q) {
+      return fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=' + encodeURIComponent(q))
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (j) { return (j[0] || []).map(function (x) { return x[0] || ''; }).join(''); });
+    })).then(function (r) { var t = r.join(' ').trim(); if (!t) throw new Error('empty'); return t; });
+  }
+  function builtinHi(text) {
+    if (!('Translator' in self)) return Promise.reject(new Error('no translator'));
+    if (!trBuiltin) trBuiltin = self.Translator.create({ sourceLanguage: 'en', targetLanguage: 'hi' });
+    return trBuiltin.then(function (t) { return t.translate(text); });
+  }
+  function translateHi(text) {
+    if (trCache[text]) return trCache[text];
+    var p = gtx(text).catch(function () { return builtinHi(text); });
+    trCache[text] = p;
+    p.catch(function () { delete trCache[text]; });
+    return p;
+  }
+
   function stopListen() {
     if (canSpeak()) speechSynthesis.cancel();
     if (listen) listen.els.forEach(function (el) { el.classList.remove('speaking'); });
+    document.querySelectorAll('.hi-line').forEach(function (x) { x.remove(); });
     listen = null;
     if ($player) $player.classList.add('hidden');
   }
   function startListen(article, label) {
     stopListen();
     if (!canSpeak()) { toast('Reading aloud is not supported in this browser'); return; }
-    var els = [].slice.call(article.querySelectorAll(':scope > p:not(.ch-kicker):not(.ch-meta), :scope > blockquote, :scope > h3, :scope > h2'));
-    var chunks = [];
-    els.forEach(function (el) { splitText(el.innerText || el.textContent).forEach(function (t) { chunks.push({ el: el, t: t }); }); });
-    if (!chunks.length) return;
+    var els = [].slice.call(article.querySelectorAll(':scope > p:not(.ch-kicker):not(.ch-meta), :scope > blockquote, :scope > h3, :scope > h2'))
+      .filter(function (el) { return (el.innerText || el.textContent).trim(); });
+    if (!els.length) return;
     var start = 0;
-    for (var i = 0; i < chunks.length; i++) { if (chunks[i].el.getBoundingClientRect().bottom > 90) { start = i; break; } }
-    listen = { chunks: chunks, i: start, els: els, paused: false, label: label };
+    for (var i = 0; i < els.length; i++) { if (els[i].getBoundingClientRect().bottom > 90) { start = i; break; } }
+    listen = { els: els, p: start, s: 0, chunks: null, paused: false, label: label, lang: speechLang() };
     showPlayer();
-    speakNext();
+    playPara();
+  }
+  // Prepare the sentences of the current paragraph in the chosen language, then speak.
+  function playPara() {
+    var L = listen;
+    if (!L) return;
+    if (L.p >= L.els.length) { stopListen(); toast('Finished reading this chapter'); return; }
+    var el = L.els[L.p], text = (el.innerText || el.textContent).trim();
+    L.els.forEach(function (x) { x.classList.toggle('speaking', x === el); });
+    document.querySelectorAll('.hi-line').forEach(function (x) { x.remove(); });
+    var r = el.getBoundingClientRect();
+    if (r.top < 70 || r.bottom > innerHeight - 160) window.scrollTo({ top: r.top + scrollY - 110, behavior: 'smooth' });
+    L.chunks = null;
+    if (L.lang !== 'hi') { L.chunks = splitText(text, 'en'); speakNext(); return; }
+    L.loading = true; updatePlayer();
+    translateHi(text).then(function (hi) {
+      if (listen !== L || L.els[L.p] !== el) return;
+      L.loading = false;
+      if (state.showHindi !== false) {
+        var d = document.createElement('div'); d.className = 'hi-line'; d.lang = 'hi'; d.textContent = hi;
+        el.insertAdjacentElement('afterend', d);
+      }
+      L.chunks = splitText(hi, 'hi');
+      speakNext();
+      var nx = L.els[L.p + 1]; if (nx) translateHi((nx.innerText || nx.textContent).trim()).catch(function () {});
+    }).catch(function () {
+      if (listen !== L) return;
+      L.loading = false; L.paused = true; updatePlayer();
+      toast('Could not translate to Hindi. Check your internet, or switch to English.');
+    });
   }
   function speakNext() {
     var L = listen;
-    if (!L) return;
-    if (L.i >= L.chunks.length) { stopListen(); toast('Finished reading this chapter'); return; }
-    var ch = L.chunks[L.i];
-    L.els.forEach(function (el) { el.classList.toggle('speaking', el === ch.el); });
-    var r = ch.el.getBoundingClientRect();
-    if (r.top < 70 || r.bottom > innerHeight - 140) window.scrollTo({ top: r.top + scrollY - 110, behavior: 'smooth' });
-    var u = new SpeechSynthesisUtterance(ch.t);
-    var v = pickVoice(); if (v) u.voice = v;
+    if (!L || L.paused || !L.chunks) return;
+    if (L.s >= L.chunks.length) { L.p++; L.s = 0; playPara(); return; }
+    var u = new SpeechSynthesisUtterance(L.chunks[L.s]);
+    var v = pickVoice(L.lang);
+    if (v) u.voice = v;
+    u.lang = v ? v.lang : (L.lang === 'hi' ? 'hi-IN' : 'en-IN');
+    if (L.lang === 'hi' && !v && !L.warned) { L.warned = true; toast('No Hindi voice found on this phone. Add one in Settings › Text-to-speech.'); }
     u.rate = state.speechRate || 1;
     L.cur = u;
-    u.onend = function () { if (listen === L && L.cur === u && !L.paused) { L.i++; speakNext(); } };
+    u.onend = function () { if (listen === L && L.cur === u && !L.paused) { L.s++; speakNext(); } };
     u.onerror = function (e) {
       if (listen !== L || L.cur !== u || L.paused || e.error === 'interrupted' || e.error === 'canceled') return;
       stopListen(); toast('Reading aloud stopped: this phone\'s voice is not available');
@@ -170,23 +240,41 @@
     speechSynthesis.speak(u);
     updatePlayer();
   }
+  // Restart the current sentence, e.g. after the speed or voice changed.
+  function respeak() {
+    if (!listen || listen.paused) { updatePlayer(); return; }
+    listen.cur = null; speechSynthesis.cancel(); speakNext();
+  }
+  function skipPara(d) {
+    var L = listen; if (!L) return;
+    L.cur = null; speechSynthesis.cancel();
+    L.p = Math.max(0, Math.min(L.els.length - 1, L.p + d)); L.s = 0; L.paused = false;
+    playPara();
+  }
+  function setLang(lang) {
+    state.speechLang = lang; save();
+    var L = listen;
+    if (L && L.lang !== lang) { L.lang = lang; L.cur = null; L.chunks = null; speechSynthesis.cancel(); L.s = 0; if (!L.paused) playPara(); }
+    updatePlayer();
+  }
   function showPlayer() {
     if (!$player) {
       $player = document.createElement('div');
       $player.className = 'player hidden';
-      $player.innerHTML = '<button class="pl-play" aria-label="Pause"></button><span class="pl-label"></span><button class="pl-rate" aria-label="Speed"></button><button class="pl-stop" aria-label="Stop">✕</button>';
+      $player.innerHTML = '<button class="pl-prev" aria-label="Previous paragraph"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>' +
+        '<button class="pl-play" aria-label="Pause"></button>' +
+        '<button class="pl-next" aria-label="Next paragraph"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>' +
+        '<span class="pl-label"></span><button class="pl-lang" aria-label="Language"></button><button class="pl-rate" aria-label="Voice and speed"></button><button class="pl-stop" aria-label="Stop">✕</button>';
       document.body.appendChild($player);
       $player.querySelector('.pl-play').addEventListener('click', function () {
         if (!listen) return;
         listen.paused = !listen.paused;
-        if (listen.paused) { speechSynthesis.cancel(); updatePlayer(); } else speakNext();
+        if (listen.paused) { speechSynthesis.cancel(); updatePlayer(); } else if (listen.chunks) speakNext(); else playPara();
       });
-      $player.querySelector('.pl-rate').addEventListener('click', function () {
-        var k = RATES.indexOf(state.speechRate || 1);
-        state.speechRate = RATES[(k + 1) % RATES.length]; save();
-        if (listen && !listen.paused) { listen.cur = null; speechSynthesis.cancel(); speakNext(); }
-        updatePlayer();
-      });
+      $player.querySelector('.pl-prev').addEventListener('click', function () { skipPara(-1); });
+      $player.querySelector('.pl-next').addEventListener('click', function () { skipPara(1); });
+      $player.querySelector('.pl-lang').addEventListener('click', function () { setLang(speechLang() === 'hi' ? 'en' : 'hi'); });
+      $player.querySelector('.pl-rate').addEventListener('click', openListenSettings);
       $player.querySelector('.pl-stop').addEventListener('click', stopListen);
     }
     $player.classList.remove('hidden');
@@ -196,8 +284,38 @@
     $player.querySelector('.pl-play').innerHTML = listen.paused
       ? '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
       : '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
-    $player.querySelector('.pl-label').textContent = (listen.paused ? 'Paused · ' : 'Listening · ') + listen.label;
+    $player.querySelector('.pl-label').textContent = (listen.loading ? 'Translating… · ' : listen.paused ? 'Paused · ' : 'Listening · ') + listen.label;
+    $player.querySelector('.pl-lang').textContent = LANGS[speechLang()].short;
     $player.querySelector('.pl-rate').textContent = (state.speechRate || 1) + '×';
+  }
+  function openListenSettings() {
+    ui.listenSheet = true;
+    var lang = speechLang(), vs = voicesFor(lang), cur = pickVoice(lang), rate = state.speechRate || 1;
+    openSheet('<h2>Listen settings</h2><p class="sub">The voice comes from this phone. Hindi is translated from the English text as it reads.</p>' +
+      '<h3 class="section-title">Language</h3><div class="seg ls-lang">' + Object.keys(LANGS).map(function (k) {
+        return '<button data-lang="' + k + '" class="' + (k === lang ? 'on' : '') + '">' + LANGS[k].name + '</button>';
+      }).join('') + '</div>' +
+      '<h3 class="section-title">Voice</h3>' + (vs.length
+        ? '<select id="ls-voice" class="ls-voice">' + vs.map(function (v) { return '<option value="' + esc(v.voiceURI) + '"' + (cur && v.voiceURI === cur.voiceURI ? ' selected' : '') + '>' + esc(v.name) + ' (' + esc(v.lang) + ')</option>'; }).join('') + '</select>' +
+          '<button class="btn" id="ls-test">Play a sample</button>'
+        : '<p class="sub">No ' + (lang === 'hi' ? 'Hindi' : 'English') + ' voice found on this phone. On Android open Settings › Text-to-speech › Speech Services by Google › Install voice data, and add ' + (lang === 'hi' ? 'Hindi' : 'English (India)') + '.</p>') +
+      '<h3 class="section-title">Speed</h3><div class="seg ls-rate">' + RATES.map(function (r) {
+        return '<button data-rate="' + r + '" class="' + (r === rate ? 'on' : '') + '">' + r + '×</button>';
+      }).join('') + '</div>' +
+      (lang === 'hi' ? '<label class="ls-check"><input type="checkbox" id="ls-show"' + (state.showHindi !== false ? ' checked' : '') + '> Show the Hindi text under each paragraph while reading</label>' : ''));
+    $sheet.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); openListenSettings(); }); });
+    $sheet.querySelectorAll('[data-rate]').forEach(function (b) { b.addEventListener('click', function () { state.speechRate = +b.dataset.rate; save(); respeak(); openListenSettings(); }); });
+    var sel = document.getElementById('ls-voice');
+    if (sel) sel.addEventListener('change', function () { state.voices = state.voices || {}; state.voices[lang] = sel.value; save(); respeak(); });
+    var test = document.getElementById('ls-test');
+    if (test) test.addEventListener('click', function () {
+      if (listen && !listen.paused) { listen.paused = true; speechSynthesis.cancel(); updatePlayer(); }
+      var u = new SpeechSynthesisUtterance(lang === 'hi' ? 'नमस्ते, मैं आपके लिए यह किताब पढ़ूँगा।' : 'Hello, I will read this book for you.');
+      var v = pickVoice(lang); if (v) { u.voice = v; u.lang = v.lang; }
+      u.rate = state.speechRate || 1; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    });
+    var show = document.getElementById('ls-show');
+    if (show) show.addEventListener('change', function () { state.showHindi = show.checked; save(); if (!show.checked) document.querySelectorAll('.hi-line').forEach(function (x) { x.remove(); }); });
   }
 
   /* ---------- Mapped books: daily idea and search ---------- */
@@ -1332,7 +1450,7 @@
     $sheet.classList.remove('hidden'); $backdrop.classList.remove('hidden');
   }
   function hideSheet() {
-    ui.sheetOpen = false;
+    ui.sheetOpen = false; ui.listenSheet = false;
     $sheet.classList.add('hidden'); $backdrop.classList.add('hidden');
   }
   function closeSheet() { if (ui.sheetOpen) history.back(); }

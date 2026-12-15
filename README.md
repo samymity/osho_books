@@ -75,4 +75,4 @@ Four books have a hand-written map: The Empty Boat, No Water No Moon, Hsin Hsin 
 
 The themes use one shared set of ids, listed in `data/themes.json`. The **Connections map** (`#/connections`) uses those ids to link the books.
 
-The app also has **Search** (`#/search/<word>`), which matches the parts of every book and the full text of hand-mapped books, a **Today's idea** card, and **Listen** mode in the reader, which uses the phone's own text-to-speech.
+The app also has **Search** (`#/search/<word>`), which matches the parts of every book and the full text of hand-mapped books, a **Today's idea** card, and **Listen** mode in the reader, which uses the phone's own text-to-speech. Listen reads in English or Hindi, with a choice of voice, speed (0.6× to 2×) and paragraph skipping. Hindi is translated paragraph by paragraph as it reads (Google's free web translator, with Chrome's built-in translator as fallback), so it needs internet.
