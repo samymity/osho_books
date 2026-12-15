@@ -443,3 +443,9 @@ form.search { margin-top: 12px; }
 .ls-voice { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; margin-bottom: 10px; }
 .ls-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14px; }
 .ls-check input { margin-top: 3px; }
+/* Reading in Hindi */
+.read-lang { margin: 10px 0 4px; }
+.reader .tr-wait { opacity: .55; }
+.reader .tr-hi { line-height: 1.85; }
+.hi-tr { margin: -6px 0 18px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 10px 10px 0; line-height: 1.85; }
+.reader blockquote.tr-hi { white-space: pre-line; }

@@ -42,7 +42,8 @@
       speechRate: s.speechRate || 1,
       speechLang: s.speechLang || 'en',
       voices: s.voices || {},
-      showHindi: s.showHindi !== false
+      showHindi: s.showHindi !== false,
+      readLang: s.readLang || 'en'
     };
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Could not save on this device'); } }
@@ -165,12 +166,82 @@
     if (!trBuiltin) trBuiltin = self.Translator.create({ sourceLanguage: 'en', targetLanguage: 'hi' });
     return trBuiltin.then(function (t) { return t.translate(text); });
   }
+  // Translations are also kept on the phone (Cache Storage), so a chapter read once in Hindi opens instantly and works offline.
+  var TR_CACHE = 'osho-hi-v1';
+  function trKey(text) {
+    var h = 5381; for (var i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) | 0;
+    return new Request(location.pathname.replace(/[^/]*$/, '') + '__hi/' + (h >>> 0).toString(36) + '-' + text.length);
+  }
+  function fromStore(text) {
+    if (!('caches' in window)) return Promise.resolve(null);
+    return caches.open(TR_CACHE).then(function (c) { return c.match(trKey(text)); })
+      .then(function (r) { return r ? r.text() : null; }).catch(function () { return null; });
+  }
+  function toStore(text, hi) {
+    if ('caches' in window) caches.open(TR_CACHE).then(function (c) { return c.put(trKey(text), new Response(hi, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })); }).catch(function () {});
+  }
+  // At most 3 translation requests at a time, so scrolling a long chapter doesn't flood the network.
+  var trQueue = [], trActive = 0;
+  function trSlot(fn) {
+    return new Promise(function (res, rej) {
+      trQueue.push(function () { return fn().then(res, rej); });
+      trPump();
+    });
+  }
+  function trPump() {
+    while (trActive < 3 && trQueue.length) {
+      trActive++;
+      trQueue.shift()().then(function () { trActive--; trPump(); });
+    }
+  }
   function translateHi(text) {
     if (trCache[text]) return trCache[text];
-    var p = gtx(text).catch(function () { return builtinHi(text); });
+    var p = fromStore(text).then(function (hit) {
+      if (hit) return hit;
+      return trSlot(function () { return gtx(text).catch(function () { return builtinHi(text); }); })
+        .then(function (hi) { toStore(text, hi); return hi; });
+    });
     trCache[text] = p;
     p.catch(function () { delete trCache[text]; });
     return p;
+  }
+
+  /* Reading the chapter itself in Hindi: English, Hindi, or both one under the other.
+     Paragraphs are translated as they come near the screen. */
+  function enText(el) { return el._en != null ? el._en : (el.innerText || el.textContent).trim(); }
+  var readObs = null, readFailNote = false;
+  function readLang() { return state.readLang === 'hi' || state.readLang === 'both' ? state.readLang : 'en'; }
+  function readEls(article) { return [].slice.call(article.querySelectorAll(':scope > p:not(.ch-kicker):not(.ch-meta), :scope > blockquote')); }
+  function applyReadLang(article) {
+    var mode = readLang();
+    if (readObs) { readObs.disconnect(); readObs = null; }
+    article.querySelectorAll('.hi-tr').forEach(function (x) { x.remove(); });
+    readEls(article).forEach(function (el) {
+      if (el._enHtml != null) { el.innerHTML = el._enHtml; el.removeAttribute('lang'); }
+      el.classList.remove('tr-wait', 'tr-hi');
+    });
+    if (mode === 'en') return;
+    readFailNote = false;
+    readObs = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { readObs.unobserve(e.target); trEl(e.target, mode); } });
+    }, { rootMargin: '900px 0px' }) : null;
+    readEls(article).forEach(function (el) {
+      if (el._en == null) { el._en = (el.innerText || el.textContent).trim(); el._enHtml = el.innerHTML; }
+      if (!el._en) return;
+      el.classList.add('tr-wait');
+      if (readObs) readObs.observe(el); else trEl(el, mode);
+    });
+  }
+  function trEl(el, mode) {
+    translateHi(el._en).then(function (hi) {
+      if (readLang() !== mode || !el.isConnected || !el.classList.contains('tr-wait')) return;
+      el.classList.remove('tr-wait');
+      if (mode === 'hi') { el.textContent = hi; el.lang = 'hi'; el.classList.add('tr-hi'); }
+      else { var d = document.createElement('div'); d.className = 'hi-tr'; d.lang = 'hi'; d.textContent = hi; el.insertAdjacentElement('afterend', d); }
+    }).catch(function () {
+      el.classList.remove('tr-wait');
+      if (!readFailNote) { readFailNote = true; toast('Could not translate some paragraphs. Check your internet; they stay in English.'); }
+    });
   }
 
   function stopListen() {
@@ -184,7 +255,7 @@
     stopListen();
     if (!canSpeak()) { toast('Reading aloud is not supported in this browser'); return; }
     var els = [].slice.call(article.querySelectorAll(':scope > p:not(.ch-kicker):not(.ch-meta), :scope > blockquote, :scope > h3, :scope > h2'))
-      .filter(function (el) { return (el.innerText || el.textContent).trim(); });
+      .filter(function (el) { return enText(el); });
     if (!els.length) return;
     var start = 0;
     for (var i = 0; i < els.length; i++) { if (els[i].getBoundingClientRect().bottom > 90) { start = i; break; } }
@@ -197,7 +268,7 @@
     var L = listen;
     if (!L) return;
     if (L.p >= L.els.length) { stopListen(); toast('Finished reading this chapter'); return; }
-    var el = L.els[L.p], text = (el.innerText || el.textContent).trim();
+    var el = L.els[L.p], text = enText(el);
     L.els.forEach(function (x) { x.classList.toggle('speaking', x === el); });
     document.querySelectorAll('.hi-line').forEach(function (x) { x.remove(); });
     var r = el.getBoundingClientRect();
@@ -208,13 +279,13 @@
     translateHi(text).then(function (hi) {
       if (listen !== L || L.els[L.p] !== el) return;
       L.loading = false;
-      if (state.showHindi !== false) {
+      if (state.showHindi !== false && readLang() === 'en') {
         var d = document.createElement('div'); d.className = 'hi-line'; d.lang = 'hi'; d.textContent = hi;
         el.insertAdjacentElement('afterend', d);
       }
       L.chunks = splitText(hi, 'hi');
       speakNext();
-      var nx = L.els[L.p + 1]; if (nx) translateHi((nx.innerText || nx.textContent).trim()).catch(function () {});
+      var nx = L.els[L.p + 1]; if (nx) translateHi(enText(nx)).catch(function () {});
     }).catch(function () {
       if (listen !== L) return;
       L.loading = false; L.paused = true; updatePlayer();
@@ -1030,6 +1101,8 @@
       $view.innerHTML =
         '<div class="reader-bar"><button class="back" id="toc">' + ICON.back + 'Contents</button>' +
         '<span class="font-ctl"><button id="listen" aria-label="Listen to this chapter"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><button id="fs-down" aria-label="Smaller text">A−</button><button id="fs-up" aria-label="Larger text">A+</button></span></div>' +
+        '<div class="seg read-lang" role="group" aria-label="Reading language">' + [['en', 'English'], ['hi', 'हिंदी'], ['both', 'Both']].map(function (x) {
+          return '<button data-rl="' + x[0] + '" class="' + (readLang() === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
         '<article class="reader" style="font-size:' + state.fontSize + 'px">' +
         '<p class="ch-kicker">Chapter ' + n + '</p><h2 class="ch-title">' + esc(c.title) + '</h2>' +
         '<p class="ch-meta">' + esc(c.date) + (c.date ? ' · ' : '') + c.minutes + ' min read</p>' +
@@ -1060,6 +1133,14 @@
       document.getElementById('fs-up').addEventListener('click', function () { setFont(1); });
       document.getElementById('toc').addEventListener('click', function () { go('#/read/' + encodeURIComponent(id)); });
       document.getElementById('listen').addEventListener('click', function () { startListen(article, c.title); });
+      $view.querySelectorAll('[data-rl]').forEach(function (bt) {
+        bt.addEventListener('click', function () {
+          state.readLang = bt.dataset.rl; save();
+          $view.querySelectorAll('[data-rl]').forEach(function (x) { x.classList.toggle('on', x === bt); });
+          applyReadLang(article);
+        });
+      });
+      if (readLang() !== 'en') applyReadLang(article);
       document.getElementById('next-ch').addEventListener('click', function () { markDone(); });
       function jump(k) {
         var h = document.getElementById('sec-' + k);
