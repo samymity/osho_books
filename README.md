@@ -3,13 +3,14 @@
 ## Osho Books app
 
 This repository is also a small phone app (a PWA) for browsing and reading the PDFs.
-It has three tabs at the bottom:
+It has four tabs at the bottom:
 
 - **Books**: all books in groups (Zen, Tao, Tantra, Sufis…). Open a book to read it, mark it Reading/Finished, star it, save it for offline reading, or move it to another group. "Manage groups" lets you add, rename and remove groups.
+- **Audio**: your own audio files, in the same groups as the books. Add files to a group, or add a whole folder and each folder becomes a group. Files are copied into the app on your phone (IndexedDB), are never uploaded to this repository, and play offline with speed, skip, resume and lock-screen controls.
 - **Keywords**: themes such as Meditation, Love, Death or No-Mind, each with the books tagged with it. You can add your own keywords and tag books from the book screen.
 - **Teachings**: short plain-language summaries of core teachings with a practice to try and books to read next, plus your own notes.
 
-Your groups, tags, notes and reading status are saved on your phone. Use the ⋯ menu to back them up.
+Your groups, tags, notes and reading status are saved on your phone. Use the ⋯ menu to back them up. The backup does not include audio files.
 
 ### Where it lives
 

@@ -60,7 +60,7 @@ main { padding: 12px 14px calc(var(--tabbar-h) + var(--safe-b) + 28px); max-widt
 /* Tab bar */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  display: grid; grid-template-columns: repeat(3, 1fr);
+  display: grid; grid-template-columns: repeat(4, 1fr);
   height: calc(var(--tabbar-h) + var(--safe-b)); padding-bottom: var(--safe-b);
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -449,3 +449,24 @@ form.search { margin-top: 12px; }
 .reader .tr-hi { line-height: 1.85; }
 .hi-tr { margin: -6px 0 18px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 10px 10px 0; line-height: 1.85; }
 .reader blockquote.tr-hi { white-space: pre-line; }
+
+/* Audio tab */
+.au-add { display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 12px; }
+.au-wide { width: 100%; }
+.sheet .au-hint { margin: 8px 0 0; }
+.au-note { margin: 0 4px 14px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.au-busy { margin: 0 4px 12px; font-size: 14px; font-weight: 600; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.au-head { display: flex; align-items: center; }
+.au-head .group-head { flex: 1; min-width: 0; padding-right: 6px; color: inherit; }
+.au-plus { flex: none; width: 46px; height: 46px; margin-right: 4px; border: 0; background: transparent; color: var(--accent); display: grid; place-items: center; }
+.tr-ic { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--saffron-soft); color: var(--accent); }
+.tr-ic svg { width: 18px; height: 18px; fill: currentColor; }
+.track.now .book-title { font-weight: 700; color: var(--accent); }
+.audio-bar { flex-wrap: wrap; }
+.audio-bar .ab-seek { flex: 1 0 100%; height: 20px; margin: 0; accent-color: var(--saffron); }
+.audio-bar .ab-back, .audio-bar .ab-fwd { font-size: 13px; min-width: 36px; padding: 6px 2px; }
+.audio-bar .pl-label { display: flex; flex-direction: column; padding-left: 4px; }
+.audio-bar .ab-name { overflow: hidden; text-overflow: ellipsis; }
+.audio-bar .ab-time { font-size: 12px; opacity: .8; font-variant-numeric: tabular-nums; }
+body.has-audio main { padding-bottom: calc(var(--tabbar-h) + var(--safe-b) + 124px); }
+body.has-audio .toast { bottom: calc(var(--tabbar-h) + var(--safe-b) + 112px); }
