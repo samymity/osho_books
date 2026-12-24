@@ -30,6 +30,8 @@
       renamedGroups: s.renamedGroups || {},
       deletedGroups: s.deletedGroups || [],
       collapsed: s.collapsed || {},
+      audioCollapsed: s.audioCollapsed || {},
+      audioRate: s.audioRate || 1,
       favs: s.favs || {},
       status: s.status || {},
       bookKeywords: s.bookKeywords || {},
@@ -63,7 +65,11 @@
     search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     star: '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
     chev: '<svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>',
-    back: '<svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>'
+    back: '<svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>',
+    plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+    more: '<svg viewBox="0 0 24 24"><path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="3.2"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
   };
 
   function groups() {
@@ -250,6 +256,7 @@
     document.querySelectorAll('.hi-line').forEach(function (x) { x.remove(); });
     listen = null;
     if ($player) $player.classList.add('hidden');
+    updateAudioBar();
   }
   function startListen(article, label) {
     stopListen();
@@ -259,6 +266,7 @@
     if (!els.length) return;
     var start = 0;
     for (var i = 0; i < els.length; i++) { if (els[i].getBoundingClientRect().bottom > 90) { start = i; break; } }
+    $audio.pause();
     listen = { els: els, p: start, s: 0, chunks: null, paused: false, label: label, lang: speechLang() };
     showPlayer();
     playPara();
@@ -349,6 +357,7 @@
       $player.querySelector('.pl-stop').addEventListener('click', stopListen);
     }
     $player.classList.remove('hidden');
+    updateAudioBar();
   }
   function updatePlayer() {
     if (!$player || !listen) return;
@@ -597,7 +606,7 @@
   /* ---------- Routing ---------- */
   function route() {
     var parts = (location.hash || '#/books').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
-    var tab = ['books', 'keywords', 'teachings'].indexOf(parts[0]) >= 0 ? parts[0] : 'books';
+    var tab = ['books', 'audio', 'keywords', 'teachings'].indexOf(parts[0]) >= 0 ? parts[0] : 'books';
     stopListen();
     if (parts[0] === 'connections') {
       document.body.classList.remove('reading');
@@ -621,6 +630,7 @@
     stopScrollSave();
     document.querySelectorAll('.tab').forEach(function (a) { a.classList.toggle('active', a.dataset.tab === tab); });
     if (tab === 'books') renderBooks();
+    else if (tab === 'audio') renderAudio();
     else if (tab === 'keywords') parts[1] ? renderKeyword(parts[1]) : renderKeywords();
     else parts[1] ? renderTeaching(parts[1]) : renderTeachings();
   }
@@ -826,7 +836,7 @@
 
   function openGroupManager() {
     var gs = groups();
-    var html = '<h2>Manage groups</h2><p class="sub">Rename, add or remove groups. Removing a group moves its books back to their default group.</p>' +
+    var html = '<h2>Manage groups</h2><p class="sub">Rename, add or remove groups. Removing a group moves its books back to their default group and keeps its audio files. Books and Audio share these groups.</p>' +
       '<ul class="list-edit">' + gs.map(function (g) {
         var n = data.books.filter(function (b) { return groupOf(b) === g.id; }).length;
         return '<li><span class="group-dot" style="background:' + g.color + '"></span><span class="name">' + esc(g.name) + ' <span class="group-count">(' + n + ')</span></span>' +
@@ -860,13 +870,344 @@
       var name = (prompt('Name of the new group') || '').trim();
       if (!name) return;
       addGroup(name); refreshBehind(); openGroupManager();
-      toast('Group added. Open any book to move it there.');
+      toast('Group added. You can now move books or audio there.');
     });
     document.getElementById('reset-groups').addEventListener('click', function () {
       if (!confirm('Restore the original groups? Your own groups and moves will be cleared.')) return;
       state.customGroups = []; state.renamedGroups = {}; state.deletedGroups = []; state.bookGroup = {};
       save(); refreshBehind(); openGroupManager();
     });
+  }
+
+  /* ---------- Audio tab ----------
+     Audio files picked from the phone are copied into IndexedDB and never leave the device.
+     Details (name, group, position) and the file itself sit in separate stores, so listing stays fast. */
+  var AUDIO_DB = 'osho-audio';
+  var AUDIO_EXT = /\.(mp3|m4a|m4b|aac|ogg|oga|opus|wav|flac|weba|amr|3gp|wma)$/i;
+  var AUDIO_RATES = [0.8, 1, 1.25, 1.5, 1.75, 2];
+  var tracks = [], audioLoaded = false, audioDbP = null, audioBusy = '', audioQueue = Promise.resolve();
+  var $audio = new Audio(), $abar = null, nowId = null, srcId = null, nowUrl = null, posSavedAt = 0;
+  $audio.preload = 'metadata';
+
+  function audioDb() {
+    if (!audioDbP) {
+      audioDbP = new Promise(function (res, rej) {
+        var q = indexedDB.open(AUDIO_DB, 1);
+        q.onupgradeneeded = function () { q.result.createObjectStore('tracks', { keyPath: 'id' }); q.result.createObjectStore('files'); };
+        q.onsuccess = function () { res(q.result); };
+        q.onerror = function () { rej(q.error); };
+      });
+      audioDbP.catch(function () { audioDbP = null; });
+    }
+    return audioDbP;
+  }
+  // Runs fn inside one transaction; resolves with the result of the request fn returns, once everything is saved.
+  function audioTx(mode, fn) {
+    return audioDb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(['tracks', 'files'], mode);
+        var q = fn(tx.objectStore('tracks'), tx.objectStore('files'));
+        tx.oncomplete = function () { res(q && q.result); };
+        tx.onabort = tx.onerror = function () { rej(tx.error || new Error('storage')); };
+      });
+    });
+  }
+  function onAudioTab() { return /^#\/audio/.test(location.hash); }
+  function loadAudio() {
+    return audioTx('readonly', function (t) { return t.getAll(); }).then(function (list) { tracks = list || []; }).catch(function () {
+      toast('Audio files cannot be saved in this browser');
+    }).then(function () { audioLoaded = true; if (onAudioTab()) renderAudio(); });
+  }
+  function saveTrack(t) { return audioTx('readwrite', function (ts) { ts.put(t); }).catch(function () {}); }
+  function clearAudio() {
+    stopAudio();
+    return audioTx('readwrite', function (t, f) { t.clear(); f.clear(); }).then(function () { tracks = []; });
+  }
+  function trackById(id) { return tracks.filter(function (t) { return t.id === id; })[0]; }
+  // Tracks whose group was removed show up under "talks", or the first group left.
+  function trackGroup(t) {
+    var gs = groups(), has = function (id) { return gs.some(function (g) { return g.id === id; }); };
+    return has(t.group) ? t.group : has('talks') ? 'talks' : gs[0].id;
+  }
+  function tracksIn(gid) {
+    return tracks.filter(function (t) { return trackGroup(t) === gid; })
+      .sort(function (a, b) { return a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }); });
+  }
+  function clock(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    var m = Math.floor(s / 60) % 60, hr = Math.floor(s / 3600), ss = ('0' + s % 60).slice(-2);
+    return hr ? hr + ':' + ('0' + m).slice(-2) + ':' + ss : m + ':' + ss;
+  }
+  function isAudioFile(f) { return /^audio\//.test(f.type) || AUDIO_EXT.test(f.name); }
+
+  // Opens the phone's file picker. With a group, files go there; for a folder, each folder becomes a group.
+  function pickAudio(gid) {
+    var inp = document.createElement('input');
+    inp.type = 'file'; inp.multiple = true; inp.className = 'hidden'; inp.id = 'audio-file';
+    if (gid) inp.accept = 'audio/*,.mp3,.m4a,.m4b,.aac,.ogg,.opus,.wav,.flac'; else inp.webkitdirectory = true;
+    var old = document.getElementById('audio-file'); if (old) old.remove();
+    document.body.appendChild(inp);
+    inp.addEventListener('change', function () {
+      var files = [].slice.call(inp.files); inp.remove();
+      closeSheet();
+      if (files.length) audioQueue = audioQueue.then(function () { return addAudio(files, gid); });
+    });
+    inp.click();
+  }
+  function groupForFolder(file) {
+    var dirs = (file.webkitRelativePath || '').split('/'), name = dirs.length > 1 ? dirs[dirs.length - 2] : 'Audio';
+    var g = groups().filter(function (x) { return norm(x.name) === norm(name); })[0];
+    return g ? g.id : addGroup(name);
+  }
+  function setAudioBusy(msg) {
+    audioBusy = msg;
+    var el = document.getElementById('au-busy');
+    if (el) { el.textContent = msg; el.classList.toggle('hidden', !msg); }
+  }
+  function addAudio(files, gid) {
+    var ok = files.filter(isAudioFile), added = 0, dup = 0, full = false, failed = 0;
+    if (!ok.length) { toast('No audio files found there'); return Promise.resolve(); }
+    // Ask the browser not to clear these files when the phone runs low on space.
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    return ok.reduce(function (p, f, i) {
+      return p.then(function () {
+        if (full) return;
+        if (tracks.some(function (t) { return t.file === f.name && t.size === f.size; })) { dup++; return; }
+        setAudioBusy('Saving ' + (i + 1) + ' of ' + ok.length + ': ' + f.name);
+        var t = { id: uid('a'), name: f.name.replace(/\.[^.]+$/, ''), file: f.name, size: f.size, group: gid || groupForFolder(f), pos: 0, dur: 0 };
+        return audioTx('readwrite', function (ts, fs) { ts.put(t); fs.put(f, t.id); }).then(function () {
+          tracks.push(t); added++; state.audioCollapsed[t.group] = false;
+        }).catch(function (e) { if (e && e.name === 'QuotaExceededError') full = true; else failed++; });
+      });
+    }, Promise.resolve()).then(function () {
+      save(); setAudioBusy('');
+      if (onAudioTab() && !ui.sheetOpen) refreshBehind();
+      var msg = [added + (added === 1 ? ' audio file added' : ' audio files added')];
+      if (dup) msg.push(dup + ' already here');
+      if (failed) msg.push(failed + ' could not be saved');
+      if (full) msg.push('the phone has no space left for more');
+      toast(msg.join(', '));
+    });
+  }
+
+  function trackMeta(t) {
+    if (!t.dur) return mb(t.size);
+    return t.pos > 5 ? clock(t.pos) + ' of ' + clock(t.dur) : clock(t.dur) + ' · ' + mb(t.size);
+  }
+  function trackRow(t) {
+    return '<li class="book track' + (t.id === nowId ? ' now' : '') + '" data-row="' + esc(t.id) + '">' +
+      '<button class="book-main" data-play="' + esc(t.id) + '"><span class="tr-ic"></span>' +
+      '<span class="book-text"><span class="book-title">' + esc(t.name) + '</span><span class="book-meta">' + esc(trackMeta(t)) + '</span></span></button>' +
+      '<button class="star" data-edit="' + esc(t.id) + '" aria-label="Options for ' + esc(t.name) + '">' + ICON.more + '</button></li>';
+  }
+  function renderAudio() {
+    var gs = groups(), total = tracks.reduce(function (n, t) { return n + t.size; }, 0);
+    setHeader('Audio', !audioLoaded ? 'Loading…' : tracks.length ? tracks.length + (tracks.length === 1 ? ' file · ' : ' files · ') + mb(total) + ' on this phone' : 'Your own audio, by group');
+    $view.innerHTML = '<button class="btn primary au-add" id="au-add">' + ICON.plus + 'Add audio files</button>' +
+      '<p class="au-busy' + (audioBusy ? '' : ' hidden') + '" id="au-busy" role="status">' + esc(audioBusy) + '</p>' +
+      (audioLoaded && !tracks.length ? '<p class="au-note">Pick audio from your phone and choose its group. Files are copied into this app, stay on this phone and play without internet.</p>' : '') +
+      gs.map(function (g) {
+        var list = tracksIn(g.id), shut = state.audioCollapsed[g.id] || !list.length;
+        return '<section class="group' + (shut ? ' collapsed' : '') + '"><div class="au-head">' +
+          '<button class="group-head" data-group="' + esc(g.id) + '"' + (list.length ? '' : ' disabled') + '><span class="group-dot" style="background:' + g.color + '"></span>' +
+          '<span class="group-name">' + esc(g.name) + '</span><span class="group-count">' + list.length + '</span>' + (list.length ? ICON.chev : '') + '</button>' +
+          '<button class="au-plus" data-addto="' + esc(g.id) + '" aria-label="Add audio to ' + esc(g.name) + '">' + ICON.plus + '</button></div>' +
+          (list.length ? '<ul class="book-list">' + list.map(trackRow).join('') + '</ul>' : '') + '</section>';
+      }).join('') +
+      '<div class="row-actions"><button class="link-btn" id="manage-groups">Manage groups</button></div>';
+    document.getElementById('au-add').addEventListener('click', openAddAudio);
+    document.getElementById('manage-groups').addEventListener('click', openGroupManager);
+    $view.querySelectorAll('[data-addto]').forEach(function (el) { el.addEventListener('click', function () { pickAudio(el.dataset.addto); }); });
+    $view.querySelectorAll('[data-group]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var id = el.dataset.group;
+        state.audioCollapsed[id] = !state.audioCollapsed[id]; save();
+        el.closest('.group').classList.toggle('collapsed', !!state.audioCollapsed[id]);
+      });
+    });
+    $view.querySelectorAll('[data-play]').forEach(function (el) { el.addEventListener('click', function () { playTrack(el.dataset.play); }); });
+    $view.querySelectorAll('[data-edit]').forEach(function (el) { el.addEventListener('click', function () { openTrack(el.dataset.edit); }); });
+    updateAudioBar();
+  }
+  function groupSelect(sel) {
+    return '<select id="au-grp">' + groups().map(function (g) {
+      return '<option value="' + esc(g.id) + '"' + (g.id === sel ? ' selected' : '') + '>' + esc(g.name) + '</option>';
+    }).join('') + '<option value="__new">+ New group…</option></select>';
+  }
+  // Calls back with the chosen group, creating it first when "New group" was picked.
+  function bindGroupSelect(sel, cb) {
+    var el = document.getElementById('au-grp'), cur = sel;
+    el.addEventListener('change', function () {
+      if (el.value === '__new') {
+        var name = (prompt('Name of the new group') || '').trim();
+        if (!name) { el.value = cur; return; }
+        var id = addGroup(name);
+        el.insertBefore(new Option(name, id), el.lastChild); el.value = id;
+      }
+      cur = el.value; cb(cur);
+    });
+  }
+  function openAddAudio() {
+    var gid = ui.audioGroup && groups().some(function (g) { return g.id === ui.audioGroup; }) ? ui.audioGroup : groups()[0].id;
+    var folders = 'webkitdirectory' in document.createElement('input');
+    openSheet('<h2>Add audio files</h2><p class="sub">You can select several files at once.</p>' +
+      '<label class="field" for="au-grp">Group</label>' + groupSelect(gid) +
+      '<div class="actions"><button class="btn primary full" id="au-files">Choose files</button></div>' +
+      (folders ? '<label class="field">Already sorted in folders?</label><button class="btn au-wide" id="au-folder">Add a whole folder</button>' +
+        '<p class="sub au-hint">Each folder becomes a group with the same name.</p>' : ''));
+    bindGroupSelect(gid, function (v) { gid = ui.audioGroup = v; refreshBehind(); });
+    document.getElementById('au-files').addEventListener('click', function () { pickAudio(gid); });
+    if (folders) document.getElementById('au-folder').addEventListener('click', function () { pickAudio(null); });
+  }
+  function openTrack(id) {
+    var t = trackById(id); if (!t) return;
+    openSheet('<h2>' + esc(t.name) + '</h2><p class="sub">' + esc(t.file) + ' · ' + mb(t.size) + '</p>' +
+      '<label class="field" for="au-name">Name</label><input type="text" id="au-name" value="' + esc(t.name) + '">' +
+      '<label class="field" for="au-grp">Group</label>' + groupSelect(trackGroup(t)) +
+      '<div class="actions"><button class="btn danger" id="au-del">Remove</button><button class="btn primary" id="au-done">Done</button></div>');
+    var name = document.getElementById('au-name');
+    name.addEventListener('change', function () {
+      if (!name.value.trim()) { name.value = t.name; return; }
+      t.name = name.value.trim(); saveTrack(t); refreshBehind();
+    });
+    bindGroupSelect(trackGroup(t), function (v) {
+      t.group = v; state.audioCollapsed[v] = false; save(); saveTrack(t);
+      toast('Moved to ' + groupById(v).name); refreshBehind();
+    });
+    document.getElementById('au-done').addEventListener('click', closeSheet);
+    document.getElementById('au-del').addEventListener('click', function () {
+      if (!confirm('Remove "' + t.name + '" from the app? The original file on your phone is not touched.')) return;
+      if (nowId === id) stopAudio();
+      audioTx('readwrite', function (ts, fs) { ts.delete(id); fs.delete(id); }).then(function () {
+        tracks = tracks.filter(function (x) { return x.id !== id; });
+        closeSheet(); refreshBehind(); toast('Removed');
+      }).catch(function () { toast('Could not remove this file'); });
+    });
+  }
+
+  /* Audio player: keeps playing while you move around the app, and from the lock screen. */
+  function savePos() {
+    var t = trackById(nowId);
+    // srcId: while a new track is loading, the player still holds the previous one.
+    if (!t || srcId !== nowId || $audio.readyState < 1) return;
+    t.pos = $audio.ended ? 0 : $audio.currentTime;
+    if (isFinite($audio.duration)) t.dur = $audio.duration;
+    posSavedAt = Date.now(); saveTrack(t);
+    var m = $view.querySelector('[data-row="' + t.id + '"] .book-meta'); if (m) m.textContent = trackMeta(t);
+  }
+  function startAudio() {
+    var p = $audio.play();
+    if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') updateAudioBar(); });
+  }
+  function toggleAudio() { if ($audio.paused) { stopListen(); startAudio(); } else $audio.pause(); }
+  function playTrack(id) {
+    if (id === nowId) { toggleAudio(); return; }
+    var t = trackById(id); if (!t) return;
+    savePos(); stopListen(); $audio.pause(); nowId = id;
+    audioTx('readonly', function (ts, fs) { return fs.get(id); }).then(function (blob) {
+      if (nowId !== id) return;
+      if (!blob) throw new Error('missing');
+      if (nowUrl) URL.revokeObjectURL(nowUrl);
+      nowUrl = URL.createObjectURL(blob);
+      $audio.src = nowUrl; srcId = id;
+      $audio.playbackRate = $audio.defaultPlaybackRate = state.audioRate;
+      if ('mediaSession' in navigator && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: t.name, artist: groupById(trackGroup(t)).name, album: 'Osho Books',
+          artwork: [{ src: new URL('icons/icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }] });
+      }
+      startAudio();
+    }).catch(function () { if (nowId === id) { stopAudio(); toast('Could not open this audio file'); } });
+    updateAudioBar();
+  }
+  function stopAudio() {
+    savePos(); $audio.pause(); nowId = srcId = null;
+    $audio.removeAttribute('src'); $audio.load();
+    if (nowUrl) { URL.revokeObjectURL(nowUrl); nowUrl = null; }
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
+    updateAudioBar();
+  }
+  function seekAudio(s) {
+    if ($audio.readyState < 1) return;
+    $audio.currentTime = Math.max(0, isFinite($audio.duration) ? Math.min($audio.duration, s) : s);
+  }
+  function nextTrack(d) {
+    var t = trackById(nowId); if (!t) return null;
+    var list = tracksIn(trackGroup(t));
+    return list[list.indexOf(t) + d] || null;
+  }
+  function audioBar() {
+    if ($abar) return $abar;
+    $abar = document.createElement('div');
+    $abar.className = 'player audio-bar hidden';
+    $abar.innerHTML = '<input class="ab-seek" type="range" min="0" max="1000" value="0" aria-label="Position">' +
+      '<button class="ab-back" aria-label="Back 15 seconds">−15</button><button class="pl-play"></button><button class="ab-fwd" aria-label="Forward 30 seconds">+30</button>' +
+      '<span class="pl-label"><span class="ab-name"></span><small class="ab-time"></small></span>' +
+      '<button class="pl-rate" aria-label="Speed"></button><button class="ab-stop" aria-label="Close player">✕</button>';
+    document.body.appendChild($abar);
+    var on = function (sel, fn) { $abar.querySelector(sel).addEventListener('click', fn); };
+    on('.pl-play', toggleAudio);
+    on('.ab-back', function () { seekAudio($audio.currentTime - 15); });
+    on('.ab-fwd', function () { seekAudio($audio.currentTime + 30); });
+    on('.ab-stop', stopAudio);
+    on('.pl-rate', function () {
+      state.audioRate = AUDIO_RATES[(AUDIO_RATES.indexOf(state.audioRate) + 1) % AUDIO_RATES.length];
+      $audio.playbackRate = $audio.defaultPlaybackRate = state.audioRate; save(); updateAudioBar();
+    });
+    $abar.querySelector('.ab-seek').addEventListener('input', function (e) {
+      if (isFinite($audio.duration)) seekAudio(e.target.value / 1000 * $audio.duration);
+    });
+    return $abar;
+  }
+  function updateAudioTime() {
+    if (!$abar) return;
+    var d = isFinite($audio.duration) ? $audio.duration : 0;
+    $abar.querySelector('.ab-time').textContent = clock($audio.currentTime) + (d ? ' / ' + clock(d) : '');
+    $abar.querySelector('.ab-seek').value = d ? Math.round($audio.currentTime / d * 1000) : 0;
+  }
+  function updateAudioBar() {
+    var t = trackById(nowId);
+    // The read-aloud player uses the same spot, so this bar steps aside while it is open.
+    document.body.classList.toggle('has-audio', !!t && !listen);
+    if (t || $abar) audioBar().classList.toggle('hidden', !t || !!listen);
+    $view.querySelectorAll('[data-row]').forEach(function (el) {
+      var now = el.dataset.row === nowId;
+      el.classList.toggle('now', now);
+      el.querySelector('.tr-ic').innerHTML = now && !$audio.paused ? ICON.pause : ICON.play;
+    });
+    if (!t) return;
+    $abar.querySelector('.pl-play').innerHTML = $audio.paused ? ICON.play : ICON.pause;
+    $abar.querySelector('.pl-play').setAttribute('aria-label', $audio.paused ? 'Play' : 'Pause');
+    $abar.querySelector('.ab-name').textContent = t.name;
+    $abar.querySelector('.pl-rate').textContent = state.audioRate + '×';
+    updateAudioTime();
+  }
+  $audio.addEventListener('loadedmetadata', function () {
+    var t = trackById(nowId);
+    if (t && t.pos > 5 && (!isFinite($audio.duration) || t.pos < $audio.duration - 5)) $audio.currentTime = t.pos;
+    updateAudioBar();
+  });
+  $audio.addEventListener('play', updateAudioBar);
+  $audio.addEventListener('pause', function () { savePos(); updateAudioBar(); });
+  $audio.addEventListener('timeupdate', function () {
+    updateAudioTime();
+    if (!$audio.paused && Date.now() - posSavedAt > 5000) savePos();
+  });
+  $audio.addEventListener('ended', function () {
+    savePos();
+    var n = nextTrack(1);
+    if (n) playTrack(n.id); else updateAudioBar();
+  });
+  $audio.addEventListener('error', function () {
+    if (!nowId || srcId !== nowId) return;
+    stopAudio(); toast('This phone cannot play that audio format');
+  });
+  if ('mediaSession' in navigator) {
+    [['play', toggleAudio], ['pause', toggleAudio],
+      ['seekbackward', function () { seekAudio($audio.currentTime - 15); }], ['seekforward', function () { seekAudio($audio.currentTime + 30); }],
+      ['seekto', function (e) { seekAudio(e.seekTime); }],
+      ['previoustrack', function () { var t = nextTrack(-1); if (t) playTrack(t.id); else seekAudio(0); }],
+      ['nexttrack', function () { var t = nextTrack(1); if (t) playTrack(t.id); }]
+    ].forEach(function (a) { try { navigator.mediaSession.setActionHandler(a[0], a[1]); } catch (e) { /* action not supported here */ } });
   }
 
   /* ---------- Keywords tab ---------- */
@@ -1490,7 +1831,7 @@
   function openSettings() {
     var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    openSheet('<h2>Settings</h2><p class="sub">Your groups, keywords, notes and reading status are saved on this phone.</p>' +
+    openSheet('<h2>Settings</h2><p class="sub">Your groups, keywords, notes, reading status and audio files are saved on this phone. A backup does not include the audio files themselves.</p>' +
       (standalone ? '' : '<div class="help"><strong>Install on your phone</strong>' + (ios
         ? '<ol><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>'
         : '<ol><li>Open this page in Chrome.</li><li>Tap the ⋮ menu.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>') + '</div>') +
@@ -1514,8 +1855,9 @@
       }).catch(function () { toast('That file is not a valid backup'); });
     });
     document.getElementById('wipe').addEventListener('click', function () {
-      if (!confirm('Clear all your groups, keywords, notes and reading status on this phone?')) return;
-      localStorage.removeItem(STORE_KEY); state = loadState(); toast('Cleared'); closeSheet(); route();
+      if (!confirm('Clear all your groups, keywords, notes, reading status and audio files on this phone?')) return;
+      localStorage.removeItem(STORE_KEY); state = loadState(); closeSheet();
+      clearAudio().then(function () { toast('Cleared'); }, function () { toast('Cleared, but the audio files could not be removed'); }).then(route);
     });
   }
 
@@ -1572,6 +1914,7 @@
     data.books.forEach(function (b) { bookById[b.id] = b; });
     // First visit: start with groups collapsed so the list is easy to scan.
     if (!localStorage.getItem(STORE_KEY)) { data.groups.forEach(function (g) { state.collapsed[g.id] = true; }); save(); }
+    loadAudio();
     return refreshOfflineList();
   }).then(route).catch(function () {
     $view.innerHTML = '<p class="empty">Could not load the library. Check your connection and try again.</p>';
